@@ -1,0 +1,15 @@
+.button {
+  width: 100%;
+  padding: 10px;
+  background: var(--primary);
+  color: var(--primary-text);
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+.button:hover {
+  opacity: 0.9;
+}

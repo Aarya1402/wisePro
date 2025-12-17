@@ -1,0 +1,23 @@
+.tabs {
+  display: flex;
+  background: var(--input-bg);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 16px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 8px;
+  color: var(--text-secondary);
+}
+
+.active {
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-weight: 600;
+}

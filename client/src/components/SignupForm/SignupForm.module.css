@@ -1,0 +1,14 @@
+.form {
+  text-align: left;
+  background: var(--bg-card);
+}
+.subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  padding-top: 1px;
+  margin-bottom: 16px;
+  margin-top: 1px;
+}
+h4 {
+  margin-bottom: 4px;
+}

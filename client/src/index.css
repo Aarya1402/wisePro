@@ -1,0 +1,34 @@
+:root {
+  --bg-page: #f6f7f9;
+  --bg-card: #ffffff;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --border-color: #e5e7eb;
+  --primary: #9EE870;
+  --primary-text: #064e3b;
+  --input-bg: #eef2ff;
+  --error: #ef4444;
+}
+
+[data-theme="dark"] {
+  --bg-page: #1A1D21;
+  --bg-card: #1A1D21;
+  --text-primary: #E8EAED;
+  --text-secondary: #9CA3AF;
+  --border-color: #3A3F44;
+  --primary: #9EE870;
+  --primary-text: #1A1D21;
+  --input-bg: #020617;
+  --error: #f87171;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
