@@ -4,9 +4,10 @@ import Input from "../Input/Input";
 import Button from "../Button/Button";
 import Toggle from "../Toggle/Toggle";
 import styles from "./SignupForm.module.css";
+import { BASIC_URL } from "../../config/api";
 
-const SignupForm = () => {
-  const [mfaEnabled, setMfaEnabled] = useState(false); // ✅ default OFF
+const SignupForm = ({ onSignupSuccess }) => {
+  const [mfaEnabled, setMfaEnabled] = useState(false);
 
   const {
     register,
@@ -14,11 +15,33 @@ const SignupForm = () => {
     formState: { errors },
   } = useForm();
 
-  const onSubmit = (data) => {
-    console.log("SIGNUP DATA:", {
-      ...data,
-      mfaEnabled,
-    });
+  const onSubmit = async (data) => {
+    try {
+      const response = await fetch(`${BASIC_URL}/api/auth/signup`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...data,
+          mfaEnabled,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        // No form-level error display as per requirements
+        console.error("Signup failed:", result.message || result);
+        return;
+      }
+
+      if (onSignupSuccess) {
+        onSignupSuccess(data.email);
+      }
+    } catch (error) {
+      console.error("Signup error:", error);
+    }
   };
 
   return (
@@ -30,6 +53,7 @@ const SignupForm = () => {
       <Input
         label="Full Name"
         name="name"
+        placeholder="John Doe"
         register={register}
         error={errors.name?.message}
         {...register("name", {
@@ -44,6 +68,7 @@ const SignupForm = () => {
       <Input
         label="Email"
         name="email"
+        placeholder="you@example.com"
         register={register}
         error={errors.email?.message}
         {...register("email", {
@@ -59,6 +84,7 @@ const SignupForm = () => {
         label="Password"
         name="password"
         type="password"
+        placeholder="••••••••"
         register={register}
         error={errors.password?.message}
         {...register("password", {
@@ -82,3 +108,4 @@ const SignupForm = () => {
 };
 
 export default SignupForm;
+

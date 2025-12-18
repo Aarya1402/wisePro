@@ -1,0 +1,7 @@
+.error {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--error);
+  text-align: center;
+}
+

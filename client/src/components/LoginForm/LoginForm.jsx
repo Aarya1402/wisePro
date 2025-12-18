@@ -2,27 +2,55 @@ import { useForm } from "react-hook-form";
 import Input from "../Input/Input";
 import Button from "../Button/Button";
 import styles from "./LoginForm.module.css";
+import { BASIC_URL } from "../../config/api";
 
-const LoginForm = () => {
+const LoginForm = ({ onSuccess, onMfaRequired }) => {
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm();
 
-  const onSubmit = (data) => {
-    console.log("LOGIN DATA:", data);
+  const onSubmit = async (data) => {
+    try {
+      const response = await fetch(`${BASIC_URL}/api/auth/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+      console.log("Login response status:", response.status);
+      const result = await response.json();
+
+      if (!response.ok) {
+        // No form-level error display as per requirements
+        console.error("Login failed:", result.message || result);
+        return;
+      }
+
+      if (result.mfaRequired) {
+        if (onMfaRequired) {
+          onMfaRequired(data.email);
+        }
+      } else if (result.token && onSuccess) {
+        onSuccess(result.token);
+      }
+    } catch (error) {
+      console.error("Login error:", error);
+    }
   };
 
   return (
     <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
       <h4>Login</h4>
-<p className={styles.subtitle}>
+      <p className={styles.subtitle}>
         Enter email and password to access your account
       </p>
       <Input
         label="Email"
         name="email"
+        placeholder="you@example.com"
         register={register}
         error={errors.email?.message}
         type="email"
@@ -39,6 +67,7 @@ const LoginForm = () => {
         label="Password"
         name="password"
         type="password"
+        placeholder="••••••••"
         register={register}
         error={errors.password?.message}
         {...register("password", {
@@ -56,3 +85,4 @@ const LoginForm = () => {
 };
 
 export default LoginForm;
+

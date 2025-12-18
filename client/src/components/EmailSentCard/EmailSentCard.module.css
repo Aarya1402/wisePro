@@ -1,0 +1,9 @@
+.container {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.container p {
+  color: var(--text-secondary);
+  font-size: 14px;
+}

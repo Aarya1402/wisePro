@@ -1,17 +1,22 @@
-import { useState } from 'react'
-import './App.css'
-import AuthPage from './pages/AuthPage'
-import Navbar from './components/Navbar/Navbar'
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar/Navbar";
+import AuthPage from "./pages/AuthPage/AuthPage";
+import DashboardPage from "./pages/DashboardPage/DashboardPage";
+import VerifyEmailPage from "./pages/VerifyEmailPage/VerifyEmailPage";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-    <Navbar/>
-      <AuthPage/>
-    </>
-  )
+    <Router>
+      <Navbar />
+
+      <Routes>
+        <Route path="/" element={<AuthPage />} />
+        <Route path="/verify-email" element={<VerifyEmailPage />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
+      </Routes>
+    </Router>
+  );
 }
 
-export default App
+export default App;
+

@@ -4,7 +4,11 @@ import Tabs from "../Tabs/Tabs";
 import LoginForm from "../LoginForm/LoginForm";
 import SignupForm from "../SignupForm/SignupForm";
 
-const AuthCard = () => {
+const AuthCard = ({
+  onSignupSuccess,
+  onLoginSuccess,
+  onLoginMfaRequired,
+}) => {
   const [activeTab, setActiveTab] = useState("login");
 
   return (
@@ -17,9 +21,17 @@ const AuthCard = () => {
 
       <Tabs activeTab={activeTab} onChange={setActiveTab} />
 
-      {activeTab === "login" ? <LoginForm /> : <SignupForm />}
+      {activeTab === "login" ? (
+        <LoginForm
+          onSuccess={onLoginSuccess}
+          onMfaRequired={onLoginMfaRequired}
+        />
+      ) : (
+        <SignupForm onSignupSuccess={onSignupSuccess} />
+      )}
     </div>
   );
 };
 
 export default AuthCard;
+
