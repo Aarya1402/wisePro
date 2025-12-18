@@ -1,4 +1,4 @@
-import { prisma}  from "../config/prisma";
+import { prisma } from "../config/prisma";
 import { hashPassword, comparePassword } from "../utils/bcrypt";
 import { signToken } from "../utils/jwt";
 import { sendEmail } from "./email.service";
@@ -16,12 +16,20 @@ export const signup = async (data: any) => {
     },
   });
 
-  const verifyLink = `${process.env.APP_URL}/verify-email?user=${user.id}`;
+  const verifyLink = `${process.env.APP_URL}/api/auth/verify-email?user=${user.id}`;
 
   await sendEmail(
     user.email,
     "Verify Email",
-    `<a href="${verifyLink}">Verify Email</a>`
+    `<p style="font-family: 'Arial', sans-serif; font-size: 16px; color: #333; line-height: 1.5; margin: 10px 0;">
+    Dear <span style="font-weight: bold; color: #333;">${user.name}</span>,<br><br>
+    Please verify your email address to complete your WisePro account.<br><br>
+    <a href="${verifyLink}" 
+       style="display: inline-block; background-color: #9EE870; color: #1A1D21; padding: 12px 25px; font-size: 16px; text-decoration: none; border-radius: 5px; font-weight: bold; text-align: center;">
+       Verify Email
+    </a>
+</p>
+`
   );
 
   return user;
@@ -37,7 +45,10 @@ export const verifyEmail = async (userId: number) => {
 
   if (user.mfaEnabled) {
     const otp = await createMfaOtp(user.id);
-    await sendEmail(user.email, "MFA OTP", `Your OTP: ${otp}`);
+    await sendEmail(user.email, "OTP for WisePro", `<h3 style="color: #333; font-size: 24px; font-family: 'Arial', sans-serif; margin-bottom: 10px;">Confirm Your Login</h3>
+<p style="color: #333; font-size: 16px; font-family: 'Arial', sans-serif; line-height: 1.5; margin: 10px 0;">To complete your login, please enter the following One-Time Password (OTP):</p>
+<h4 style="font-size: 24px; color: #111827; background-color: #9EE870; padding: 15px; border-radius: 5px; display: inline-block; margin-top: 20px; font-family: 'Courier New', Courier, monospace;" id="otp">${otp}</h4>
+<p style="color: #333; font-size: 16px; font-family: 'Arial', sans-serif; line-height: 1.5; margin-top: 15px;">If you did not request this login, please ignore this message.</p>`);
     return { mfaRequired: true };
   }
 
