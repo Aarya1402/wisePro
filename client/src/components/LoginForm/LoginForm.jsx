@@ -1,4 +1,5 @@
 import { useForm } from "react-hook-form";
+import { useState, useRef } from "react";
 import Input from "../Input/Input";
 import Button from "../Button/Button";
 import styles from "./LoginForm.module.css";
@@ -11,7 +12,13 @@ const LoginForm = ({ onSuccess, onMfaRequired }) => {
     formState: { errors },
   } = useForm();
 
+  const submittingRef = useRef(false);
+  const [submitting, setSubmitting] = useState(false);
+
   const onSubmit = async (data) => {
+    if (submittingRef.current) return; // prevent double submit
+    submittingRef.current = true;
+    setSubmitting(true);
     try {
       const response = await fetch(`${BASIC_URL}/api/auth/login`, {
         method: "POST",
@@ -36,8 +43,12 @@ const LoginForm = ({ onSuccess, onMfaRequired }) => {
       } else if (result.token && onSuccess) {
         onSuccess(result.token);
       }
-    } catch (error) {
+    }
+    catch (error) {
       console.error("Login error:", error);
+    } finally {
+      submittingRef.current = false;
+      setSubmitting(false);
     }
   };
 
@@ -79,7 +90,7 @@ const LoginForm = ({ onSuccess, onMfaRequired }) => {
         })}
       />
 
-      <Button text="Login" />
+      <Button text="Login" type="submit" disabled={submitting} />
     </form>
   );
 };

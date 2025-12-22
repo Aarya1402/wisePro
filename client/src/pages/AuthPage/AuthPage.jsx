@@ -58,7 +58,7 @@ const AuthPage = () => {
 
   return (
     <div className={styles.container}>
-      {step !== "otp" && (
+      { (step === "login" || step === "signup") && (
         <AuthCard
           onSignupSuccess={handleSignupSuccess}
           onLoginSuccess={handleLoginSuccess}

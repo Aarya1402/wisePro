@@ -58,3 +58,21 @@ export const verifyMfa = async (
     next(error);
   }
 };
+
+export const getUser = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const token = req.headers.authorization?.toString() || "";
+    if (!token) {
+      res.status(401).json({ message: "Unauthorized" });
+      return;
+    }
+    const user = await AuthService.getUserFromToken(token);
+    res.status(200).json(user);
+  } catch (error) {
+    next(error);
+  }
+};

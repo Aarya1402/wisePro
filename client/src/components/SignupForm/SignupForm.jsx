@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useForm } from "react-hook-form";
 import Input from "../Input/Input";
 import Button from "../Button/Button";
@@ -16,6 +16,9 @@ const SignupForm = ({ onSignupSuccess }) => {
   } = useForm();
 
   const onSubmit = async (data) => {
+    if (submittingRef.current) return; // prevent double-submit
+    submittingRef.current = true;
+    setSubmitting(true);
     try {
       const response = await fetch(`${BASIC_URL}/api/auth/signup`, {
         method: "POST",
@@ -41,8 +44,14 @@ const SignupForm = ({ onSignupSuccess }) => {
       }
     } catch (error) {
       console.error("Signup error:", error);
+    } finally {
+      submittingRef.current = false;
+      setSubmitting(false);
     }
   };
+
+  const [submitting, setSubmitting] = useState(false);
+  const submittingRef = useRef(false);
 
   return (
     <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
@@ -102,7 +111,7 @@ const SignupForm = ({ onSignupSuccess }) => {
         onChange={setMfaEnabled}
       />
 
-      <Button text="Create Account" />
+      <Button text="Create Account" type="submit" disabled={submitting} />
     </form>
   );
 };

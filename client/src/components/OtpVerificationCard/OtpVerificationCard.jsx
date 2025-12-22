@@ -22,7 +22,7 @@ const OtpVerificationCard = ({ onVerify, error }) => {
 
       {error && <p className={styles.error}>{error}</p>}
 
-      <Button text="Verify OTP" />
+      <Button text="Verify OTP" onClick={handleSubmit} />
     </form>
   );
 };
