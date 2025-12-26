@@ -1,0 +1,21 @@
+.header {
+  height: 56px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  position: fixed;
+  top: 56px;
+  left: 240px;
+  width: calc(100% - 240px);
+  z-index: 60;
+}
+
+@media (max-width: 900px) {
+  .header {
+    left: 0;
+    width: 100%;
+  }
+}

@@ -31,4 +31,6 @@ body {
   background: var(--bg-page);
   color: var(--text-primary);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  /* reserve space for the fixed navbar */
+  padding-top: 56px;
 }

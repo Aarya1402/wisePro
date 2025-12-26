@@ -1,83 +1,69 @@
-import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 import Spinner from "../../components/Spinner/Spinner";
-import PlaidLinkButton from "../../components/PlaidLinkButton/PlaidLinkButton";
-import TransactionsList from "../../components/TransactionsList/TransactionsList";
-import { fetchTransactions } from "../../api/plaid.api";
+import DashboardLayout from "../../components/common/DashboardLayout";
+import WelcomeHeader from "../../components/Dashboard/Overview/WelcomeHeader";
+import BalancesSection from "../../components/Dashboard/Overview/BalancesSection";
+import StatsSection from "../../components/Dashboard/Stats/StatsSection";
+import QuickActions from "../../components/Dashboard/Actions/QuickActions";
+import RecentTransactions from "../../components/Dashboard/Transactions/RecentTransactions";
+import { BASIC_URL } from "../../config/api";
+
 
 const DashboardPage = () => {
-  const username = "User";
-  const [user, setUser] = useState(null);
-  const [transactions, setTransactions] = useState([]);
+  const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
 
-  const loadTransactions = async () => {
-    try {
-      const data = await fetchTransactions();
-      setTransactions(data);
-      // if there are no transactions, show friendly message rather than an error
-      if (!data || data.length === 0) {
-        setError(null);
-      }
-    } catch (err) {
-      // redirect to login on unauthorized
-      if (err.message && err.message.toLowerCase().includes("unauthorized")) {
-        navigate("/");
-        return;
-      }
-      setError(err.message);
-    }
+  const fetchDashboard = async () => {
+    setLoading(true);
+    const res = await fetch(`${BASIC_URL}/api/dashboard`, {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    });
+    const json = await res.json();
+    setData(json);
+    setLoading(false);
   };
 
   useEffect(() => {
-    // Ensure user is logged in
-    const token = localStorage.getItem("token");
-    if (!token) {
-      navigate("/");
-      return;
-    }
-    const stored = localStorage.getItem("user");
-    if (stored) {
-      setUser(JSON.parse(stored));
-    } else {
-      // If no user in localStorage, fetch current user from API and cache it
-      const base = import.meta.env.VITE_API_URL || "http://localhost:4000";
-      fetch(`${base}/api/auth/getUser`, {
-        headers: { Authorization: `Bearer ${token}` },
-      })
-        .then((r) => r.json())
-        .then((u) => {
-          if (u) {
-            setUser(u);
-            localStorage.setItem("user", JSON.stringify(u));
-          }
-        })
-        .catch(() => {});
-    }
+    fetchDashboard();
 
-    loadTransactions().finally(() => setLoading(false));
+    const handler = () => {
+      fetchDashboard();
+    };
+
+    // 👂 Listen for sidebar event
+    window.addEventListener("dashboard:refresh", handler);
+
+    return () => {
+      window.removeEventListener("dashboard:refresh", handler);
+    };
   }, []);
 
   if (loading) return <Spinner />;
-  if (error) return <div>Error: {error}</div>;
 
-  return (
-    <div style={{ padding: 24 }}>
-      <h1>Hello {user?.name || username} 👋</h1>
+return (
+  <>
 
-      <PlaidLinkButton onLinked={loadTransactions} />
 
-      <h2 style={{ marginTop: 32 }}>Transactions</h2>
-      {transactions.length === 0 && !error ? (
-        <div>
-          <p>No linked accounts yet — link a bank account to import transactions.</p>
-        </div>
-      ) : (
-        <TransactionsList transactions={transactions} />
-      )}
-    </div>
-  );
+    <DashboardLayout header="Dashboard">
+      <WelcomeHeader user={data.user} />
+      <BalancesSection
+        balancesByCurrency={data.totalBalanceByCurrency}
+        totalBalance={data.totalBalance}
+      />
+
+
+      <StatsSection stats={data.moneyStats} />
+
+      <QuickActions />
+
+      <RecentTransactions
+        transactions={data.recentTransactions}
+      />
+    </DashboardLayout>
+  </>
+);
 };
 
 export default DashboardPage;

@@ -1,0 +1,6 @@
+.box {
+  background: var(--bg-hover);
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 13px;
+}

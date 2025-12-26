@@ -61,6 +61,7 @@ model PlaidTransaction {
   transactionId String   @unique
   name          String
   amount        Float
+  currency      String?
   date          DateTime
   category      String?
   pending       Boolean

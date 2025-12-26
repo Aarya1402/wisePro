@@ -28,10 +28,19 @@ export const exchangePublicToken = async (publicToken) => {
   return res.json();
 };
 
-export const fetchTransactions = async () => {
-  const res = await fetch(`${BASIC_URL}/api/transactions`, {
-    headers: authHeaders(),
+export const fetchTransactions = async (startDate, endDate) => {
+  const params = new URLSearchParams({
+    startDate,
+    endDate,
   });
+
+  const res = await fetch(
+    `${BASIC_URL}/api/plaid/transactions?${params.toString()}`,
+    {
+      headers: authHeaders(),
+    }
+  );
+  // console.log("Fetch Transactions Response:", res);
 
   if (res.status === 401) throw new Error("Unauthorized");
   if (!res.ok) {
@@ -40,3 +49,31 @@ export const fetchTransactions = async () => {
   }
   return res.json();
 };
+
+export const fetchAccounts = async () => {
+  const res = await fetch(`${BASIC_URL}/api/plaid/accounts`, {
+    headers: authHeaders(),
+  });
+
+  if (res.status === 401) throw new Error("Unauthorized");
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new Error(body.message || "Failed to fetch accounts");
+  }
+  return res.json();
+};
+
+export const getTransactionsByAccountId = async (accountId) => {
+  // backend route: GET /api/transactions/:accountId
+  console.log("Fetching transactions for account ID:", accountId);
+  const res = await fetch(`${BASIC_URL}/api/transactions/${accountId}`, {
+    headers: authHeaders(),
+  });
+
+  if (res.status === 401) throw new Error("Unauthorized");
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new Error(body.message || "Failed to fetch transactions for account");
+  }
+  return res.json();
+}

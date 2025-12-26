@@ -44,19 +44,17 @@ export const createLinkToken = async (req: Request, res: Response) => {
     res.status(500).json({ message: "Failed to create link token" });
   }
 };
-
-
 export const exchangePublicToken = async (req: Request, res: Response) => {
   const { public_token } = req.body;
+
   if (!req.user) {
-      res.status(401).json({ message: "Unauthorized" });
-      return;
-    }
-  // Extract userId from JWT token payload
+    res.status(401).json({ message: "Unauthorized" });
+    return;
+  }
+
   const userId = req.user.userId;
 
   try {
-    /** 1️⃣ Exchange token */
     const tokenResponse = await plaidClient.itemPublicTokenExchange({
       public_token,
     });
@@ -64,63 +62,92 @@ export const exchangePublicToken = async (req: Request, res: Response) => {
     const accessToken = tokenResponse.data.access_token;
     const itemId = tokenResponse.data.item_id;
 
-    /** 2️⃣ Save Plaid Item */
-    const plaidItem = await prisma.plaidItem.create({
-      data: {
+    // Store only the Plaid Item
+    await prisma.plaidItem.upsert({
+      where: { itemId },
+      update: { accessToken },
+      create: {
         userId,
         itemId,
         accessToken,
       },
     });
 
-    /** 3️⃣ Fetch accounts */
-    const accountsResponse = await plaidClient.accountsGet({
-      access_token: accessToken,
-    });
-
-    for (const acc of accountsResponse.data.accounts) {
-      const account = await prisma.plaidAccount.create({
-        data: {
-          plaidItemId: plaidItem.id,
-          accountId: acc.account_id,
-          name: acc.name,
-          officialName: acc.official_name,
-          type: acc.type,
-          subtype: acc.subtype,
-          mask: acc.mask,
-        },
-      });
-
-      /** 4️⃣ Fetch transactions per account */
-      const txResponse = await plaidClient.transactionsGet({
-        access_token: accessToken,
-        start_date: "2024-01-01",
-        end_date: "2025-12-31",
-        options: {
-          account_ids: [acc.account_id],
-        },
-      });
-
-      for (const tx of txResponse.data.transactions) {
-        await prisma.plaidTransaction.upsert({
-          where: { transactionId: tx.transaction_id },
-          update: {},
-          create: {
-            accountId: account.id,
-            transactionId: tx.transaction_id,
-            name: tx.name,
-            amount: tx.amount,
-            date: new Date(tx.date),
-            category: tx.category?.join(", "),
-            pending: tx.pending,
-          },
-        });
-      }
-    }
-
     res.json({ success: true });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Plaid linking failed" });
+  }
+};
+export const getAccounts = async (req: Request, res: Response) => {
+  if (!req.user) {
+    res.status(401).json({ message: "Unauthorized" });
+    return;
+  }
+
+  const userId = req.user.userId;
+
+  try {
+    const item = await prisma.plaidItem.findFirst({
+      where: { userId },
+    });
+
+    if (!item) {
+      res.status(404).json({ message: "No bank linked" });
+      return;
+    }
+
+    const [accountsResponse, authResponse] = await Promise.all([
+      plaidClient.accountsGet({
+        access_token: item.accessToken,
+      }),
+      plaidClient.authGet({
+        access_token: item.accessToken,
+      }),
+    ]);
+
+    const internationalNumbers = authResponse.data.numbers.international;
+    const accountsWithAuth = accountsResponse.data.accounts.map((account) => ({
+      ...account,
+      iban: internationalNumbers.find((n) => n.account_id === account.account_id)?.iban,
+      bic: internationalNumbers.find((n) => n.account_id === account.account_id)?.bic,
+    }));
+    console.log("getAccounts - accountsWithAuth:", accountsWithAuth);
+    res.json(accountsWithAuth);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Failed to fetch accounts" });
+  }
+};
+export const getTransactions = async (req: Request, res: Response) => {
+  if (!req.user) {
+    res.status(401).json({ message: "Unauthorized" });
+    return;
+  }
+
+  const userId = req.user.userId;
+  console.log("getTransactions - userId:", userId);
+  const { startDate, endDate } = req.query;
+
+  try {
+    const item = await prisma.plaidItem.findFirst({
+      where: { userId },
+    });
+
+    if (!item) {
+      res.status(404).json({ message: "No bank linked" });
+      return;
+    }
+
+    const txResponse = await plaidClient.transactionsGet({
+      access_token: item.accessToken,
+      start_date: String(startDate),
+      end_date: String(endDate),
+    });
+
+    res.json(txResponse.data.transactions);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Failed to fetch transactions" });
   }
 };

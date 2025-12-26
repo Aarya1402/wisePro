@@ -3,17 +3,33 @@ import Navbar from "./components/Navbar/Navbar";
 import AuthPage from "./pages/AuthPage/AuthPage";
 import DashboardPage from "./pages/DashboardPage/DashboardPage";
 import VerifyEmailPage from "./pages/VerifyEmailPage/VerifyEmailPage";
+import TransactionsPage from "./pages/TransactionsPage/TransactionsPage";
+import AccountDetailsPage from "./pages/AccountDetailsPage/AccountDetailsPage";
+import { useLocation } from "react-router-dom";
+import Sidebar from "./components/Layout/Sidebar"; 
+function AppContent() {
+  const location = useLocation();
+  const isAuthPage = location.pathname === "/";
 
-function App() {
   return (
-    <Router>
+    <>
       <Navbar />
-
+      {!isAuthPage && <Sidebar />}
       <Routes>
         <Route path="/" element={<AuthPage />} />
         <Route path="/verify-email" element={<VerifyEmailPage />} />
         <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/transactions" element={<TransactionsPage />} />
+        <Route path="/accounts" element={<AccountDetailsPage />} />
       </Routes>
+    </>
+  );
+}
+
+function App() {
+  return (
+    <Router>
+      <AppContent />
     </Router>
   );
 }

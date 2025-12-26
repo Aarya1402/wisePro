@@ -1,0 +1,13 @@
+.banner {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.icon {
+  font-size: 22px;
+}

@@ -47,7 +47,7 @@ const VerifyEmailPage = () => {
           setStatus("mfa");
         } else if (result.token) {
           localStorage.setItem("token", result.token);
-          navigate("/dashboard");
+           navigate("/dashboard", { replace: true });
         } else {
           setStatus("error");
           setError("Unexpected server response.");
@@ -82,7 +82,7 @@ const VerifyEmailPage = () => {
 
       if (result.token) {
         localStorage.setItem("token", result.token);
-        navigate("/dashboard");
+         navigate("/dashboard", { replace: true });
       }
     } catch (err) {
       setOtpError("Something went wrong. Please try again.");

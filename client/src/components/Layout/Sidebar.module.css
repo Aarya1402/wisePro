@@ -1,0 +1,56 @@
+.sidebar {
+  position: fixed;
+  top: 56px;
+  left: 0;
+
+  width: 240px;
+  height: 94vh;
+
+  background: var(--bg-card);
+  border-right: 1px solid var(--border-color);
+
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+/* sections grow, logout sticks to bottom */
+.menu {
+  flex: 1;
+}
+
+.section {
+  margin-bottom: 24px;
+}
+
+.item {
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.item:hover {
+  background: var(--bg-page);
+}
+
+/* ACTIVE ITEM */
+.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* LOGOUT */
+.logout {
+  margin-top: auto;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #dc2626;
+  font-weight: 500;
+}
+
+.logout:hover {
+  background: rgba(220, 38, 38, 0.1);
+}

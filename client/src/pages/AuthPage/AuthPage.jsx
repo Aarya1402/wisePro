@@ -20,7 +20,7 @@ const AuthPage = () => {
 
   const handleLoginSuccess = (token) => {
     localStorage.setItem("token", token);
-    navigate("/dashboard");
+     navigate("/dashboard", { replace: true });
   };
 
   const handleLoginMfaRequired = (userEmail) => {
@@ -49,7 +49,7 @@ const AuthPage = () => {
 
       if (result.token) {
         localStorage.setItem("token", result.token);
-        navigate("/dashboard");
+        navigate("/dashboard", { replace: true });
       }
     } catch (error) {
       setOtpError("Something went wrong. Please try again.");

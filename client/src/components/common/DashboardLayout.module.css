@@ -1,0 +1,26 @@
+.layout {
+    display: flex;
+  justify-content: center;
+  /* leave space for the fixed sidebar */
+  padding-left: 240px;
+}
+
+.main {
+  max-height: 1244px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  /* make room for the fixed top header so content doesn't scroll under it */
+  padding-top: 56px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1520px;
+}
+.content {
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}

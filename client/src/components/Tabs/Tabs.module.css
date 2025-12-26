@@ -17,7 +17,7 @@
 }
 
 .active {
-  background: var(--input-bg);
+  background: var(--bg-card);
   color: var(--text-primary);
   font-weight: 600;
 }
