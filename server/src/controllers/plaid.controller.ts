@@ -151,3 +151,23 @@ export const getTransactions = async (req: Request, res: Response) => {
     res.status(500).json({ message: "Failed to fetch transactions" });
   }
 };
+
+export const createTransaction = async (req: Request, res: Response) => {};
+
+
+export const fetchPlaidAccounts = async (accessToken: string) => {
+  const response = await plaidClient.accountsGet({
+    access_token: accessToken,
+  });
+
+  return response.data.accounts;
+};
+
+export const fetchPlaidTransactions = async (accessToken: string) => {
+  const response = await plaidClient.transactionsSync({
+    access_token: accessToken,
+  });
+
+  return response.data.added;
+};
+

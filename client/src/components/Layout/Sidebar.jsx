@@ -17,7 +17,7 @@ const Sidebar = () => {
     { label: "Request Money" },
     { label: "Convert" },
     { label: "Cards" },
-    { label: "Account Details" },
+    { label: "Account Details", route: "/accounts" },
     { label: "Recipients" },
     { label: "Jars" },
     { label: "Assets" },

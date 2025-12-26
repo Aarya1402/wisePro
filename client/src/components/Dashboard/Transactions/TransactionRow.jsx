@@ -13,9 +13,8 @@ const TransactionRow = ({ transaction }) => {
       </div>
 
       <div
-        className={`${styles.amount} ${
-          isDebit ? styles.debit : styles.credit
-        }`}
+        className={`${styles.amount} ${isDebit ? styles.debit : styles.credit
+          }`}
       >
         {transaction.amount}
       </div>

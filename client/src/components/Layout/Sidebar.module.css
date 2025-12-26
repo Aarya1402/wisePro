@@ -38,7 +38,11 @@
 /* ACTIVE ITEM */
 .active {
   background: var(--primary);
-  color: #fff;
+  
+}
+.active:hover {
+  background: var(--primary);
+  opacity: 0.9;
 }
 
 /* LOGOUT */

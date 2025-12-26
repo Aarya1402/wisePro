@@ -1,15 +1,24 @@
-.header {
-  margin-bottom: 24px;
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0;
 }
 
-.header h1 {
-  font-size: 22px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.header p {
-  margin-top: 4px;
+.search {
+  flex: 1;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-page);
   font-size: 14px;
-  color: var(--text-secondary);
+}
+
+.filter {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-page);
+  font-size: 14px;
 }
