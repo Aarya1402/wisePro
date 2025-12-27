@@ -6,6 +6,7 @@ import VerifyEmailPage from "./pages/VerifyEmailPage/VerifyEmailPage";
 import TransactionsPage from "./pages/TransactionsPage/TransactionsPage";
 import AccountDetailsPage from "./pages/AccountDetailsPage/AccountDetailsPage";
 import BudgetsPage from "./pages/BudgetsPage/BudgetsPage";
+import ConvertPage from "./pages/ConvertPage/ConvertPage";
 import { useLocation } from "react-router-dom";
 import Sidebar from "./components/Layout/Sidebar"; 
 function AppContent() {
@@ -23,6 +24,7 @@ function AppContent() {
         <Route path="/transactions" element={<TransactionsPage />} />
         <Route path="/accounts" element={<AccountDetailsPage />} />
         <Route path="/jars" element={<BudgetsPage />} />"
+        <Route path="/convert" element={<ConvertPage />} />
       </Routes>
     </>
   );

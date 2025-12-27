@@ -8,7 +8,7 @@
   padding: 40px;
   text-align: center;
   color: var(--muted-text);
-  background: var(--card-bg);
+  background: var(--bg-card);
   border: 1px dashed var(--border-color);
   border-radius: 12px;
 }

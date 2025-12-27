@@ -1,12 +1,7 @@
 import { Request, Response } from "express";
 import { prisma } from "../config/prisma";
 import { plaidClient } from "../config/plaid";
-
-type AuthRequest = Request & {
-  user: { userId: number };
-  accessToken: string;
-};
-
+import { AuthRequest } from "../types/AuthRequest.type";
 export const setBudget = async (
   req: Request,
   res: Response

@@ -5,7 +5,7 @@ import { normalizeExpense } from "../utils/normalizeExpense";
 import {prisma} from "../config/prisma";
 type AuthRequest = Request & {
   user: { userId: number };
-  accessToken: string;
+ 
 };
 
 export const getExpenses = async (

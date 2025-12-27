@@ -20,6 +20,7 @@ model User {
   mfaOtps    MfaOtp[]
   plaidItems PlaidItem[]
   budgets    Budget[]
+  lockedExchangeRates LockedExchangeRate[]
 }
 
 model MfaOtp {
@@ -54,3 +55,17 @@ model Budget {
 
   @@unique([userId, category, month])
 }
+
+model LockedExchangeRate {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  from        String
+  to          String
+  rate        Float
+  amount      Float
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+

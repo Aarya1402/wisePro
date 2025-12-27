@@ -4,11 +4,7 @@ import {
   fetchPlaidAccounts,
   fetchPlaidTransactions,
 } from "./plaid.controller";
-
-type AuthRequest = Request & {
-  user: { userId: number };
-  accessToken: string;
-};
+import { AuthRequest } from "../types/AuthRequest.type";
 
 export const getDashboardController = async (
   req: Request,
