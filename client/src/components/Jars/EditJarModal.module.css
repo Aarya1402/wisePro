@@ -9,7 +9,7 @@
 }
 
 .modal {
-  background: var(--card-bg);
+  background: var(--bg-card);
   padding: 20px;
   border-radius: 12px;
   width: 360px;

@@ -1,32 +1,40 @@
 import BudgetJarCard from "./BudgetJarCard";
 import styles from "./BudgetJarGrid.module.css";
 
-const BudgetJarGrid = () => {
-  const month = "September 2025";
+const BudgetJarGrid = ({ jars, month,onEdit }) => {
+  // Convert object → array
+  const jarEntries = jars
+    ? Object.entries(jars)
+    : [];
+
+  if (jarEntries.length === 0) {
+    return (
+      <div className={styles.empty}>
+        <p>No budgets added for this month.</p>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.grid}>
-      <BudgetJarCard
-        name="Food"
-        saved={320}
-        goal={500}
-        month={month}
-        color="#3b82f6"
-      />
-      <BudgetJarCard
-        name="Transport"
-        saved={180}
-        goal={300}
-        month={month}
-        color="#a855f7"
-      />
-      <BudgetJarCard
-        name="Shopping"
-        saved={250}
-        goal={600}
-        month={month}
-        color="#22c55e"
-      />
+      {jarEntries.map(([category, data]) => (
+        <BudgetJarCard
+          key={category}
+          name={category.replaceAll("_", " ")}
+          saved={data.spent}
+          goal={data.limit}
+          month={month}
+          onEdit={() =>
+            onEdit({
+              id: data.id,
+              category,
+              saved: data.spent,
+              goal: data.limit,
+              month,
+            })
+          }
+        />
+      ))}
     </div>
   );
 };

@@ -19,7 +19,7 @@ const Sidebar = () => {
     { label: "Cards" },
     { label: "Account Details", route: "/accounts" },
     { label: "Recipients" },
-    { label: "Jars" },
+    { label: "Jars",route: "/jars" },
     { label: "Assets" },
     { label: "Scheduled Transfers" },
     { label: "Batch Payments" },

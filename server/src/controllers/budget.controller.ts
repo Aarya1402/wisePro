@@ -46,31 +46,47 @@ export const getBudgetSummary = async (
   const authReq = req as AuthRequest;
   const month = req.query.month as string;
 
-  const budgets = await prisma.budget.findMany({
-    where: { userId: authReq.user.userId, month },
-  });
-  const item = await prisma.plaidItem.findFirst({
-      where: { userId: authReq.user.userId },
-    });
+  if (!month) {
+    res.status(400).json({ message: "Month is required" });
+    return;
+  }
 
-    if (!item) {
-      res.status(404).json({ message: "No bank linked" });
-      return;
-    }
+  const budgets = await prisma.budget.findMany({
+    where: {
+      userId: authReq.user.userId,
+      month,
+    },
+  });
+
+  const item = await prisma.plaidItem.findFirst({
+    where: { userId: authReq.user.userId },
+  });
+
+  if (!item) {
+    res.status(404).json({ message: "No bank linked" });
+    return;
+  }
+
+
   const response = await plaidClient.transactionsSync({
     access_token: item.accessToken,
   });
 
   const transactions = response.data.added;
 
+  
   const expenses = transactions.filter(
     (tx) => tx.amount > 0 && !tx.pending
   );
 
+
   const summary: Record<
     string,
-    { limit: number; spent: number; percent: number }
+    { id: number; limit: number; spent: number; percent: number }
   > = {};
+
+  let totalSpent = 0;
+  let totalLimit = 0;
 
   for (const b of budgets) {
     const spent = expenses
@@ -80,12 +96,73 @@ export const getBudgetSummary = async (
       )
       .reduce((sum, tx) => sum + tx.amount, 0);
 
+    totalSpent += spent;
+    totalLimit += b.limit;
+
     summary[b.category] = {
+      id: b.id,
       limit: b.limit,
       spent,
       percent: Math.round((spent / b.limit) * 100),
     };
   }
 
-  res.json(summary);
+  const overview = {
+    totalSpent: Number(totalSpent.toFixed(2)),
+    totalLimit,
+    progress:
+      totalLimit > 0
+        ? Math.round((totalSpent / totalLimit) * 100)
+        : 0,
+  };
+
+  res.json({
+    overview,
+    jars: summary,
+  });
 };
+
+
+export const updateBudget = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  const authReq = req as AuthRequest;
+
+  // Get the category, month, and limit from the body
+  const { category, month, limit } = req.body as {
+    category?: string;
+    month?: string;
+    limit: number;  
+  };
+  const { id } = req.params;
+
+  // Check if the budget exists
+  const existingBudget = await prisma.budget.findUnique({
+    where: {
+      id: Number(id),
+    },
+  });
+
+  if (!existingBudget) {
+    res.status(404).json({ message: "Budget not found for this category and month." });
+    return;
+  }
+
+  // Prepare the update data by filtering out undefined properties
+  const updateData: any = {};
+  if (limit !== undefined) {
+    updateData.limit = limit;  // Only include limit if it's provided
+  }
+
+  // Update the budget if any data is provided
+  const updatedBudget = await prisma.budget.update({
+    where: {
+      id: Number(id),
+    },
+    data: updateData,
+  });
+
+  res.json(updatedBudget);
+};
+

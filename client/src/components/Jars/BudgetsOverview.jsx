@@ -1,20 +1,20 @@
 import styles from "./BudgetsOverview.module.css";
 
-const BudgetsOverview = () => {
+const BudgetsOverview = ({overview}) => {
   return (
     <div className={styles.card}>
       <div className={styles.stats}>
         <div>
           <span>Total Saved</span>
-          <strong>$1,250</strong>
+          <strong>{overview?.totalSpent}</strong>
         </div>
         <div>
           <span>Total Budget</span>
-          <strong>$2,400</strong>
+          <strong>{overview?.totalLimit}</strong>
         </div>
         <div>
           <span>Progress</span>
-          <strong>52%</strong>
+          <strong>{overview?.progress}%</strong>
         </div>
       </div>
 

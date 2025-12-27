@@ -11,7 +11,7 @@ const app = express();
 
 app.use(cors({
   origin: '*', // Allow only this origin
-  methods: ['GET', 'POST', 'PUT', 'DELETE'], // Specify allowed methods
+  methods: ['GET', 'POST', 'PUT', 'DELETE','PATCH'], // Specify allowed methods
 }));
 
 app.use(express.json());

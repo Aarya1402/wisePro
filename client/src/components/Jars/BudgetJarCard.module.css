@@ -1,8 +1,8 @@
 .card {
-  background: var(--card-bg);
+  background: var(--bg-card);
   border-radius: 12px;
   padding: 16px;
-  border-top: 4px solid;
+  border-top: 4px solid var(--primary);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -26,7 +26,7 @@
 
 .progressBar {
   height: 6px;
-  background: var(--progress-bg);
+  background: #ffffff;
   border-radius: 4px;
   overflow: hidden;
 }
@@ -38,7 +38,7 @@
 
 .remaining {
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--bg-card);
 }
 
 .addBtn {
@@ -50,3 +50,43 @@
   font-weight: 500;
   cursor: pointer;
 }
+.warning {
+  background: rgba(245, 158, 11, 0.05);
+}
+
+.over {
+  background: rgba(239, 68, 68, 0.06);
+}
+
+.badge {
+  background: #f59e0b;
+  color: #000;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  height: fit-content;
+}
+
+.badgeOver {
+  background: #ef4444;
+  color: #fff;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  height: fit-content;
+}
+
+.warnFill {
+  background: #f59e0b;
+}
+
+.overFill {
+  background: #ef4444;
+}
+
+.overText {
+  color: #ef4444;
+  font-weight: 500;
+}
+
+

@@ -27,7 +27,7 @@
 
 .progress {
   height: 6px;
-  background: var(--progress-bg);
+  background: var(--bg-card);
   border-radius: 4px;
   overflow: hidden;
 }
