@@ -3,3 +3,11 @@
   background: var(--bg-page);
   min-height: 94vh;
 }
+
+.loaderWrapper {
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 60px;
+}

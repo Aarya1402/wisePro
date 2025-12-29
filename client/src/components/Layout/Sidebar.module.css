@@ -4,20 +4,22 @@
   left: 0;
 
   width: 240px;
-  height: 94vh;
+  height: calc(100vh - 56px); 
 
   background: var(--bg-card);
   border-right: 1px solid var(--border-color);
 
   display: flex;
   flex-direction: column;
-  padding: 16px;
+
+  padding: 16px 12px;
+}
+.menu {
+  flex: 1;                /* takes available space */
+  overflow-y: auto;       /* scroll when content overflows */
+  padding-right: 4px;     /* prevents scrollbar overlap */
 }
 
-/* sections grow, logout sticks to bottom */
-.menu {
-  flex: 1;
-}
 
 .section {
   margin-bottom: 24px;
@@ -45,14 +47,12 @@
   opacity: 0.9;
 }
 
-/* LOGOUT */
 .logout {
-  margin-top: auto;
-  padding: 10px 12px;
-  border-radius: 8px;
+  margin-top: auto;       /* pushes logout to bottom */
+  padding: 12px;
+  color: var(--error);
   cursor: pointer;
-  color: #dc2626;
-  font-weight: 500;
+  border-top: 1px solid var(--border-color);
 }
 
 .logout:hover {

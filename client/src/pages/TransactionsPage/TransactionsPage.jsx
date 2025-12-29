@@ -5,7 +5,7 @@ import DashboardLayout from "../../components/common/DashboardLayout";
 import TransactionsHeader from "../../components/Transactions/TransactionsHeader";
 import TransactionsContainer from "../../components/Transactions/TransactionsContainer";
 import { normalizePlaidTransactions } from "../../utils/normalizeTransactions";
-
+import styles from "./TransactionsPage.module.css"
 const PAGE_SIZE = 50;
 
 const TransactionsPage = () => {
@@ -33,15 +33,20 @@ const TransactionsPage = () => {
   if (loading) return <Spinner />;
 
   return (
-    <DashboardLayout header="Transactions">
-      <TransactionsHeader />
-      <TransactionsContainer
-        transactions={paginated}
-        page={page}
-        total={allTx.length}
-        onPageChange={setPage}
-      />
-    </DashboardLayout>
+    <>
+      {loading && <div className={styles.loaderWrapper}>
+        <Spinner />
+      </div>}
+      {!loading &&
+        <DashboardLayout header="Transactions">
+          <TransactionsHeader />
+          <TransactionsContainer
+            transactions={paginated}
+            page={page}
+            total={allTx.length}
+            onPageChange={setPage}
+          />
+        </DashboardLayout>}</>
   );
 };
 

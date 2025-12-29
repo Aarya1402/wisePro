@@ -6,7 +6,7 @@ import CurrencyTabs from "../../components/Accounts/CurrencyTabs";
 import AccountDetailsCard from "../../components/Accounts/AccountDetailsCard";
 import NoAccountsCard from "../../components/Accounts/NoAccountsCard";
 import InfoBanner from "../../components/Accounts/InfoBanner";
-
+import styles from "./AccountDetailsPage.module.css"
 const AccountDetailsPage = () => {
   const [accounts, setAccounts] = useState([]);
   const [currency, setCurrency] = useState("USD");
@@ -29,24 +29,29 @@ const AccountDetailsPage = () => {
   );
 
   return (
-    <DashboardLayout
-      header="Account Details"
-    >
-      <CurrencyTabs value={currency} onChange={setCurrency} />
+    <>
+      {loading && <div className={styles.loaderWrapper}>
+        <Spinner />
+      </div>}
+      {!loading &&
+        <DashboardLayout
+          header="Account Details"
+        >
+          <CurrencyTabs value={currency} onChange={setCurrency} />
 
-      {accountsForCurrency.length === 0 ? (
-        <NoAccountsCard />
-      ) : (
-        accountsForCurrency.map((account) => (
-          <AccountDetailsCard
-            key={account.account_id}
-            account={account}
-          />
-        ))
-      )}
+          {accountsForCurrency.length === 0 ? (
+            <NoAccountsCard />
+          ) : (
+            accountsForCurrency.map((account) => (
+              <AccountDetailsCard
+                key={account.account_id}
+                account={account}
+              />
+            ))
+          )}
 
-      <InfoBanner />
-    </DashboardLayout>
+          <InfoBanner />
+        </DashboardLayout>}</>
   );
 };
 

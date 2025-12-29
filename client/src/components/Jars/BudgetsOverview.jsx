@@ -19,7 +19,8 @@ const BudgetsOverview = ({overview}) => {
       </div>
 
       <div className={styles.progress}>
-        <div className={styles.fill} style={{ width: "52%" }} />
+        <div className={styles.fill} style={{ width: `${(overview?.progress)}%`, maxWidth:'100%' }}
+ />
       </div>
     </div>
   );

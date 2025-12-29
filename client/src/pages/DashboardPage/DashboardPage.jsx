@@ -7,12 +7,13 @@ import StatsSection from "../../components/Dashboard/Stats/StatsSection";
 import QuickActions from "../../components/Dashboard/Actions/QuickActions";
 import RecentTransactions from "../../components/Dashboard/Transactions/RecentTransactions";
 import { BASIC_URL } from "../../config/api";
-
+import { useNavigate } from "react-router-dom";
+import styles from "./DashboardPage.module.css"
 
 const DashboardPage = () => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
-
+  const navigate = useNavigate();
   const fetchDashboard = async () => {
     setLoading(true);
     const res = await fetch(`${BASIC_URL}/api/dashboard`, {
@@ -29,6 +30,7 @@ const DashboardPage = () => {
     fetchDashboard();
 
     const handler = () => {
+      navigate("/dashboard");
       fetchDashboard();
     };
 
@@ -42,28 +44,32 @@ const DashboardPage = () => {
 
   if (loading) return <Spinner />;
 
-return (
-  <>
+  return (
+    <>
+
+      {loading && <div className={styles.loaderWrapper}>
+        <Spinner />
+      </div>}
+      {!loading &&
+        <DashboardLayout header="Dashboard">
+          <WelcomeHeader user={data.user} />
+          <BalancesSection
+            balancesByCurrency={data.totalBalanceByCurrency}
+            totalBalance={data.totalBalance}
+          />
 
 
-    <DashboardLayout header="Dashboard">
-      <WelcomeHeader user={data.user} />
-      <BalancesSection
-        balancesByCurrency={data.totalBalanceByCurrency}
-        totalBalance={data.totalBalance}
-      />
+          <StatsSection stats={data.moneyStats} />
 
+          <QuickActions />
 
-      <StatsSection stats={data.moneyStats} />
-
-      <QuickActions />
-
-      <RecentTransactions
-        transactions={data.recentTransactions}
-      />
-    </DashboardLayout>
-  </>
-);
+          <RecentTransactions
+            transactions={data.recentTransactions}
+          />
+        </DashboardLayout>
+      }
+    </>
+  );
 };
 
 export default DashboardPage;

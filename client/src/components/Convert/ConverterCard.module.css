@@ -1,0 +1,162 @@
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.select {
+  width: 90px;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: var(--input-bg);
+  color: var(--text-primary);
+}
+
+.available {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.swap {
+  display: flex;
+  justify-content: center;
+  margin: 12px 0;
+}
+
+.rateBox {
+  background: var(--bg-page);
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 16px;
+}
+
+.rateRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.total {
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.convertBtn {
+  flex: 1;
+  background: var(--primary);
+  color: var(--primary-text);
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.lockBtn {
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.sub {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+input, select {
+  flex: 1;
+  padding: 10px;
+  background: var(--input-bg);
+  border: none;
+  border-radius: 8px;
+}
+
+.swap {
+  text-align: center;
+  margin: 12px 0;
+}
+
+.summary {
+  background: var(--bg-page);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 16px 0;
+}
+
+.summary div {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.primary {
+  flex: 1;
+  background: var(--primary);
+  color: var(--primary-text);
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.secondary {
+  padding: 12px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid var(--border-color);
+}

@@ -1,5 +1,6 @@
 import React from "react";
 import styles from "./TransactionRow.module.css";
+import { formatCurrency } from "../../utils/formatCurrency";
 const TransactionRow = ({ transaction, onClick }) => {
   const isDebit = transaction.amount > 0;
 
@@ -15,7 +16,7 @@ const TransactionRow = ({ transaction, onClick }) => {
       <div className={styles.right}>
         <div className={isDebit ? styles.debit : styles.credit}>
           {isDebit ? "-" : "+"}
-           {Math.abs(transaction.amount)} {transaction.currency}
+           {formatCurrency(Math.abs(transaction.amount),transaction.currency)}
         </div>
 
         <div

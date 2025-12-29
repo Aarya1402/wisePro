@@ -5,8 +5,26 @@
   padding: 20px;
 }
 
+/* Pagination Container */
 .pagination {
   display: flex;
   justify-content: center;
   margin-top: 20px;
+}
+
+/* Pagination Item (All Pagination items) */
+.pagination-component .MuiPaginationItem-root {
+  color: var(--primary); /* Default color for non-active items */
+  transition: color 0.3s ease; /* Smooth transition for color */
+}
+
+
+.pagination-component .MuiPaginationItem-root.Mui-selected {
+  background-color: var(--primary);  /* Use primary color for the active background */
+  color: var(--text-primary);/* Optional: Change text color to white when active */
+  border-radius: 50%;  /* Optional: Make it fully rounded if not already */
+}
+/* Optional: If you want to style the disabled pagination items */
+.pagination-component .MuiPaginationItem-root.Mui-disabled {
+  color: gray;  /* Disabled color */
 }

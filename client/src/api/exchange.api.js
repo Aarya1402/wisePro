@@ -5,55 +5,35 @@ const authHeaders = () => ({
   Authorization: `Bearer ${localStorage.getItem("token")}`,
 });
 
-/* ================================
-   1️⃣ LIVE RATE (NO LOCK)
-   ================================ */
-export const fetchRate = async ({ from, to, amount }) => {
+export const getRate = async (from, to) => {
   const res = await fetch(
-    `${BASIC_URL}/api/exchange/rate?from=${from}&to=${to}&amount=${amount}`,
-    {
-      headers: authHeaders(),
-    }
+    `${BASIC_URL}/api/exchange/rate?from=${from}&to=${to}`,
+    { headers: authHeaders() }
   );
-
-  if (!res.ok) {
-    throw new Error("Failed to fetch exchange rate");
-  }
-
+  if (!res.ok) throw new Error("Failed to fetch rate");
   return res.json();
-  // expected: { rate, convertedAmount, feePercent }
 };
 
-/* ================================
-   2️⃣ LOCK RATE (30 MIN)
-   ================================ */
-export const lockRate = async ({ from, to }) => {
+export const lockRate = async (from,to,rate,amount) => {
+
   const res = await fetch(`${BASIC_URL}/api/exchange/lock`, {
     method: "POST",
     headers: authHeaders(),
-    body: JSON.stringify({ from, to }),
+    body: JSON.stringify({ from, to, rate, amount }),
   });
-
-  if (!res.ok) {
-    throw new Error("Failed to lock exchange rate");
-  }
-
+  if (!res.ok) throw new Error("Failed to lock rate");
   return res.json();
 };
 
-/* ================================
-   3️⃣ CONVERT USING LOCKED RATE
-   ================================ */
-export const convertWithLock = async ({ from, to, amount }) => {
+export const convertWithLock = async ({ lockId }) => {
   const res = await fetch(`${BASIC_URL}/api/exchange/convert`, {
     method: "POST",
     headers: authHeaders(),
-    body: JSON.stringify({ from, to, amount }),
+    body: JSON.stringify({ lockId }),
   });
-
   if (!res.ok) {
-    throw new Error("Conversion failed");
+    const errorResponse = await res.json();  // Capture the response body
+    throw new Error(`Failed to lock rate: ${errorResponse.message || "Unknown error"}`);
   }
-
   return res.json();
 };

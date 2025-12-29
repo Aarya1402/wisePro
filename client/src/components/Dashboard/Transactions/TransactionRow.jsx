@@ -1,5 +1,5 @@
 import styles from "./TransactionRow.module.css";
-
+import { formatCurrency } from "../../../utils/formatCurrency";
 const TransactionRow = ({ transaction }) => {
   const isDebit = transaction.amount < 0;
 
@@ -16,7 +16,7 @@ const TransactionRow = ({ transaction }) => {
         className={`${styles.amount} ${isDebit ? styles.debit : styles.credit
           }`}
       >
-        {transaction.amount}
+        {formatCurrency(transaction.amount,transaction.currency)}
       </div>
     </div>
   );

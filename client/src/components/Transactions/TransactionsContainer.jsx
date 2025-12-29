@@ -51,8 +51,8 @@ const TransactionsContainer = ({
             count={pageCount}
             page={page}
             onChange={(_, value) => onPageChange(value)}
-            color="primary"
             shape="rounded"
+            className="pagination-component" 
           />
         </div>
       )}

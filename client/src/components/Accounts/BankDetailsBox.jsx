@@ -1,6 +1,6 @@
 import styles from "./BankDetailsBox.module.css";
 
-const BankDetailsBox = () => {
+const BankDetailsBox = ({account}) => {
   return (
     <div className={styles.box}>
       <strong>Bank Details</strong>

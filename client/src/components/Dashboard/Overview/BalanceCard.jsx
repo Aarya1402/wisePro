@@ -4,7 +4,7 @@ const BalanceCard = ({ data }) => {
   return (
     <div className={styles.card}>
       <div className={styles.amount}>
-        {data.totalBalance}
+        {data.totalBalance.toFixed(2)}
       </div>
       <div className={styles.currency}>
         {data.currency}

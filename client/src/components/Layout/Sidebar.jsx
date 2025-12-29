@@ -1,77 +1,80 @@
-import { useState } from "react";
 import styles from "./Sidebar.module.css";
 import Toast from "../common/Toast.jsx";
 import PlaidLinkHandler from "../PlaidLinkHandler.jsx";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
+import { useState } from "react";
 
 const Sidebar = () => {
-  const [active, setActive] = useState("Dashboard");
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const [linking, setLinking] = useState(false);
   const [showToast, setShowToast] = useState(false);
-  const navigate = useNavigate();
 
   const menuItems = [
-    { label: "Dashboard", route: "/dashboard" },
-    { label: "Send Money" },
-    { label: "Add Money" },
-    { label: "Request Money" },
-    { label: "Convert" },
-    { label: "Cards" },
-    { label: "Account Details", route: "/accounts" },
+    { label: "Dashboard", route: "/dashboard", exact:true},
+    { label: "Send Money", exact:true},
+    { label: "Add Money", exact:true},
+    { label: "Request Money", exact:true},
+    { label: "Convert", route: "/convert", exact:true},
+    { label: "Cards" , exact:true},
+    { label: "Account Details", route: "/accounts", exact:true},
     { label: "Recipients" },
-    { label: "Jars",route: "/jars" },
-    { label: "Assets" },
-    { label: "Scheduled Transfers" },
-    { label: "Batch Payments" },
-    { label: "Profile & Settings" },
-    { label: "Link Account", action: "link" },
-    { label: "Transactions Details", route: "/transactions" }
+    { label: "Jars", route: "/jars", exact:true},
+    { label: "Assets", exact:true},
+    { label: "Scheduled Transfers", exact:true},
+    { label: "Batch Payments", exact:true},
+    { label: "Profile & Settings", exact:true},
+    { label: "Link Account", action: "link", exact:true},
+    { label: "Transactions Details", route: "/transactions", exact:true},
   ];
 
   const handleItemClick = (item) => {
-    setActive(item.label);
-
-    // Route navigation
     if (item.route) {
       navigate(item.route);
       return;
     }
 
-    // Special action
     if (item.action === "link") {
       setLinking(true);
       return;
     }
 
-    // Default fallback → just log the item name
     console.log("Clicked menu item:", item.label);
   };
 
-  const logout = () => () => {
+  const logout = () => {
     localStorage.removeItem("token");
     navigate("/");
-  }
+  };
 
   return (
     <>
       <aside className={styles.sidebar}>
         <div className={styles.menu}>
           <div className={styles.section}>
-            {menuItems.map(item => (
-              <div
-                key={item.label}
-                className={`${styles.item} ${
-                  active === item.label ? styles.active : ""
-                }`}
-                onClick={() => handleItemClick(item)}
-              >
-                {item.label}
-              </div>
-            ))}
+            {menuItems.map((item) => {
+              const isActive =
+                item.route && location.pathname.startsWith(item.route);
+
+              return (
+                <div
+                  key={item.label}
+                  className={`${styles.item} ${
+                    isActive ? styles.active : ""
+                  }`}
+                  onClick={() => handleItemClick(item)}
+                >
+                  {item.label}
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        <div className={styles.logout} onClick={logout()}>Logout</div>
+        <div className={styles.logout} onClick={logout}>
+          Logout
+        </div>
       </aside>
 
       {linking && (

@@ -1,16 +1,17 @@
 import BalanceCard from "./BalanceCard";
 import SectionHeader from "../../common/SectionHeader";
+import { formatCurrency } from "../../../utils/formatCurrency";
 import styles from "./BalancesSection.module.css";
 
 const BalancesSection = ({ balancesByCurrency, totalBalance }) => (
   <div className={styles.container}>
     <SectionHeader
       title="Your Balances"
-      subtitle={`Total Balance: ${totalBalance}`}
+      subtitle={`Total Balance: ${formatCurrency(totalBalance, "USD")}`}
     />
-     <div className={styles.cards}>
+    <div className={styles.cards}>
       {balancesByCurrency.map(b => (
-       <BalanceCard key={b.currency} data={b} />
+        <BalanceCard key={b.currency} data={b} />
       ))}
     </div>
   </div>

@@ -16,7 +16,7 @@ const AccountDetailsCard = ({ account }) => {
       <AccountField label="IBAN" value="BE68 5390 0754 7034" copy />
       <AccountField label="BIC/SWIFT" value="TRWIBEB1XXX" copy />
 
-      <BankDetailsBox />
+      <BankDetailsBox account ={account}/>
     </div>
   );
 };
