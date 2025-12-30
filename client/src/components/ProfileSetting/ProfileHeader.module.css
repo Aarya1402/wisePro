@@ -1,0 +1,18 @@
+.profileHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profileHeader h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}

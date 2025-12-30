@@ -3,8 +3,8 @@
   top: 72px;
   right: 32px;
 
-  background: #16a34a;
-  color: white;
+  background: var(--primary);
+  color: var(--text-primary);
 
   padding: 10px 16px;
   border-radius: 8px;

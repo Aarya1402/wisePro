@@ -24,7 +24,7 @@ const Sidebar = () => {
     { label: "Assets", exact:true},
     { label: "Scheduled Transfers", exact:true},
     { label: "Batch Payments", exact:true},
-    { label: "Profile & Settings", exact:true},
+    { label: "Profile & Settings",route:"/profile", exact:true},
     { label: "Link Account", action: "link", exact:true},
     { label: "Transactions Details", route: "/transactions", exact:true},
   ];

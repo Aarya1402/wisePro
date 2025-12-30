@@ -9,6 +9,7 @@ import BudgetsPage from "./pages/BudgetsPage/BudgetsPage";
 import ConvertPage from "./pages/ConvertPage/ConvertPage";
 import { useLocation } from "react-router-dom";
 import Sidebar from "./components/Layout/Sidebar"; 
+import ProfileSettingsPage from "./pages/ProfileSettingsPage/ProfileSettingsPage";
 function AppContent() {
   const location = useLocation();
   const isAuthPage = location.pathname === "/";
@@ -25,6 +26,7 @@ function AppContent() {
         <Route path="/accounts" element={<AccountDetailsPage />} />
         <Route path="/jars" element={<BudgetsPage />} />"
         <Route path="/convert" element={<ConvertPage />} />
+        <Route path="/profile" element={<ProfileSettingsPage/>}/>
       </Routes>
     </>
   );

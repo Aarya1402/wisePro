@@ -22,7 +22,6 @@ app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/expenses", expenseRoutes);
 app.use("/api/budgets", budgetRoutes);
 app.use("/api/exchange", exchangeRoutes);
-
 app.use(errorMiddleware);
 
 export default app;

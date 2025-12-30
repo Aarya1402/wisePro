@@ -12,10 +12,10 @@ const AccountDetailsCard = ({ account }) => {
         Use these details to receive {account.balances.iso_currency_code} payments via SEPA
       </p>
 
-      <AccountField label="Account Holder" value="sheraz" />
+      <AccountField label="Account Name" value={account.official_name || account.name} />
       <AccountField label="IBAN" value="BE68 5390 0754 7034" copy />
       <AccountField label="BIC/SWIFT" value="TRWIBEB1XXX" copy />
-
+      <AccountField label="Current Balance" value={account.balances.current}/>
       <BankDetailsBox account ={account}/>
     </div>
   );

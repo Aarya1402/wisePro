@@ -1,0 +1,48 @@
+.btnPrimary {
+  margin-top: 12px;
+  align-self: flex-start;
+
+  background: var(--primary);
+  color: var(--primary-text);
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btnPrimary:hover {
+  opacity: 0.9;
+}
+.btnSecondary {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btnSecondary:hover {
+  background: var(--input-bg);
+}
+
+
+.btnDanger {
+  width: 100%;
+  margin-top: 12px;
+
+  background: var(--error);
+  color: white;
+  border: none;
+  border-radius: 8px;
+
+  padding: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btnDanger:hover {
+  opacity: 0.9;
+}
