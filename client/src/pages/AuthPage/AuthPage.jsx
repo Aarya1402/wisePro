@@ -20,7 +20,7 @@ const AuthPage = () => {
 
   const handleLoginSuccess = (token) => {
     localStorage.setItem("token", token);
-     navigate("/dashboard", { replace: true });
+    navigate("/dashboard", { replace: true });
   };
 
   const handleLoginMfaRequired = (userEmail) => {

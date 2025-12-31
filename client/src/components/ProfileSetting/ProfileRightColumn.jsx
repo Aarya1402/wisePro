@@ -7,7 +7,7 @@ export default function ProfileRightColumn({ user,onDeleteUser }) {
   return (
     <div className={styles.profileRight}>
       <AccountStatusCard user={user} />
-      <QuickActionsCard />
+      {/* <QuickActionsCard /> */}
       <DangerZoneCard onDeleteUser={onDeleteUser} />
     </div>
   );

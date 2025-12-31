@@ -66,12 +66,12 @@ const ConvertPage = () => {
             onLock={handleLock}
           />
 
-          <RateHistory />
+          {/* <RateHistory /> */}
         </div>
 
         <div className={styles.right}>
-          <AutoConvertCard />
-          <RateAlertsCard />
+          {/* <AutoConvertCard />
+          <RateAlertsCard /> */}
           <MidMarketBox />
           <FeeCalculator
             amount={amount}

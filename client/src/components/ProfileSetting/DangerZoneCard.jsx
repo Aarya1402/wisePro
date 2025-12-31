@@ -12,7 +12,7 @@ export default function DangerZoneCard({ onDeleteUser }) {
 
       <button
         className={btn.btnDanger}
-        onClick={onDeleteUser}   // 🔥 DELETE happens here
+        onClick={onDeleteUser}
       >
         Delete Account
       </button>

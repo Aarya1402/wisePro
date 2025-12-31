@@ -12,21 +12,21 @@ const Sidebar = () => {
   const [showToast, setShowToast] = useState(false);
 
   const menuItems = [
-    { label: "Dashboard", route: "/dashboard", exact:true},
-    { label: "Send Money", exact:true},
-    { label: "Add Money", exact:true},
-    { label: "Request Money", exact:true},
-    { label: "Convert", route: "/convert", exact:true},
-    { label: "Cards" , exact:true},
-    { label: "Account Details", route: "/accounts", exact:true},
-    { label: "Recipients" },
-    { label: "Jars", route: "/jars", exact:true},
-    { label: "Assets", exact:true},
-    { label: "Scheduled Transfers", exact:true},
-    { label: "Batch Payments", exact:true},
-    { label: "Profile & Settings",route:"/profile", exact:true},
-    { label: "Link Account", action: "link", exact:true},
-    { label: "Transactions Details", route: "/transactions", exact:true},
+    { label: "Dashboard", route: "/dashboard", exact: true },
+    // { label: "Send Money", exact:true},
+    // { label: "Add Money", exact:true},
+    // { label: "Request Money", exact:true},
+    { label: "Convert", route: "/convert", exact: true },
+    // { label: "Cards" , exact:true},
+    { label: "Account Details", route: "/accounts", exact: true },
+    // { label: "Recipients" },
+    { label: "Jars", route: "/jars", exact: true },
+    // { label: "Assets", exact:true},
+    // { label: "Scheduled Transfers", exact:true},
+    // { label: "Batch Payments", exact:true},
+    { label: "Profile & Settings", route: "/profile", exact: true },
+    { label: "Link Account", action: "link", exact: true },
+    { label: "Transactions Details", route: "/transactions", exact: true },
   ];
 
   const handleItemClick = (item) => {
@@ -60,9 +60,8 @@ const Sidebar = () => {
               return (
                 <div
                   key={item.label}
-                  className={`${styles.item} ${
-                    isActive ? styles.active : ""
-                  }`}
+                  className={`${styles.item} ${isActive ? styles.active : ""
+                    }`}
                   onClick={() => handleItemClick(item)}
                 >
                   {item.label}

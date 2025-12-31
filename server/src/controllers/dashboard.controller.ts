@@ -13,7 +13,7 @@ export const getDashboardController = async (
   try {
     const authReq = req as AuthRequest;
     const userId = authReq.user.userId;
-    
+    console.log(userId);
     const item = await prisma.plaidItem.findFirst({
       where: { userId },
     });

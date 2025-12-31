@@ -44,7 +44,7 @@ export const deleteUser = () => {
 };
 
 export const changePassword = (payload) => {
-  return userFetch("/api/user/changepassword", {
+  return userFetch("/api/auth/change-password", {
     method: "PATCH",
     body: payload,
   });

@@ -7,8 +7,8 @@ export default function ProfileLeftColumn({ user, onUpdateUser }) {
   return (
     <div className={styles.column}>
       <PersonalInfoCard user={user} onUpdateUser={onUpdateUser}/>
-      <NotificationPreferencesCard />
-      <SecuritySettingsCard user={user} />
+      {/* <NotificationPreferencesCard /> */}
+      <SecuritySettingsCard user={user} onUpdateUser={onUpdateUser} />
     </div>
   );
 }

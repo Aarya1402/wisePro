@@ -4,8 +4,13 @@ import btn from "./buttons.module.css";
 import ChangePasswordModal from "./ChangePasswordModal";
 import { useState } from "react"
 
-export default function SecuritySettingsCard({ user }) {
+export default function SecuritySettingsCard({ user, onUpdateUser }) {
   const [open, setOpen] = useState(false);
+  const handleMfaToggle = () => {
+    onUpdateUser({
+      mfaEnabled: !user.mfaEnabled, 
+    });
+  };
   return (
     <>
       <div className={cardStyles.card}>
@@ -15,7 +20,7 @@ export default function SecuritySettingsCard({ user }) {
           title="Two-Factor Authentication"
           description="Add an extra layer of security"
           action={
-            <button className={btn.btnSecondary}>
+            <button className={btn.btnSecondary}  onClick={handleMfaToggle} >
               {user.mfaEnabled ? "Enabled" : "Enable"}
             </button>
           }

@@ -59,10 +59,13 @@ export default function ProfileSettingsPage() {
     try {
       setLoading(true);
       await deleteUser(); // DELETE /api/user
+      setToastMessage("Account Deleted")
+       setTimeout(() =>{ 
+        setToastMessage("")
+        localStorage.removeItem("token");
+        window.location.href = "/";
+      }, 2000);
 
-      // clear auth & redirect
-      localStorage.removeItem("token");
-      window.location.href = "/login";
     } catch (err) {
       console.error(err);
       alert("Failed to delete account");
