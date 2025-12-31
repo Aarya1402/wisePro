@@ -8,7 +8,7 @@ export const normalizePlaidTransactions = (plaidResponse) => {
     name: tx.name || tx.merchant_name,
     date: tx.date,
     amount: tx.amount,
-    currency: tx.iso_currency_code,
+    currency: tx.iso_currency_code || "USD",
     pending: tx.pending,
     raw: tx,
   }));

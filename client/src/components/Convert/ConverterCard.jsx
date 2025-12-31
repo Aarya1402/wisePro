@@ -1,28 +1,38 @@
 import styles from "./ConverterCard.module.css";
 import React from "react";
-const ConverterCard = ({
-  amount,
-  setAmount,
+export default function ConverterCard({
+  draftAmount,
+  setDraftAmount,
+  appliedAmount,
   from,
   to,
   setFrom,
   setTo,
   rate,
   fee,
-  onConvert,
+  onApply,
   onLock,
-}) => {
+  onConvert,
+  lockId,
+}) {
+
+  const recipientGets = (appliedAmount * rate).toFixed(2);
+  const totalCost = (appliedAmount + fee).toFixed(2);
+
   return (
     <div className={styles.card}>
       <h3>Currency Converter</h3>
-      <p className={styles.sub}>Real mid-market exchange rate · Low transparent fees</p>
+      <p className={styles.sub}>
+        Real mid-market exchange rate · Low transparent fees
+      </p>
 
+      {/* YOU SEND (DRAFT) */}
       <label>You send</label>
       <div className={styles.row}>
         <input
           type="number"
-          value={amount}
-          onChange={(e) => setAmount(+e.target.value)}
+          value={draftAmount}
+          onChange={(e) => setDraftAmount(+e.target.value)}
         />
         <select value={from} onChange={(e) => setFrom(e.target.value)}>
           <option>USD</option>
@@ -34,9 +44,10 @@ const ConverterCard = ({
 
       <div className={styles.swap}>⇅</div>
 
+      {/* RECIPIENT GETS (APPLIED ONLY) */}
       <label>Recipient gets</label>
       <div className={styles.row}>
-        <input value={(amount * rate).toFixed(2) || 0} disabled />
+        <input value={recipientGets} disabled />
         <select value={to} onChange={(e) => setTo(e.target.value)}>
           <option>USD</option>
           <option>EUR</option>
@@ -45,27 +56,45 @@ const ConverterCard = ({
         </select>
       </div>
 
+      {/* SUMMARY */}
       <div className={styles.summary}>
         <div>
-          <strong>Exchange Rate</strong>
-          <span>1 {from} = {rate} {to}</span>
+          <span>Exchange Rate</span>
+          <strong>1 {from} = {rate} {to}</strong>
         </div>
+
         <div>
-          <strong>Fee</strong>
-          <span>{fee|| 0} {from}</span>
+          <span>Fee</span>
+          <strong>{fee} {from}</strong>
         </div>
+
         <div>
-          <strong>Total cost</strong>
-          <span>{(amount + fee).toFixed(2)} {from}</span>
+          <span>Total cost</span>
+          <strong>{totalCost} {from}</strong>
         </div>
       </div>
 
-      <div className={styles.actions}>
-        <button className={styles.primary} onClick={onConvert}>Convert Now</button>
-        <button className={styles.secondary} onClick={onLock}>Lock Rate</button>
-      </div>
+      {/* ACTIONS */}
+      <button className={styles.primary} onClick={onApply}>
+        Convert Now
+      </button>
+
+      {/* <button
+        className={styles.secondary}
+        onClick={onLock}
+        disabled={!appliedAmount}
+      >
+        Lock Rate
+      </button>
+
+      <button
+        className={styles.primary}
+        onClick={onConvert}
+        disabled={!lockId}
+      >
+        Confirm Convert
+      </button> */}
     </div>
   );
-};
+}
 
-export default ConverterCard;

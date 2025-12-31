@@ -19,6 +19,7 @@ const Sidebar = () => {
     { label: "Convert", route: "/convert", exact: true },
     // { label: "Cards" , exact:true},
     { label: "Account Details", route: "/accounts", exact: true },
+     { label: "Transactions Details", route: "/transactions", exact: true },
     // { label: "Recipients" },
     { label: "Jars", route: "/jars", exact: true },
     // { label: "Assets", exact:true},
@@ -26,7 +27,7 @@ const Sidebar = () => {
     // { label: "Batch Payments", exact:true},
     { label: "Profile & Settings", route: "/profile", exact: true },
     { label: "Link Account", action: "link", exact: true },
-    { label: "Transactions Details", route: "/transactions", exact: true },
+   
   ];
 
   const handleItemClick = (item) => {
