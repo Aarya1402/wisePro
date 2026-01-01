@@ -50,7 +50,8 @@ model Budget {
   category  String
   month     String   // YYYY-MM
   limit     Float
-  alertSent80  Boolean  @default(false)
+  notified80         Boolean  @default(false)
+  notified100        Boolean  @default(false)
   createdAt DateTime @default(now())
 
   user User @relation(fields: [userId], references: [id])

@@ -2,6 +2,11 @@ import { Request, Response } from "express";
 import { prisma } from "../config/prisma";
 import { plaidClient } from "../config/plaid";
 import { AuthRequest } from "../types/AuthRequest.type";
+import { sendBudgetAlertEmail } from "../services/sendBudgetAlertMail.service"
+
+const delay = (ms: number) =>
+  new Promise((resolve) => setTimeout(resolve, ms));
+
 export const setBudget = async (
   req: Request,
   res: Response
@@ -56,7 +61,9 @@ export const getBudgetSummary = async (
   const item = await prisma.plaidItem.findFirst({
     where: { userId: authReq.user.userId },
   });
-
+  const user = await prisma.user.findFirst({
+    where:{id : authReq.user.userId},
+  })
   if (!item) {
     res.status(404).json({ message: "No bank linked" });
     return;
@@ -69,7 +76,7 @@ export const getBudgetSummary = async (
 
   const transactions = response.data.added;
 
-  
+
   const expenses = transactions.filter(
     (tx) => tx.amount > 0 && !tx.pending
   );
@@ -90,10 +97,41 @@ export const getBudgetSummary = async (
           tx.personal_finance_category?.primary === b.category
       )
       .reduce((sum, tx) => sum + tx.amount, 0);
-
+    const percent =
+      b.limit > 0 ? Math.round((spent / b.limit) * 100) : 0;
     totalSpent += spent;
     totalLimit += b.limit;
+    if (user?.emailNotifications && percent >= 80 && percent < 100 && !b.notified80) {
+      await sendBudgetAlertEmail(
+        authReq.user.email,
+        b.category,
+        percent,
+        spent,
+        b.limit
+      );
 
+      await prisma.budget.update({
+        where: { id: b.id },
+        data: { notified80: true },
+      });
+     await delay(1200);  
+    }
+
+    if (user?.emailNotifications && percent >= 100 && !b.notified100) {
+      await sendBudgetAlertEmail(
+        authReq.user.email,
+        b.category,
+        percent,
+        spent,
+        b.limit
+      );
+
+      await prisma.budget.update({
+        where: { id: b.id },
+        data: { notified100: true },
+      });
+      await delay(1200); 
+    }
     summary[b.category] = {
       id: b.id,
       limit: b.limit,
@@ -128,7 +166,7 @@ export const updateBudget = async (
   const { category, month, limit } = req.body as {
     category?: string;
     month?: string;
-    limit: number;  
+    limit: number;
   };
   const { id } = req.params;
 
