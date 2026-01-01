@@ -72,3 +72,24 @@ model LockedExchangeRate {
   user User @relation(fields: [userId], references: [id])
 }
 
+model StockInvestment {
+  id            Int      @id @default(autoincrement())
+  userId        Int
+
+  name          String   
+  symbol        String   
+  exchange      String   
+  currency      String   
+  quantity      Float
+  buyPrice      Float
+  buyDate       DateTime
+
+  latestPrice   Float?
+  lastFetchedAt DateTime?
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([userId])
+  @@unique([userId, symbol, exchange])
+}

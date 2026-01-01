@@ -3,10 +3,7 @@ import { Request, Response } from "express";
 import { plaidClient } from "../config/plaid";
 import { normalizeExpense } from "../utils/normalizeExpense";
 import {prisma} from "../config/prisma";
-type AuthRequest = Request & {
-  user: { userId: number };
- 
-};
+import { AuthRequest } from "../types/AuthRequest.type";
 
 export const getExpenses = async (
   req: Request,
