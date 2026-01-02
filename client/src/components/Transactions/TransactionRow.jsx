@@ -4,7 +4,8 @@ import { formatCurrency } from "../../utils/formatCurrency";
 export default function TransactionRow({
   transaction,
   selectedCurrency,
-  rates
+  rates,
+  onClick
 }) {
   const isDebit = transaction.amount < 0;
 
@@ -21,7 +22,7 @@ export default function TransactionRow({
     }
   }
   return (
-    <div className={styles.row}>
+    <div className={styles.row} onClick={onClick}>
      <div>
         <div className={styles.name}>{transaction.name}</div>
         <div className={styles.date}>

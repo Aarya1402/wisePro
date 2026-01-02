@@ -1,0 +1,16 @@
+.modal {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 24px;
+  width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.section {
+  margin-top: 18px;
+}
+
+.section h4 {
+  margin-bottom: 8px;
+}

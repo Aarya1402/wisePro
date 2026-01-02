@@ -22,7 +22,7 @@ const Sidebar = () => {
      { label: "Transactions Details", route: "/transactions", exact: true },
     // { label: "Recipients" },
     { label: "Jars", route: "/jars", exact: true },
-    // { label: "Assets", exact:true},
+    { label: "My Investments", route:"/investments", exact:true},
     // { label: "Scheduled Transfers", exact:true},
     // { label: "Batch Payments", exact:true},
     { label: "Profile & Settings", route: "/profile", exact: true },

@@ -7,9 +7,11 @@ import TransactionsPage from "./pages/TransactionsPage/TransactionsPage";
 import AccountDetailsPage from "./pages/AccountDetailsPage/AccountDetailsPage";
 import BudgetsPage from "./pages/BudgetsPage/BudgetsPage";
 import ConvertPage from "./pages/ConvertPage/ConvertPage";
+import FinancialHealthPage from "./pages/FinancialHealthPage/FinancialHealthPage";
 import { useLocation } from "react-router-dom";
 import Sidebar from "./components/Layout/Sidebar"; 
 import ProfileSettingsPage from "./pages/ProfileSettingsPage/ProfileSettingsPage";
+import InvestmentsPage from "./pages/InvestmentsPage/InvestmentsPage";
 function AppContent() {
   const location = useLocation();
   const isAuthPage = location.pathname === "/";
@@ -27,6 +29,8 @@ function AppContent() {
         <Route path="/jars" element={<BudgetsPage />} />"
         <Route path="/convert" element={<ConvertPage />} />
         <Route path="/profile" element={<ProfileSettingsPage/>}/>
+        <Route path="/investments" element={<InvestmentsPage/>}/>
+        <Route path="/financialhealth" element={<FinancialHealthPage/>}/>
       </Routes>
     </>
   );

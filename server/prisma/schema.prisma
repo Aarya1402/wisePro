@@ -23,6 +23,7 @@ model User {
   plaidItems PlaidItem[]
   budgets    Budget[]
   lockedExchangeRates LockedExchangeRate[]
+  scores FinancialHealthScore[]
 }
 
 model MfaOtp {
@@ -92,4 +93,38 @@ model StockInvestment {
 
   @@index([userId])
   @@unique([userId, symbol, exchange])
+}
+
+model FinancialHealthScore {
+  id              Int      @id @default(autoincrement())
+
+  userId          Int
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+ 
+  score           Int      // 0–100 assigned by AI
+  status          String   // Excellent | Good | Fair | Needs Attention
+
+  savingsScore    Int
+  expensesScore   Int
+  budgetsScore    Int
+  investmentsScore Int
+  debtScore       Int
+
+  summary         String   @db.Text
+  strengths       Json     // string[]
+  weaknesses      Json     // string[]
+  recommendations Json     // string[]
+
+
+  aiResponse      Json
+
+  generatedAt     DateTime @default(now())
+  expiresAt       DateTime
+
+
+  modelUsed       String   @default("gemini-2.5-flash")
+
+  @@unique([userId])
+  @@index([userId])
 }

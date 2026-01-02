@@ -1,0 +1,58 @@
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+  gap:2px;
+}
+
+.card:hover {
+  box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+  transform: translateY(-2px);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.symbol {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.name {
+  font-size: 18px;
+  color: var(--text-primary);
+}
+
+.currency {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.details {
+  display: grid;
+
+  margin-top: 14px;
+  font-size: 17px;
+  gap: 12px;
+  margin-bottom: 3px;
+}
+
+.pl {
+  margin-top: 12px;
+  font-weight: 700;
+}
+
+.profit {
+  color: #16a34a;
+}
+
+.loss {
+  color: var(--error);
+}

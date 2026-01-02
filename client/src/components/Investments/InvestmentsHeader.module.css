@@ -1,0 +1,18 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.primary {
+  background: var(--primary);
+  color: var(--primary-text);
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+}
