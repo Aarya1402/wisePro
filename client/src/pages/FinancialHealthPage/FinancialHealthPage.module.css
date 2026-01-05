@@ -1,0 +1,59 @@
+.container {
+  display: grid;
+  gap: 20px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.scoreCircle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-text);
+  font-size: 40px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 16px 0;
+}
+
+.summary {
+  color: var(--text-secondary);
+}
+
+.muted {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.primaryBtn {
+  margin-top: 12px;
+  background: var(--primary);
+  color: var(--primary-text);
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.breakdownRow {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0;
+}
+
+.list {
+  padding-left: 18px;
+}
+
+.empty {
+  text-align: center;
+  padding: 40px;
+}

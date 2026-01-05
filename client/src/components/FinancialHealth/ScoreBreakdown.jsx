@@ -1,10 +1,11 @@
 import styles from "../../pages/FinancialHealthPage/FinancialHealthPage.module.css";
 export default function ScoreBreakdown({ breakdown }) {
+  console.log(breakdown);
   return (
     <div className={styles.card}>
       <h3>Score Breakdown</h3>
 
-      {Object.entries(breakdown).map(([key, value]) => (
+      {breakdown && Object.entries(breakdown).map(([key, value]) => (
         <div key={key} className={styles.breakdownRow}>
           <span>{formatLabel(key)}</span>
           <strong>{value}%</strong>

@@ -5,7 +5,7 @@ const authHeaders = () => ({
 });
 
 export const getFinancialScore = async () => {
-  const res = await fetch(`${BASIC_URL}/api/ai/financial-score`, {
+  const res = await fetch(`${BASIC_URL}/api/insights/financial-health`, {
     headers: authHeaders(),
   });
 
@@ -15,7 +15,7 @@ export const getFinancialScore = async () => {
 
 export const recalculateFinancialScore = async () => {
   const res = await fetch(
-    `${BASIC_URL}/api/ai/financial-score/recalculate`,
+    `${BASIC_URL}/api/insights/recalculate`,
     {
       method: "POST",
       headers: authHeaders(),

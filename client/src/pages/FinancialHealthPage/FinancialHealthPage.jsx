@@ -22,6 +22,7 @@ export default function FinancialHealthPage() {
     try {
       setLoading(true);
       const res = await getFinancialScore();
+      console.log(res);
       setData(res);
     } catch {
       setData(null);
@@ -38,6 +39,7 @@ export default function FinancialHealthPage() {
     try {
       setRecalculating(true);
       const res = await recalculateFinancialScore();
+      console.log("hey");
       setData(res);
     } finally {
       setRecalculating(false);
@@ -63,14 +65,16 @@ export default function FinancialHealthPage() {
         <ScoreCard
           score={data.score}
           summary={data.summary}
-          lastUpdated={data.lastCalculatedAt}
+          lastUpdated={data.generatedAt}
           onRecalculate={handleRecalculate}
           loading={recalculating}
         />
 
-        <ScoreBreakdown breakdown={data.breakdown} />
-
-        <InsightsList insights={data.insights} />
+        <ScoreBreakdown breakdown={data.aiResponse.factorBreakdown} />
+        <h3>Your strengths</h3>
+        <InsightsList insights={data.strengths} />
+<h3>Your weaknesses</h3>
+        <InsightsList insights={data.weaknesses} />
 
         <RecommendationsList recommendations={data.recommendations} />
       </div>
