@@ -46,3 +46,22 @@ export const getStockHistory = async (id) => {
   if (!res.ok) throw new Error("Failed to fetch history");
   return res.json();
 };
+
+export const fetchInvestmentSuggestions = async () => {
+  const res = await fetch(
+    `${BASIC_URL}/api/investments/suggestion`,
+    {
+      headers: authHeaders(),
+    }
+  );
+
+  if (res.status === 401) throw new Error("Unauthorized");
+
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new Error(body.message || "Failed to fetch investment suggestions");
+  }
+
+  return res.json();
+};
+

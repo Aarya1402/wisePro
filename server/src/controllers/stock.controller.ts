@@ -2,8 +2,15 @@ import { prisma } from "../config/prisma"
 import { AuthRequest } from "../types/AuthRequest.type";
 import { Request, Response } from "express";
 import { fetchLatestStockPrice } from "../services/latestStockPriceFetcher.service";
-
 import { fetchStockHistory } from "../services/getStockHistory.service";
+
+export function extractJson(text: string): string {
+  return text
+    .replace(/```json/g, "")
+    .replace(/```/g, "")
+    .trim();
+}
+
 const delay = (ms: number) =>
   new Promise((resolve) => setTimeout(resolve, ms));
 const TEN_MINUTES = 10 * 60 * 1000;
@@ -145,3 +152,148 @@ export const getStockHistory = async (req: Request, res: Response) => {
     res.status(500).json({ message: "Failed to fetch history" });
   }
 }
+
+
+import { genAI } from "../config/gemini";
+
+export const generateInvestmentSuggestions = async (
+  req: Request,
+  res: Response
+) => {
+  if (!req.user) {
+    res.status(401).json({ message: "Unauthorized" });
+    return;
+  }
+
+  const userId = req.user.userId;
+
+  try {
+    /** 1️⃣ Fetch user investments */
+    const investments = await prisma.stockInvestment.findMany({
+      where: { userId },
+      select: {
+        name: true,
+        symbol: true,
+        exchange: true,
+        currency: true,
+        quantity: true,
+        buyPrice: true,
+        latestPrice: true,
+        buyDate: true,
+      },
+    });
+
+    if (!investments.length) {
+      res.json({
+        summary: "No investments found.",
+        portfolioAnalysis: null,
+        recommendations: [],
+        generalGuidance: [
+          "Start investing to receive personalized insights.",
+        ],
+        disclaimer:
+          "This is AI-generated guidance and not financial advice.",
+      });
+      return;
+    }
+
+    /** 2️⃣ Prepare structured input for Gemini */
+    const investmentSnapshot = investments.map((inv) => ({
+      symbol: inv.symbol,
+      exchange: inv.exchange,
+      quantity: inv.quantity,
+      buyPrice: inv.buyPrice,
+      latestPrice: inv.latestPrice,
+      currency: inv.currency,
+      buyDate: inv.buyDate.toISOString().split("T")[0],
+    }));
+
+
+    /** 3️⃣ Gemini prompt (STRICT JSON OUTPUT) */
+    const prompt = `
+You are a professional financial investment advisor.
+
+Analyze the following stock investments and return ONLY valid JSON
+matching this exact schema:
+
+{
+  "summary": string,
+  "portfolioAnalysis": {
+    "diversification": string,
+    "riskLevel": "LOW" | "MEDIUM" | "HIGH",
+    "concentrationNotes": string
+  },
+  "recommendations": [
+    {
+      "symbol": string,
+      "exchange": string,
+      "action": "BUY_MORE" | "HOLD" | "REDUCE" | "REVIEW",
+      "reasoning": string
+    }
+  ],
+  "generalGuidance": string[]
+}
+
+User Investments:
+${JSON.stringify(investmentSnapshot, null, 2)}
+
+Rules:
+- each section can content upto 3 lines
+- Do not include markdown
+- Do not include explanations outside JSON
+- Base suggestions on long-term retail investing
+- Avoid guaranteed or legal claims
+`;
+    try {
+      const model = genAI.getGenerativeModel({
+        model: "gemini-2.5-flash",
+      });
+
+      const result = await model.generateContent(prompt);
+      const text = result.response.text();
+
+      let parsed;
+      try {
+        const cleanText = extractJson(text);
+        parsed = JSON.parse(cleanText);
+      } catch (err) {
+        console.error("Gemini JSON parse failed:", text);
+
+        res.status(500).json({
+          message: "AI response was not in expected format",
+          raw: text,
+        });
+        return;
+      }
+
+      /** ✅ Optional: basic shape validation */
+      if (
+        !parsed.summary ||
+        !parsed.portfolioAnalysis ||
+        !Array.isArray(parsed.recommendations)
+      ) {
+        res.status(500).json({
+          message: "AI response missing required fields",
+          raw: parsed,
+        });
+        return;
+      }
+
+      /** ✅ Final structured response */
+      res.json({
+        ...parsed,
+        disclaimer:
+          "This is AI-generated guidance for informational purposes only and not financial advice.",
+      });
+    } catch (error) {
+      console.error("Investment insights error:", error);
+      res.status(500).json({
+        message: "Failed to generate investment insights",
+      });
+    }
+
+  } catch (error) {
+    console.error("Investment insights error:", error);
+    res.status(500).json({ message: "Failed to generate investment insights" });
+  }
+};

@@ -4,13 +4,34 @@ import InvestmentsHeader from "../../components/Investments/InvestmentsHeader";
 import InvestmentsTable from "../../components/Investments/InvestmentsTable";
 import AddStockModal from "../../components/Investments/AddStockModal";
 import StockDetailsModal from "../../components/Investments/StockDetailsModal";
-import { refreshAllStocks } from "../../api/investments.api";
+import InvestmentSuggestionsModal from "../../components/Investments/InvestmentsSuggestionsModal";
+import { refreshAllStocks,fetchInvestmentSuggestions } from "../../api/investments.api";
 import styles from "./InvestmentsPage.module.css";
 
 export default function InvestmentsPage() {
   const [stocks, setStocks] = useState([]);
   const [showAdd, setShowAdd] = useState(false);
   const [selected, setSelected] = useState(null);
+
+  const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [data, setData] = useState(null);
+  const [error, setError] = useState(null);
+
+  const handleAISuggestions = async () => {
+    setOpen(true);
+    setLoading(true);
+    setError(null);
+
+    try {
+      const res = await fetchInvestmentSuggestions();
+      setData(res);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleRefreshAll = async () => {
     try {
@@ -24,11 +45,13 @@ export default function InvestmentsPage() {
     handleRefreshAll();
   }, []);
   return (
+    <>
     <DashboardLayout header="My Investments">
       <div className={styles.page}>
         <InvestmentsHeader
           onAdd={() => setShowAdd(true)}
           onRefreshAll={handleRefreshAll}
+          onAISuggestions={handleAISuggestions}
         />
 
         <InvestmentsTable
@@ -51,5 +74,13 @@ export default function InvestmentsPage() {
         />
       )}
     </DashboardLayout>
+      <InvestmentSuggestionsModal
+        open={open}
+        loading={loading}
+        data={data}
+        error={error}
+        onClose={() => setOpen(false)}
+      />
+      </>
   );
 }
