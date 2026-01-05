@@ -1,7 +1,7 @@
 import styles from "./BudgetJarCard.module.css";
 
 const BudgetJarCard = ({ name, saved, goal, month, color, onEdit }) => {
-  const progress = Math.min((saved / goal) * 100, 100);
+  const progress = Math.min((saved / goal) * 100);
 
   const isWarning = progress >= 80 && progress < 100;
   const isOver = progress >= 100;

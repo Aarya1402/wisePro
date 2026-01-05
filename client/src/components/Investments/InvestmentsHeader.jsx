@@ -5,7 +5,7 @@ export default function InvestmentsHeader({ onAdd, onRefreshAll }) {
     <div className={styles.header}>
       <h2>My Investments</h2>
       <div className={styles.actions}>
-        <button onClick={onRefreshAll}>Refresh All</button>
+        <button className={styles.primary} onClick={onRefreshAll}>Refresh All</button>
         <button className={styles.primary} onClick={onAdd}>
           Add Stock
         </button>

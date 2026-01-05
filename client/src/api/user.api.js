@@ -30,6 +30,7 @@ export const getUser = () => {
 
 /* ---------------- PATCH USER ---------------- */
 export const updateUser = (payload) => {
+  console.log(payload)
   return userFetch("/api/auth/update", {
     method: "PATCH",
     body: payload,

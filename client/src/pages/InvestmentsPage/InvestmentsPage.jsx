@@ -22,7 +22,7 @@ export default function InvestmentsPage() {
   };
   useEffect(() => {
     handleRefreshAll();
-  }, [stocks]);
+  }, []);
   return (
     <DashboardLayout header="My Investments">
       <div className={styles.page}>

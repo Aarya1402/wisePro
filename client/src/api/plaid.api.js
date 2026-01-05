@@ -28,10 +28,17 @@ export const exchangePublicToken = async (publicToken) => {
   return res.json();
 };
 
-export const fetchTransactions = async (startDate, endDate) => {
+export const fetchTransactions = async (
+  startDate,
+  endDate,
+  page = 1,
+  pageSize = 10
+) => {
   const params = new URLSearchParams({
     startDate,
     endDate,
+    page: String(page),
+    pageSize: String(pageSize),
   });
 
   const res = await fetch(
@@ -40,13 +47,14 @@ export const fetchTransactions = async (startDate, endDate) => {
       headers: authHeaders(),
     }
   );
-  // console.log("Fetch Transactions Response:", res);
 
   if (res.status === 401) throw new Error("Unauthorized");
+
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
     throw new Error(body.message || "Failed to fetch transactions");
   }
+
   return res.json();
 };
 
@@ -77,3 +85,44 @@ export const getTransactionsByAccountId = async (accountId) => {
   }
   return res.json();
 }
+
+export const fetchFilteredTransactions = async ({
+  startDate,
+  endDate,
+  page = 1,
+  pageSize = 10,
+  search,
+  minAmount,
+  maxAmount,
+  category,
+}) => {
+  const params = new URLSearchParams({
+    startDate,
+    endDate,
+    page: String(page),
+    pageSize: String(pageSize),
+  });
+
+  // optional filters
+  if (search) params.append("search", search);
+  if (minAmount !== undefined) params.append("minAmount", String(minAmount));
+  if (maxAmount !== undefined) params.append("maxAmount", String(maxAmount));
+  if (category) params.append("category", category);
+
+  const res = await fetch(
+    `${BASIC_URL}/api/plaid/transaction/filter?${params.toString()}`,
+    {
+      headers: authHeaders(),
+    }
+  );
+
+  if (res.status === 401) throw new Error("Unauthorized");
+
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new Error(body.message || "Failed to fetch filtered transactions");
+  }
+
+  return res.json();
+};
+

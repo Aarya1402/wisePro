@@ -1,18 +1,24 @@
 import styles from "./TransactionsToolbar.module.css";
 
 const TransactionsToolbar = ({
-  query,
-  onQueryChange,
+  onSearchInputChange,
+  searchInput,
   status,
   onStatusChange,
+  onSearchSubmit
 }) => {
   return (
     <div className={styles.toolbar}>
       <input
         className={styles.search}
         placeholder="Search transactions..."
-        value={query}
-        onChange={(e) => onQueryChange(e.target.value)}
+        value={searchInput}
+        onChange={(e) => onSearchInputChange(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") {
+            onSearchSubmit();
+          }
+        }}
       />
 
       <select

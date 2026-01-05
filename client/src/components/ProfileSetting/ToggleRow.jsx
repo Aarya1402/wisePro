@@ -1,22 +1,40 @@
 import styles from "./rows.module.css";
+import { useState, useCallback } from "react";
+import { updateUser } from "../../api/user.api";
 
-export default function ToggleRow({ label, defaultChecked,onUpdateUser }) {
-  const handleChange = (e) => {
-    const checked = e.target.checked;
+export default function ToggleRow({ user, label }) {
+  const [enabled, setEnabled] = useState(user.emailNotifications);
+  const [saving, setSaving] = useState(false);
 
-    if (onUpdateUser) {
-      onUpdateUser({
-      emailNotifications: !defaultChecked, 
-    });
-    }
-  };
+  const handleChange = useCallback(
+    async (value) => {
+      // ✅ Optimistic UI (no re-render outside this component)
+      setEnabled(value);
+      setSaving(true);
+
+      try {
+        // ✅ DIRECT DB UPDATE (no parent call)
+        await updateUser({
+          emailNotifications: value
+        });
+      } catch (err) {
+        console.error("Failed to update notification setting", err);
+
+        // ❌ rollback if API fails
+        setEnabled((prev) => !prev);
+      } finally {
+        setSaving(false);
+      }
+    },
+    []
+  );
 
   return (
     <div className={styles.row}>
       <span className={styles.label}>{label}</span>
 
       <label className={styles.switch}>
-        <input type="checkbox" defaultChecked={defaultChecked} onChange={handleChange}/>
+        <input type="checkbox" defaultChecked={enabled} onChange={(e) => handleChange(e.target.checked)} />
         <span className={styles.slider} />
       </label>
     </div>
