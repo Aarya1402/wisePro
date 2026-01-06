@@ -44,6 +44,15 @@ export default function InvestmentsPage() {
   useEffect(() => {
     handleRefreshAll();
   }, []);
+
+   if (loading) {
+    return (
+      <div className={styles.loaderWrapper}>
+        <Spinner />
+      </div>
+    );
+  }
+
   return (
     <>
     <DashboardLayout header="My Investments">

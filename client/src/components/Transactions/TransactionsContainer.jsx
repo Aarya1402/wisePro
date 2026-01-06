@@ -28,6 +28,7 @@ const TransactionsContainer = () => {
 
   // Fetch exchange rates when transactions or currency change
   useEffect(() => {
+    console.log(status);
     const fetchRates = async () => {
       const uniqueCurrencies = [
         ...new Set(transactions.map(tx => tx.currency))
@@ -58,7 +59,7 @@ const TransactionsContainer = () => {
     if (transactions.length) {
       fetchRates();
     }
-  }, [transactions, currency]);
+  }, [transactions, currency, status]);
 
   const handleSearchSubmit = () => {
     setPage(1); // reset pagination

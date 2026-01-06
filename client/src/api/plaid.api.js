@@ -95,6 +95,7 @@ export const fetchFilteredTransactions = async ({
   minAmount,
   maxAmount,
   category,
+  status
 }) => {
   const params = new URLSearchParams({
     startDate,
@@ -108,6 +109,8 @@ export const fetchFilteredTransactions = async ({
   if (minAmount !== undefined) params.append("minAmount", String(minAmount));
   if (maxAmount !== undefined) params.append("maxAmount", String(maxAmount));
   if (category) params.append("category", category);
+  if (status) params.append("status", status);
+
 
   const res = await fetch(
     `${BASIC_URL}/api/plaid/transaction/filter?${params.toString()}`,

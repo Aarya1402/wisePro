@@ -3,7 +3,7 @@ import { AuthRequest } from "../types/AuthRequest.type";
 import { Request, Response } from "express";
 import { fetchLatestStockPrice } from "../services/latestStockPriceFetcher.service";
 import { fetchStockHistory } from "../services/getStockHistory.service";
-
+import { finnhubClient } from "../services/finnhub.service";
 export function extractJson(text: string): string {
   return text
     .replace(/```json/g, "")
@@ -155,6 +155,7 @@ export const getStockHistory = async (req: Request, res: Response) => {
 
 
 import { genAI } from "../config/gemini";
+import { get, METHODS } from "node:http";
 
 export const generateInvestmentSuggestions = async (
   req: Request,
@@ -297,3 +298,62 @@ Rules:
     res.status(500).json({ message: "Failed to generate investment insights" });
   }
 };
+
+
+
+
+const ALLOWED_EXCHANGES = [
+  // US
+  "NASDAQ",
+  "NYSE",
+
+  // India
+  "NSE",
+  "BSE",
+];
+
+export const searchStocks = async (req: Request, res: Response) => {
+  try {
+    const query = String(req.query.q || "").trim();
+
+    if (query.length < 2) {
+      res.status(200).json({ success: true, data: [] });
+      return;
+    }
+
+    const apiKey = process.env.TWELVEDATA_API_KEY;
+    const url = `https://api.twelvedata.com/symbol_search?symbol=${query}&apikey=${apiKey}`;
+
+    const response = await fetch(url,{method:"GET"});
+    if (!response.ok) {
+      throw new Error("Failed to fetch stock price");
+    }
+    const json = await response.json();
+
+    const results = json.data.filter(
+        (item: any) =>
+          item.instrument_type === "Common Stock" &&
+          ALLOWED_EXCHANGES.includes(item.exchange)
+      )
+          .slice(0, 10)
+          .map((item: any) => ({
+            name: item.instrument_name,
+            symbol: item.symbol,
+            exchange: item.exchange,
+            currency: item.currency,
+          })) || [];
+
+    res.status(200).json({
+      success: true,
+      data: results
+    });
+  } catch (error: any) {
+    console.error("TwelveData stock search error:", error.message);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to search stocks",
+    });
+  }
+};
+

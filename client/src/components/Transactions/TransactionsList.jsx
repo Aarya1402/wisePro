@@ -19,7 +19,9 @@ const TransactionsList = ({ currency, rates, searchInput, searchQuery, status, c
       setLoading(true);
       try {
         // If there's a search query or any filters, use filtered endpoint
+        console.log(status)
         if (searchQuery || status !== "all" || category || minAmount !== undefined || maxAmount !== undefined) {
+          console.log(category)
           const res = await fetchFilteredTransactions({
             startDate: "2025-10-01",
             endDate: "2026-01-04",

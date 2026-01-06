@@ -7,7 +7,7 @@ export default function InsightsList({ insights }) {
 
       <ul className={styles.list}>
         {insights && insights.map((i, idx) => (
-          <li key={idx}>{i}</li>
+          <div className={styles.li}><li key={idx}>{i}</li></div>
         ))}
       </ul>
     </div>

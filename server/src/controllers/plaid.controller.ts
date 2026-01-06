@@ -303,6 +303,7 @@ export const fetchByFilter = async (req: Request, res: Response) => {
     minAmount,
     maxAmount,
     category,
+    status
   } = req.query;
 
 
