@@ -12,6 +12,7 @@ import { useLocation } from "react-router-dom";
 import Sidebar from "./components/Layout/Sidebar"; 
 import ProfileSettingsPage from "./pages/ProfileSettingsPage/ProfileSettingsPage";
 import InvestmentsPage from "./pages/InvestmentsPage/InvestmentsPage";
+import NewsPage from "./pages/NewsPage/NewsPage";
 function AppContent() {
   const location = useLocation();
   const isAuthPage = location.pathname === "/";
@@ -31,6 +32,8 @@ function AppContent() {
         <Route path="/profile" element={<ProfileSettingsPage/>}/>
         <Route path="/investments" element={<InvestmentsPage/>}/>
         <Route path="/financialhealth" element={<FinancialHealthPage/>}/>
+        <Route path="/news" element={<NewsPage/>}/>
+
       </Routes>
     </>
   );

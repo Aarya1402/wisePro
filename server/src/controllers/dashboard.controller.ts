@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import { prisma } from "../config/prisma";
 import {
   fetchPlaidAccounts,
-  fetchPlaidTransactions,
+  fetchAllPlaidTransactions
 } from "./plaid.controller";
 import { AuthRequest } from "../types/AuthRequest.type";
 
@@ -36,7 +36,7 @@ export const getDashboardController = async (
     ====================== */
     const [accounts, transactions] = await Promise.all([
       fetchPlaidAccounts(accessToken),
-      fetchPlaidTransactions(accessToken),
+      fetchAllPlaidTransactions({ accessToken: accessToken, startDate: "2025-10-01", endDate: "2026-01-04", }),
     ]);
 
     const cleanTransactions = transactions.filter(
@@ -85,8 +85,6 @@ export const getDashboardController = async (
     let moneyReceived = 0;
 
     cleanTransactions.forEach((tx) => {
-      const txDate = new Date(tx.date);
-      if (txDate < startOfMonth) return;
 
       if (tx.amount < 0) {
         moneySent += Math.abs(tx.amount);

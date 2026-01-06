@@ -7,7 +7,8 @@ import expenseRoutes from "./routes/expense.route";
 import budgetRoutes from "./routes/budget.routes";
 import dashboardRoutes from "./routes/dashboard.routes";
 import exchangeRoutes from "./routes/exchange.routes";
-import stockRoutes from "./routes/stock.routes"
+import stockRoutes from "./routes/stock.routes";
+import newsRoutes from "./routes/news.routes";
 import financialHealthRoutes from "./routes/financialHealth.routes";
 
 const cors = require('cors');
@@ -27,6 +28,7 @@ app.use("/api/budgets", budgetRoutes);
 app.use("/api/exchange", exchangeRoutes);
 app.use("/api/investments",stockRoutes);
 app.use("/api/insights",financialHealthRoutes);
+app.use("/api/news", newsRoutes);
 app.use(errorMiddleware);
 
 export default app;

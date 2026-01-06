@@ -238,15 +238,14 @@ export const fetchPlaidTransactions = async (accessToken: string) => {
     access_token: accessToken,
   });
 
-
   return response.data.added;
 };
 
 
-const fetchAllPlaidTransactions = async ({
+export const fetchAllPlaidTransactions = async ({
   accessToken,
-  startDate,
-  endDate,
+  startDate = "2025-10-01",
+  endDate = "2026-01-04",
 }: {
   accessToken: string;
   startDate: string;
