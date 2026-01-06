@@ -10,7 +10,7 @@ export default function TransactionRow({
   const isDebit = transaction.amount < 0;
 
   let displayAmount = Math.abs(transaction.amount);
-
+  if (!transaction.currency) transaction.currency = transaction.iso_currency_code;
   if (transaction.currency !== selectedCurrency) {
     const key = `${transaction.currency}->${selectedCurrency}`;
     const rate = rates[key];
@@ -23,7 +23,7 @@ export default function TransactionRow({
   }
   return (
     <div className={styles.row} onClick={onClick}>
-     <div>
+      <div>
         <div className={styles.name}>{transaction.name}</div>
         <div className={styles.date}>
           {new Date(transaction.date).toLocaleDateString()}
@@ -37,9 +37,9 @@ export default function TransactionRow({
         ) : (
           formatCurrency(displayAmount, selectedCurrency)
         )}
-        
+
       </div>
-   
+
     </div>
   );
 }

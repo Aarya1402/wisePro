@@ -3,26 +3,30 @@ import TransactionsToolbar from "./TransactionsToolbar";
 import TransactionsList from "./TransactionsList";
 import styles from "./TransactionsContainer.module.css";
 import CurrencyTabs from "../Accounts/CurrencyTabs";
-import { useEffect, useState,useRef} from "react";
+import { useEffect, useState, useRef } from "react";
 import { getRate } from "../../api/exchange.api";
 
 const PAGE_SIZE = 10;
 
-const TransactionsContainer = ({
-  transactions,
-  page,
-  total,
-  onPageChange,
-  onSearchInputChange,
-  searchInput,
-  status,
-  onStatusChange,
-  onSearchSubmit
-}) => {
+const TransactionsContainer = () => {
   const [currency, setCurrency] = useState("USD");
   const [rates, setRates] = useState({});
   const rateCacheRef = useRef({});
 
+  // Filter state
+  const [searchInput, setSearchInput] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [status, setStatus] = useState("all");
+  const [category, setCategory] = useState("");
+  const [minAmount, setMinAmount] = useState();
+  const [maxAmount, setMaxAmount] = useState();
+
+  // Pagination state
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
+  const [transactions, setTransactions] = useState([]);
+
+  // Fetch exchange rates when transactions or currency change
   useEffect(() => {
     const fetchRates = async () => {
       const uniqueCurrencies = [
@@ -56,6 +60,21 @@ const TransactionsContainer = ({
     }
   }, [transactions, currency]);
 
+  const handleSearchSubmit = () => {
+    setPage(1); // reset pagination
+    const trimmedSearchQuery = searchInput.trim();
+    setSearchQuery(trimmedSearchQuery);
+  };
+
+  const handlePageChange = (newPage) => {
+    setPage(newPage);
+  };
+
+  const handleTransactionsChange = ({ transactions: newTransactions, total: newTotal }) => {
+    setTransactions(newTransactions);
+    setTotal(newTotal);
+  };
+
   const pageCount = Math.ceil(total / PAGE_SIZE);
 
   return (
@@ -66,27 +85,35 @@ const TransactionsContainer = ({
       <CurrencyTabs value={currency} onChange={setCurrency} />
 
       <TransactionsToolbar
-        onSearchInputChange={onSearchInputChange}
-        searchInput = {searchInput}
+        onSearchInputChange={setSearchInput}
+        searchInput={searchInput}
         status={status}
-        onStatusChange={onStatusChange}
-        onSearchSubmit={onSearchSubmit}
-      />
-
-      <TransactionsList
-        transactions={transactions}
-        currency={currency}
-        rates={rates}
+        onStatusChange={setStatus}
+        onSearchSubmit={handleSearchSubmit}
       />
 
       {!transactions.length && <h3>No Transactions Available</h3>}
+      <TransactionsList
+        currency={currency}
+        rates={rates}
+        searchInput={searchInput}
+        searchQuery={searchQuery}
+        status={status}
+        category={category}
+        minAmount={minAmount}
+        maxAmount={maxAmount}
+        page={page}
+        onPageChange={handlePageChange}
+        onTransactionsChange={handleTransactionsChange}
+      />
+
 
       {total > PAGE_SIZE && (
         <div className={styles.pagination}>
           <Pagination
             count={pageCount}
             page={page}
-            onChange={(_, value) => onPageChange(value)}
+            onChange={(_, value) => handlePageChange(value)}
             shape="rounded"
           />
         </div>
