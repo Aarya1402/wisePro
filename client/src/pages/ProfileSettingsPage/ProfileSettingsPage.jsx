@@ -21,8 +21,7 @@ export default function ProfileSettingsPage() {
     try {
       setLoading(true);
       const response = await getUser();
-      console.log(response);
-      setUser(response);
+      setUser(response)
     } catch (err) {
       console.error(err);
       alert("Failed to load user");
@@ -35,7 +34,6 @@ export default function ProfileSettingsPage() {
   /* ---------------- PATCH USER ---------------- */
   const handleUpdateUser = async (payload) => {
     try {
-      console.log("called")
       setLoading(true);
       const data = await updateUser(payload); 
       setUser((prev) => ({

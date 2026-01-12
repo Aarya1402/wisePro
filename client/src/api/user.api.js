@@ -1,37 +1,30 @@
-import { BASIC_URL } from "../config/api";
+import { apiClient } from "../lib/axios";
 
 /**
- * Internal helper for user API calls
+ * Internal helper for user API calls using axios
  */
-const userFetch = async (endpoint, options = {}) => {
-  const token = localStorage.getItem("token");
-
-  const res = await fetch(`${BASIC_URL}${endpoint}`, {
-    headers: {
-      "Content-Type": "application/json",
-      ...(token && { Authorization: `Bearer ${token}` }),
-    },
-    ...options,
-    ...(options.body && { body: JSON.stringify(options.body) }),
-  });
-
-  if (!res.ok) {
-    const error = await res.json().catch(() => ({}));
-    throw new Error(error.message || "Request failed");
+const userRequest = async (endpoint, { method = "GET", body } = {}) => {
+  try {
+    const res = await apiClient({
+      url: endpoint,
+      method,
+      data: body,
+    });
+    return res.data;
+  } catch (error) {
+    const message = error.response?.data?.message || "Request failed";
+    throw new Error(message);
   }
-
-  return res.json();
 };
 
 /* ---------------- GET USER ---------------- */
 export const getUser = () => {
-  return userFetch("/api/auth/getuser");
+  return userRequest("/api/auth/getuser");
 };
 
 /* ---------------- PATCH USER ---------------- */
 export const updateUser = (payload) => {
-  console.log(payload)
-  return userFetch("/api/auth/update", {
+  return userRequest("/api/auth/update", {
     method: "PATCH",
     body: payload,
   });
@@ -39,13 +32,13 @@ export const updateUser = (payload) => {
 
 /* ---------------- DELETE USER ---------------- */
 export const deleteUser = () => {
-  return userFetch("/api/auth/delete", {
+  return userRequest("/api/auth/delete", {
     method: "DELETE",
   });
 };
 
 export const changePassword = (payload) => {
-  return userFetch("/api/auth/change-password", {
+  return userRequest("/api/auth/change-password", {
     method: "PATCH",
     body: payload,
   });

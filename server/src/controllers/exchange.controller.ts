@@ -17,7 +17,6 @@ export const getExchangeRate = async (
     res.status(400).json({ message: "from and to currencies are required" });
     return;
   }
-  console.log(`Fetching exchange rate from ${from} to ${to}`);
 
   try {
     const response = await axios.get(

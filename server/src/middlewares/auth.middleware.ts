@@ -33,8 +33,6 @@ export async function authMiddleware(
     // IMPORTANT: pass full header (e.g. "Bearer xxx") to utility
     const decoded = await verifyToken(authHeader);
     
-    console.log("authMiddleware - decoded payload:", decoded);
-    console.log("authMiddleware - decoded.userId:", decoded?.userId);
     
     if (!decoded || typeof decoded.userId !== 'number') {
       console.error("authMiddleware - Invalid decoded payload:", decoded);
@@ -44,7 +42,6 @@ export async function authMiddleware(
     }
 
     req.user = decoded;
-    console.log("authMiddleware - req.user set to:", req.user);
     next();
   } catch (error) {
     return res.status(401).json({

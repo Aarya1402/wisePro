@@ -1,31 +1,32 @@
-import { BASIC_URL } from "../config/api";
+import { apiClient } from "../lib/axios";
 
-const authHeaders = () => {
-  const token = localStorage.getItem("token");
-  const headers = { "Content-Type": "application/json" };
-  if (token) headers.Authorization = `Bearer ${token}`;
-  return headers;
+const handleError = (error, fallback = "Request failed") => {
+  if (error.response) {
+    if (error.response.status === 401) throw new Error("Unauthorized");
+    const message = error.response.data?.message;
+    throw new Error(message || fallback);
+  }
+  throw new Error(fallback);
 };
 
 export const createLinkToken = async () => {
-  const res = await fetch(`${BASIC_URL}/api/plaid/create-link-token`, {
-    method: "POST",
-    headers: authHeaders(),
-  });
-
-  if (!res.ok) throw new Error("Failed to create link token");
-  return res.json();
+  try {
+    const { data } = await apiClient.post("/api/plaid/create-link-token");
+    return data;
+  } catch (error) {
+    handleError(error, "Failed to create link token");
+  }
 };
 
 export const exchangePublicToken = async (publicToken) => {
-  const res = await fetch(`${BASIC_URL}/api/plaid/exchange-token`, {
-    method: "POST",
-    headers: authHeaders(),
-    body: JSON.stringify({ public_token: publicToken }),
-  });
-
-  if (!res.ok) throw new Error("Failed to exchange token");
-  return res.json();
+  try {
+    const { data } = await apiClient.post("/api/plaid/exchange-token", {
+      public_token: publicToken,
+    });
+    return data;
+  } catch (error) {
+    handleError(error, "Failed to exchange token");
+  }
 };
 
 export const fetchTransactions = async (
@@ -34,56 +35,40 @@ export const fetchTransactions = async (
   page = 1,
   pageSize = 10
 ) => {
-  const params = new URLSearchParams({
+  const params = {
     startDate,
     endDate,
-    page: String(page),
-    pageSize: String(pageSize),
-  });
+    page,
+    pageSize,
+  };
 
-  const res = await fetch(
-    `${BASIC_URL}/api/plaid/transactions?${params.toString()}`,
-    {
-      headers: authHeaders(),
-    }
-  );
-
-  if (res.status === 401) throw new Error("Unauthorized");
-
-  if (!res.ok) {
-    const body = await res.json().catch(() => ({}));
-    throw new Error(body.message || "Failed to fetch transactions");
+  try {
+    const { data } = await apiClient.get("/api/plaid/transactions", {
+      params,
+    });
+    return data;
+  } catch (error) {
+    handleError(error, "Failed to fetch transactions");
   }
-
-  return res.json();
 };
 
 export const fetchAccounts = async () => {
-  const res = await fetch(`${BASIC_URL}/api/plaid/accounts`, {
-    headers: authHeaders(),
-  });
-
-  if (res.status === 401) throw new Error("Unauthorized");
-  if (!res.ok) {
-    const body = await res.json().catch(() => ({}));
-    throw new Error(body.message || "Failed to fetch accounts");
+  try {
+    const { data } = await apiClient.get("/api/plaid/accounts");
+    return data;
+  } catch (error) {
+    handleError(error, "Failed to fetch accounts");
   }
-  return res.json();
 };
 
 export const getTransactionsByAccountId = async (accountId) => {
   // backend route: GET /api/transactions/:accountId
-  console.log("Fetching transactions for account ID:", accountId);
-  const res = await fetch(`${BASIC_URL}/api/transactions/${accountId}`, {
-    headers: authHeaders(),
-  });
-
-  if (res.status === 401) throw new Error("Unauthorized");
-  if (!res.ok) {
-    const body = await res.json().catch(() => ({}));
-    throw new Error(body.message || "Failed to fetch transactions for account");
+  try {
+    const { data } = await apiClient.get(`/api/transactions/${accountId}`);
+    return data;
+  } catch (error) {
+    handleError(error, "Failed to fetch transactions for account");
   }
-  return res.json();
 }
 
 export const fetchFilteredTransactions = async ({
@@ -97,35 +82,26 @@ export const fetchFilteredTransactions = async ({
   category,
   status
 }) => {
-  const params = new URLSearchParams({
+  const params = {
     startDate,
     endDate,
-    page: String(page),
-    pageSize: String(pageSize),
-  });
+    page,
+    pageSize,
+  };
 
-  // optional filters
-  if (search) params.append("search", search);
-  if (minAmount !== undefined) params.append("minAmount", String(minAmount));
-  if (maxAmount !== undefined) params.append("maxAmount", String(maxAmount));
-  if (category) params.append("category", category);
-  if (status) params.append("status", status);
+  if (search) params.search = search;
+  if (minAmount !== undefined) params.minAmount = minAmount;
+  if (maxAmount !== undefined) params.maxAmount = maxAmount;
+  if (category) params.category = category;
+  if (status) params.status = status;
 
-
-  const res = await fetch(
-    `${BASIC_URL}/api/plaid/transaction/filter?${params.toString()}`,
-    {
-      headers: authHeaders(),
-    }
-  );
-
-  if (res.status === 401) throw new Error("Unauthorized");
-
-  if (!res.ok) {
-    const body = await res.json().catch(() => ({}));
-    throw new Error(body.message || "Failed to fetch filtered transactions");
+  try {
+    const { data } = await apiClient.get("/api/plaid/transaction/filter", {
+      params,
+    });
+    return data;
+  } catch (error) {
+    handleError(error, "Failed to fetch filtered transactions");
   }
-
-  return res.json();
 };
 

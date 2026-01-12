@@ -2,8 +2,9 @@ import { prisma } from "../config/prisma"
 import { AuthRequest } from "../types/AuthRequest.type";
 import { Request, Response } from "express";
 import { fetchLatestStockPrice } from "../services/latestStockPriceFetcher.service";
-import { fetchStockHistory } from "../services/getStockHistory.service";
-import { finnhubClient } from "../services/finnhub.service";
+import { ALLOWED_EXCHANGES } from "../constants/allowedExchanges";
+import { httpClient } from "../lib/axios";
+import { TEN_MINUTES } from "../constants/tenMinutes";
 export function extractJson(text: string): string {
   return text
     .replace(/```json/g, "")
@@ -13,7 +14,7 @@ export function extractJson(text: string): string {
 
 const delay = (ms: number) =>
   new Promise((resolve) => setTimeout(resolve, ms));
-const TEN_MINUTES = 10 * 60 * 1000;
+
 
 const shouldRefetch = (lastFetchedAt?: Date | null) => {
   if (!lastFetchedAt) return true;
@@ -22,7 +23,6 @@ const shouldRefetch = (lastFetchedAt?: Date | null) => {
 export const refreshStockPrice = async (req: Request, res: Response) => {
   const authReq = req as AuthRequest;
   const stockId = Number(req.params.id);
-  console.log(req.params.id);
   const stock = await prisma.stockInvestment.findFirst({
     where: { id: stockId, userId: authReq.user.userId },
   });
@@ -130,28 +130,6 @@ export const refreshAllStocks = async (req: Request, res: Response) => {
   res.json(updatedStocks);
 };
 
-
-export const getStockHistory = async (req: Request, res: Response) => {
-  const authReq = req as AuthRequest;
-  const stockId = Number(req.params.id);
-  console.log(req.params.id);
-  const stock = await prisma.stockInvestment.findFirst({
-    where: { id: stockId, userId: authReq.user.userId },
-  });
-
-  if (!stock) {
-    res.status(404).json({ message: "Stock not found" });
-    return;
-  }
-  try {
-    const history = await fetchStockHistory(stock.symbol);
-    res.json(history);
-
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "Failed to fetch history" });
-  }
-}
 
 
 import { genAI } from "../config/gemini";
@@ -286,14 +264,14 @@ Rules:
         disclaimer:
           "This is AI-generated guidance for informational purposes only and not financial advice.",
       });
-    } catch (error) {
+    } catch (error: unknown) {
       console.error("Investment insights error:", error);
       res.status(500).json({
         message: "Failed to generate investment insights",
       });
     }
 
-  } catch (error) {
+  } catch (error: unknown) {
     console.error("Investment insights error:", error);
     res.status(500).json({ message: "Failed to generate investment insights" });
   }
@@ -302,15 +280,6 @@ Rules:
 
 
 
-const ALLOWED_EXCHANGES = [
-  // US
-  "NASDAQ",
-  "NYSE",
-
-  // India
-  "NSE",
-  "BSE",
-];
 
 export const searchStocks = async (req: Request, res: Response) => {
   try {
@@ -324,31 +293,42 @@ export const searchStocks = async (req: Request, res: Response) => {
     const apiKey = process.env.TWELVEDATA_API_KEY;
     const url = `https://api.twelvedata.com/symbol_search?symbol=${query}&apikey=${apiKey}`;
 
-    const response = await fetch(url,{method:"GET"});
-    if (!response.ok) {
-      throw new Error("Failed to fetch stock price");
-    }
-    const json = await response.json();
+    const response = await httpClient.get(url);
+    const json = response.data as {
+      data?: {
+        instrument_type?: string;
+        exchange: string;
+        instrument_name: string;
+        symbol: string;
+        currency: string;
+      }[];
+    };
 
-    const results = json.data.filter(
-        (item: any) =>
-          item.instrument_type === "Common Stock" &&
-          ALLOWED_EXCHANGES.includes(item.exchange)
-      )
-          .slice(0, 10)
-          .map((item: any) => ({
-            name: item.instrument_name,
-            symbol: item.symbol,
-            exchange: item.exchange,
-            currency: item.currency,
-          })) || [];
+    const results =
+      (json.data || [])
+        .filter(
+          (item) =>
+            item.instrument_type === "Common Stock" &&
+            ALLOWED_EXCHANGES.includes(item.exchange)
+        )
+        .slice(0, 10)
+        .map((item) => ({
+          name: item.instrument_name,
+          symbol: item.symbol,
+          exchange: item.exchange,
+          currency: item.currency,
+        })) || [];
 
     res.status(200).json({
       success: true,
       data: results
     });
-  } catch (error: any) {
-    console.error("TwelveData stock search error:", error.message);
+  } catch (error: unknown) {
+    if (error instanceof Error) {
+      console.error("TwelveData stock search error:", error.message);
+    } else {
+      console.error("TwelveData stock search unknown error:", error);
+    }
 
     res.status(500).json({
       success: false,

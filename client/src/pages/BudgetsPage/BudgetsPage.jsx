@@ -69,7 +69,6 @@ const BudgetsPage = () => {
   const handleUpdateJar = async (updated) => {
     setLoading(true);
     try {
-      console.log("handleUpdateJar called with:", updated);
       await updateBudget({
         id: updated.id,
         saved: updated.saved,

@@ -42,7 +42,6 @@ const Sidebar = () => {
       return;
     }
 
-    console.log("Clicked menu item:", item.label);
   };
 
   const logout = () => {

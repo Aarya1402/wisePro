@@ -5,7 +5,7 @@ import WelcomeHeader from "../../components/Dashboard/Overview/WelcomeHeader";
 import BalancesSection from "../../components/Dashboard/Overview/BalancesSection";
 import StatsSection from "../../components/Dashboard/Stats/StatsSection";
 import RecentTransactions from "../../components/Dashboard/Transactions/RecentTransactions";
-import { BASIC_URL } from "../../config/api";
+import { apiClient } from "../../lib/axios";
 import { useNavigate } from "react-router-dom";
 import styles from "./DashboardPage.module.css";
 
@@ -17,19 +17,8 @@ const DashboardPage = () => {
   const fetchDashboard = async () => {
     try {
       setLoading(true);
-      const res = await fetch(`${BASIC_URL}/api/dashboard`, {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        },
-      });
-
-      if (!res.ok) {
-        setData(null);
-        return;
-      }
-
-      const json = await res.json();
-      setData(json);
+      const res = await apiClient.get("/api/dashboard");
+      setData(res.data);
     } catch (err) {
       console.error(err);
       setData(null);

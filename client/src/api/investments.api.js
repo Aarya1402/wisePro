@@ -1,67 +1,41 @@
-import { BASIC_URL } from "../config/api";
-const authHeaders = () => ({
-  "Content-Type": "application/json",
-  Authorization: `Bearer ${localStorage.getItem("token")}`,
-});
+import { apiClient } from "../lib/axios";
 
 export const addStock = async (payload) => {
-  const res = await fetch(`${BASIC_URL}/api/investments/addstock`, {
-    method: "POST",
-    headers: authHeaders(true),
-    body: JSON.stringify(payload),
-  });
-  if (!res.ok) throw new Error("Failed to add stock");
-  return res.json();
+  const { data } = await apiClient.post("/api/investments/addstock", payload);
+  return data;
 };
 
 export const refreshStockPrice = async (id) => {
-  const res = await fetch(
-    `${BASIC_URL}/api/investments/getstockprice/${id}`,
-    {
-      method: "POST",
-      headers: authHeaders(),
-    }
+  const { data } = await apiClient.post(
+    `/api/investments/getstockprice/${id}`
   );
-  if (!res.ok) throw new Error("Failed to refresh stock");
-  return res.json();
+  return data;
 };
 
 export const refreshAllStocks = async () => {
-  const res = await fetch(
-    `${BASIC_URL}/api/investments/stocks/refresh-all`,
-    {
-      method: "PATCH",
-      headers: authHeaders(),
-    }
+  const { data } = await apiClient.patch(
+    "/api/investments/stocks/refresh-all"
   );
-  if (!res.ok) throw new Error("Failed to refresh all");
-  return res.json();
+  return data;
 };
 
 export const getStockHistory = async (id) => {
-  const res = await fetch(
-    `${BASIC_URL}/api/investments/getstockhistory/${id}`,
-    { headers: authHeaders() }
+  const { data } = await apiClient.get(
+    `/api/investments/getstockhistory/${id}`
   );
-  if (!res.ok) throw new Error("Failed to fetch history");
-  return res.json();
+  return data;
 };
 
 export const fetchInvestmentSuggestions = async () => {
-  const res = await fetch(
-    `${BASIC_URL}/api/investments/suggestion`,
-    {
-      headers: authHeaders(),
+  try {
+    const { data } = await apiClient.get("/api/investments/suggestion");
+    return data;
+  } catch (error) {
+    if (error.response?.status === 401) {
+      throw new Error("Unauthorized");
     }
-  );
-
-  if (res.status === 401) throw new Error("Unauthorized");
-
-  if (!res.ok) {
-    const body = await res.json().catch(() => ({}));
-    throw new Error(body.message || "Failed to fetch investment suggestions");
+    const message = error.response?.data?.message;
+    throw new Error(message || "Failed to fetch investment suggestions");
   }
-
-  return res.json();
 };
 

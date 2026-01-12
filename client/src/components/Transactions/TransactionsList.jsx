@@ -4,8 +4,7 @@ import TransactionDetailsModal from "./TransactionDetailsModal";
 import styles from "./TransactionsList.module.css";
 import { fetchTransactions, fetchFilteredTransactions } from "../../api/plaid.api";
 import Spinner from "../Spinner/Spinner";
-
-const PAGE_SIZE = 10;
+import { PAGE_SIZE } from "../../constants/pageSize";
 
 const TransactionsList = ({ currency, rates, searchInput, searchQuery, status, category, minAmount, maxAmount, page, onPageChange, onTransactionsChange }) => {
   const [transactions, setTransactions] = useState([]);
@@ -19,9 +18,7 @@ const TransactionsList = ({ currency, rates, searchInput, searchQuery, status, c
       setLoading(true);
       try {
         // If there's a search query or any filters, use filtered endpoint
-        console.log(status)
         if (searchQuery || status !== "all" || category || minAmount !== undefined || maxAmount !== undefined) {
-          console.log(category)
           const res = await fetchFilteredTransactions({
             startDate: "2025-10-01",
             endDate: "2026-01-04",

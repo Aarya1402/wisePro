@@ -3,14 +3,13 @@ import { plaidClient } from "../config/plaid";
 import { prisma } from "../config/prisma";
 import { Products, CountryCode } from "plaid";
 import { applyTransactionFilters } from "../utils/transactionFilters";
+import { PlaidTransaction } from "../types/PlaidTransaction.type";
 
 /**
  * Create Plaid link token
  */
 export const createLinkToken = async (req: Request, res: Response) => {
   try {
-    console.log("createLinkToken - req.user:", req.user);
-    console.log("createLinkToken - req.user type:", typeof req.user);
 
 
     if (!req.user) {
@@ -23,8 +22,6 @@ export const createLinkToken = async (req: Request, res: Response) => {
     const userId = req.user.userId;
 
 
-    console.log("createLinkToken - userId extracted:", userId);
-    console.log("createLinkToken - userId type:", typeof userId);
 
 
     if (userId === undefined || userId === null || typeof userId !== 'number') {
@@ -130,7 +127,6 @@ export const getAccounts = async (req: Request, res: Response) => {
       iban: internationalNumbers.find((n) => n.account_id === account.account_id)?.iban,
       bic: internationalNumbers.find((n) => n.account_id === account.account_id)?.bic,
     }));
-    console.log("getAccounts - accountsWithAuth:", accountsWithAuth);
     res.json(accountsWithAuth);
   } catch (error) {
     console.error(error);
@@ -139,8 +135,8 @@ export const getAccounts = async (req: Request, res: Response) => {
 };
 
 
-const normalizePlaidTransactions = (transactions: any[]) => {
-  return transactions.map(tx => ({
+const normalizePlaidTransactions = (transactions: PlaidTransaction[]) => {
+  return transactions.map((tx) => ({
     id: tx.transaction_id,
     name: tx.name || tx.merchant_name || "Unknown",
     date: tx.date,
@@ -251,7 +247,7 @@ export const fetchAllPlaidTransactions = async ({
   startDate: string;
   endDate: string;
 }) => {
-  let allTransactions: any[] = [];
+  let allTransactions: PlaidTransaction[] = [];
   let offset = 0;
   const count = 100;
 
@@ -339,7 +335,6 @@ export const fetchByFilter = async (req: Request, res: Response) => {
     });
 
 
-    console.log(transactions);
     /** 3️⃣ Apply filters (separate function) */
     transactions = applyTransactionFilters(transactions, {
       search: search ? String(search) : undefined,

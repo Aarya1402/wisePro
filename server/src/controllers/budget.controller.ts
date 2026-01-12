@@ -183,7 +183,7 @@ export const updateBudget = async (
   }
 
   // Prepare the update data by filtering out undefined properties
-  const updateData: any = {};
+  const updateData: { limit?: number } = {};
   if (limit !== undefined) {
     updateData.limit = limit;  // Only include limit if it's provided
   }

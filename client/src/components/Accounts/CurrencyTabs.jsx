@@ -1,6 +1,5 @@
 import styles from "./CurrencyTabs.module.css";
-
-const currencies = ["USD", "EUR", "GBP","INR"];
+import { currencies } from "../../constants/currencies";
 
 const CurrencyTabs = ({ value, onChange }) => {
   return (

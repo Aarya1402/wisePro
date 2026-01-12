@@ -1,7 +1,11 @@
 import { prisma } from "../config/prisma";
 import { plaidClient } from "../config/plaid";
 
-export const buildFinancialMetrics = async (userId: number) => {
+export type FinancialMetrics = Awaited<
+  ReturnType<typeof buildFinancialMetricsInternal>
+>;
+
+const buildFinancialMetricsInternal = async (userId: number) => {
   const now = new Date();
   const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
 
@@ -115,3 +119,7 @@ export const buildFinancialMetrics = async (userId: number) => {
     },
   };
 };
+
+export const buildFinancialMetrics = async (
+  userId: number
+): Promise<FinancialMetrics> => buildFinancialMetricsInternal(userId);

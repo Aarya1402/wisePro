@@ -22,7 +22,6 @@ export default function FinancialHealthPage() {
     try {
       setLoading(true);
       const res = await getFinancialScore();
-      console.log(res);
       setData(res);
     } catch {
       setData(null);
@@ -39,7 +38,6 @@ export default function FinancialHealthPage() {
     try {
       setRecalculating(true);
       const res = await recalculateFinancialScore();
-      console.log("hey");
       setData(res);
     } finally {
       setRecalculating(false);

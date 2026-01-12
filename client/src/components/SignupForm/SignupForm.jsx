@@ -4,7 +4,7 @@ import Input from "../Input/Input";
 import Button from "../Button/Button";
 import Toggle from "../Toggle/Toggle";
 import styles from "./SignupForm.module.css";
-import { BASIC_URL } from "../../config/api";
+import { apiClient } from "../../lib/axios";
 
 const SignupForm = ({ onSignupSuccess }) => {
   const [mfaEnabled, setMfaEnabled] = useState(false);
@@ -20,20 +20,18 @@ const SignupForm = ({ onSignupSuccess }) => {
     submittingRef.current = true;
     setSubmitting(true);
     try {
-      const response = await fetch(`${BASIC_URL}/api/auth/signup`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
+      const response = await apiClient.post(
+        "/api/auth/signup",
+        {
           ...data,
           mfaEnabled,
-        }),
-      });
+        },
+        { validateStatus: () => true }
+      );
 
-      const result = await response.json();
+      const result = response.data;
 
-      if (!response.ok) {
+      if (response.status < 200 || response.status >= 300) {
         // No form-level error display as per requirements
         console.error("Signup failed:", result.message || result);
         return;

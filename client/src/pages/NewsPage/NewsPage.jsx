@@ -24,7 +24,7 @@ export default function NewsPage() {
   }, []);
 
   return (
-    <DashboardLayout>
+    <DashboardLayout header="Market News">
       <div className={styles.page}>
         <h2 className={styles.title}>Market News</h2>
         <p className={styles.subtitle}>

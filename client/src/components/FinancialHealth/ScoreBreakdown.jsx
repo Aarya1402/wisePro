@@ -1,6 +1,5 @@
 import styles from "../../pages/FinancialHealthPage/FinancialHealthPage.module.css";
 export default function ScoreBreakdown({ breakdown }) {
-  console.log(breakdown);
   return (
     <div className={styles.card}>
       <h3>Score Breakdown</h3>

@@ -5,9 +5,7 @@ import styles from "./TransactionsContainer.module.css";
 import CurrencyTabs from "../Accounts/CurrencyTabs";
 import { useEffect, useState, useRef } from "react";
 import { getRate } from "../../api/exchange.api";
-
-const PAGE_SIZE = 10;
-
+import { PAGE_SIZE } from "../../constants/pageSize";
 const TransactionsContainer = () => {
   const [currency, setCurrency] = useState("USD");
   const [rates, setRates] = useState({});
@@ -28,7 +26,6 @@ const TransactionsContainer = () => {
 
   // Fetch exchange rates when transactions or currency change
   useEffect(() => {
-    console.log(status);
     const fetchRates = async () => {
       const uniqueCurrencies = [
         ...new Set(transactions.map(tx => tx.currency))

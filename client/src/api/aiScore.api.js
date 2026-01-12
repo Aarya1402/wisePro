@@ -1,27 +1,11 @@
-import { BASIC_URL } from "../config/api";
-
-const authHeaders = () => ({
-  Authorization: `Bearer ${localStorage.getItem("token")}`,
-});
+import { apiClient } from "../lib/axios";
 
 export const getFinancialScore = async () => {
-  const res = await fetch(`${BASIC_URL}/api/insights/financial-health`, {
-    headers: authHeaders(),
-  });
-
-  if (!res.ok) throw new Error("Failed to fetch AI score");
-  return res.json();
+  const { data } = await apiClient.get("/api/insights/financial-health");
+  return data;
 };
 
 export const recalculateFinancialScore = async () => {
-  const res = await fetch(
-    `${BASIC_URL}/api/insights/recalculate`,
-    {
-      method: "POST",
-      headers: authHeaders(),
-    }
-  );
-
-  if (!res.ok) throw new Error("Failed to recalculate score");
-  return res.json();
+  const { data } = await apiClient.post("/api/insights/recalculate");
+  return data;
 };

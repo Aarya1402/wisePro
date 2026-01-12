@@ -1,3 +1,5 @@
+import { PlaidTransaction } from "../types/PlaidTransaction.type";
+
 type FilterParams = {
     search?: string;
     minAmount?: string;
@@ -7,7 +9,7 @@ type FilterParams = {
 
 
 export const applyTransactionFilters = (
-    transactions: any[],
+    transactions: PlaidTransaction[],
     filters: FilterParams
 ) => {
     let result = transactions;

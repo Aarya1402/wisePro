@@ -5,7 +5,14 @@ import { sendEmail } from "./email.service";
 import { createMfaOtp } from "./mfa.service";
 import { verifyToken } from "../utils/verifyToken";
 
-export const signup = async (data: any) => {
+interface SignupInput {
+  name: string;
+  email: string;
+  password: string;
+  mfaEnabled: boolean;
+}
+
+export const signup = async (data: SignupInput) => {
   const hashed = await hashPassword(data.password);
 
   const user = await prisma.user.create({
@@ -85,7 +92,6 @@ export const login = async (email: string, password: string) => {
   }
 
   const token = signToken({ userId: user.id, email: user.email });
-  console.log("Generated token:", token);
   return { token };
 };
 
@@ -109,7 +115,6 @@ export const verifyMfa = async (email: string, code: string) => {
 export const getUserFromToken = async (token: string) => {
   const payload = await verifyToken(token);
   if (!payload) throw new Error("Invalid token");
-  console.log("Token payload:", payload);
   const user = await prisma.user.findUnique({ where: { id: payload.userId } });
   if (!user) throw new Error("User not found");
 

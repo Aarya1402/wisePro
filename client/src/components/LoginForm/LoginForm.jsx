@@ -3,7 +3,7 @@ import { useState, useRef } from "react";
 import Input from "../Input/Input";
 import Button from "../Button/Button";
 import styles from "./LoginForm.module.css";
-import { BASIC_URL } from "../../config/api";
+import { apiClient } from "../../lib/axios";
 
 const LoginForm = ({ onSuccess, onMfaRequired }) => {
   const {
@@ -20,17 +20,12 @@ const LoginForm = ({ onSuccess, onMfaRequired }) => {
     submittingRef.current = true;
     setSubmitting(true);
     try {
-      const response = await fetch(`${BASIC_URL}/api/auth/login`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
+      const response = await apiClient.post("/api/auth/login", data, {
+        validateStatus: () => true,
       });
-      console.log("Login response status:", response.status);
-      const result = await response.json();
+      const result = response.data;
 
-      if (!response.ok) {
+      if (response.status < 200 || response.status >= 300) {
         // No form-level error display as per requirements
         console.error("Login failed:", result.message || result);
         return;

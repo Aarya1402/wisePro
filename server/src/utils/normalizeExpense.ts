@@ -1,4 +1,6 @@
-export const normalizeExpense = (tx: any) => ({
+import { PlaidTransaction } from "../types/PlaidTransaction.type";
+
+export const normalizeExpense = (tx: PlaidTransaction) => ({
   id: tx.transaction_id,
   name: tx.merchant_name || tx.name,
   amount: tx.amount,

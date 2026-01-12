@@ -1,39 +1,29 @@
-import { BASIC_URL } from "../config/api";
-
-const authHeaders = () => ({
-  "Content-Type": "application/json",
-  Authorization: `Bearer ${localStorage.getItem("token")}`,
-});
+import { apiClient } from "../lib/axios";
 
 export const getRate = async (from, to) => {
-  const res = await fetch(
-    `${BASIC_URL}/api/exchange/rate?from=${from}&to=${to}`,
-    { headers: authHeaders() }
-  );
-  if (!res.ok) throw new Error("Failed to fetch rate");
-  return res.json();
+  const { data } = await apiClient.get("/api/exchange/rate", {
+    params: { from, to },
+  });
+  return data;
 };
 
 export const lockRate = async (from,to,rate,amount) => {
 
-  const res = await fetch(`${BASIC_URL}/api/exchange/lock`, {
-    method: "POST",
-    headers: authHeaders(),
-    body: JSON.stringify({ from, to, rate, amount }),
+  const { data } = await apiClient.post("/api/exchange/lock", {
+    from,
+    to,
+    rate,
+    amount,
   });
-  if (!res.ok) throw new Error("Failed to lock rate");
-  return res.json();
+  return data;
 };
 
 export const convertWithLock = async ({ lockId }) => {
-  const res = await fetch(`${BASIC_URL}/api/exchange/convert`, {
-    method: "POST",
-    headers: authHeaders(),
-    body: JSON.stringify({ lockId }),
-  });
-  if (!res.ok) {
-    const errorResponse = await res.json();  // Capture the response body
-    throw new Error(`Failed to lock rate: ${errorResponse.message || "Unknown error"}`);
+  try {
+    const { data } = await apiClient.post("/api/exchange/convert", { lockId });
+    return data;
+  } catch (error) {
+    const message = error.response?.data?.message || "Unknown error";
+    throw new Error(`Failed to lock rate: ${message}`);
   }
-  return res.json();
 };

@@ -1,5 +1,5 @@
 import jwt from "jsonwebtoken";
-import { env } from "../config/env";
+
 
 interface JwtPayload {
     userId: number;
@@ -11,35 +11,34 @@ interface JwtPayload {
 export async function verifyToken(token: string): Promise<JwtPayload> {
     if (!token) throw new Error("No token provided");
     token = token.split(" ")[1];
-    console.log("Token without 'Bearer' prefix:", token);
 
 
 
-    const secret = env.JWT_SECRET || process.env.JWT_SECRET;
+    const secret = process.env.JWT_SECRET;
     if (!secret) throw new Error("JWT secret not configured");
 
-    console.log("Verifying token:", token);
-    console.log("Using secret:", secret);
     // Clean token to remove leading/trailing whitespace and extra quotes
     token = token.trim().replace(/['"]+/g, '');  // Removes quotes if any
-    console.log("Cleaned token:", token);
 
     return new Promise((resolve, reject) => {
         try {
             // Decode the token first to check if it's expired
-            const decoded = jwt.decode(token) as JwtPayload;
-            console.log("Decoded token:", decoded);
+            const decoded = jwt.decode(token) as JwtPayload | null;
 
-            const verified = jwt.verify(token, secret, { algorithms: ['HS256'] }) as JwtPayload;
-            console.log("Verified token payload:", verified);
+            const verified = jwt.verify(token, secret, {
+                algorithms: ["HS256"],
+            }) as JwtPayload;
             resolve(verified);
-        } catch (err: any) {
-            if (err.name === 'TokenExpiredError') {
-                console.error('Token has expired');
-                reject(new Error('Token has expired'));
+        } catch (err: unknown) {
+            if (err instanceof jwt.TokenExpiredError) {
+                console.error("Token has expired");
+                reject(new Error("Token has expired"));
+            } else if (err instanceof Error) {
+                console.error("Invalid token:", err.message);
+                reject(new Error("Invalid token"));
             } else {
-                console.error('Invalid token:', err.message);
-                reject(new Error('Invalid token'));
+                console.error("Unknown token verification error:", err);
+                reject(new Error("Invalid token"));
             }
         }
     });

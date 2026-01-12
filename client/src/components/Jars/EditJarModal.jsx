@@ -2,7 +2,6 @@ import { useState,useEffect } from "react";
 import styles from "./EditJarModal.module.css";
 
 const EditJarModal = ({ open, jar, onClose, onSave }) => {
-  console.log("EditJarModal jar:", jar);
   const [saved, setSaved] = useState(0);
   const [goal, setGoal] = useState(0);
   useEffect(() => {

@@ -4,7 +4,7 @@ import styles from "./AuthPage.module.css";
 import AuthCard from "../../components/AuthCard/AuthCard";
 import EmailSentCard from "../../components/EmailSentCard/EmailSentCard";
 import OtpVerificationCard from "../../components/OtpVerificationCard/OtpVerificationCard";
-import { BASIC_URL } from "../../config/api";
+import { apiClient } from "../../lib/axios";
 
 const AuthPage = () => {
   const [step, setStep] = useState("login");
@@ -32,17 +32,15 @@ const AuthPage = () => {
     try {
       setOtpError("");
 
-      const response = await fetch(`${BASIC_URL}/api/auth/verify-mfa`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email, otp }),
-      });
+      const response = await apiClient.post(
+        "/api/auth/verify-mfa",
+        { email, otp },
+        { validateStatus: () => true }
+      );
 
-      const result = await response.json();
+      const result = response.data;
 
-      if (!response.ok) {
+      if (response.status < 200 || response.status >= 300) {
         setOtpError(result.message || "Invalid or expired OTP");
         return;
       }

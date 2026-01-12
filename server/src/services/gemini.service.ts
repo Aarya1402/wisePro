@@ -1,5 +1,6 @@
 import { genAI } from "../config/gemini";
 import { buildFinancialHealthPrompt } from "../ai/financialHealth.prompt";
+import type { FinancialMetrics } from "./financialMetrics.service";
 
 export function extractJson(text: string): string {
   return text
@@ -8,7 +9,7 @@ export function extractJson(text: string): string {
     .trim();
 }
 
-export const generateFinancialHealthAI = async (metrics: any) => {
+export const generateFinancialHealthAI = async (metrics: FinancialMetrics) => {
   const model = genAI.getGenerativeModel({
     model: "gemini-2.5-flash",
   });

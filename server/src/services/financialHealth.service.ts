@@ -1,4 +1,5 @@
 import { prisma } from "../config/prisma";
+import { Prisma } from "@prisma/client";
 import { buildFinancialMetrics } from "./financialMetrics.service";
 import { generateFinancialHealthAI } from "./gemini.service";
 import { validateFinancialHealthAI } from "../ai/financialHealthValidator.validator";
@@ -9,7 +10,7 @@ export const generateAndSaveFinancialHealth = async (
   const metrics = await buildFinancialMetrics(userId);
   const aiRaw = await generateFinancialHealthAI(metrics);
   const ai = validateFinancialHealthAI(aiRaw);
-
+  const aiJson = JSON.parse(JSON.stringify(ai)) as Prisma.InputJsonValue;
   const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
 
   return prisma.financialHealthScore.upsert({
@@ -26,7 +27,7 @@ export const generateAndSaveFinancialHealth = async (
       strengths: ai.strengths,
       weaknesses: ai.weaknesses,
       recommendations: ai.recommendations,
-      aiResponse: ai,
+      aiResponse: aiJson,
       generatedAt: new Date(),
       expiresAt,
     },
@@ -43,7 +44,7 @@ export const generateAndSaveFinancialHealth = async (
       strengths: ai.strengths,
       weaknesses: ai.weaknesses,
       recommendations: ai.recommendations,
-      aiResponse: ai,
+      aiResponse: aiJson,
       expiresAt,
     },
   });

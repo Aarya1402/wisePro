@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import OtpVerificationCard from "../../components/OtpVerificationCard/OtpVerificationCard";
 import styles from "./VerifyEmailPage.module.css";
-import { BASIC_URL } from "../../config/api";
+import { apiClient } from "../../lib/axios";
 
 const VerifyEmailPage = () => {
   const [searchParams] = useSearchParams();
@@ -31,12 +31,13 @@ const VerifyEmailPage = () => {
 
     const verifyEmail = async () => {
       try {
-        const response = await fetch(
-          `${BASIC_URL}/api/auth/verify-email?user=${userId}`
-        );
-        const result = await response.json();
+        const response = await apiClient.get("/api/auth/verify-email", {
+          params: { user: userId },
+          validateStatus: () => true,
+        });
+        const result = response.data;
 
-        if (!response.ok) {
+        if (response.status < 200 || response.status >= 300) {
           setStatus("error");
           setError(result.message || "Email verification failed.");
           return;
@@ -65,17 +66,15 @@ const VerifyEmailPage = () => {
     try {
       setOtpError("");
 
-      const response = await fetch(`${BASIC_URL}/api/auth/verify-mfa`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email, otp }),
-      });
+      const response = await apiClient.post(
+        "/api/auth/verify-mfa",
+        { email, otp },
+        { validateStatus: () => true }
+      );
 
-      const result = await response.json();
+      const result = response.data;
 
-      if (!response.ok) {
+      if (response.status < 200 || response.status >= 300) {
         setOtpError(result.message || "Invalid or expired OTP");
         return;
       }
