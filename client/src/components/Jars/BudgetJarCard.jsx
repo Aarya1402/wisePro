@@ -1,4 +1,4 @@
-import styles from "./BudgetJarCard.module.css";
+import styles from './BudgetJarCard.module.css';
 
 const BudgetJarCard = ({ name, saved, goal, month, color, onEdit }) => {
   const progress = Math.min((saved / goal) * 100);
@@ -9,8 +9,8 @@ const BudgetJarCard = ({ name, saved, goal, month, color, onEdit }) => {
   return (
     <div
       className={`${styles.card} ${
-        isWarning ? styles.warning : ""
-      } ${isOver ? styles.over : ""}`}
+        isWarning ? styles.warning : ''
+      } ${isOver ? styles.over : ''}`}
       style={{ borderTopColor: color }}
     >
       <div className={styles.top}>
@@ -34,13 +34,13 @@ const BudgetJarCard = ({ name, saved, goal, month, color, onEdit }) => {
       <div className={styles.progressBar}>
         <div
           className={`${styles.fill} ${
-            isWarning ? styles.warnFill : ""
-          } ${isOver ? styles.overFill : ""}`}
+            isWarning ? styles.warnFill : ''
+          } ${isOver ? styles.overFill : ''}`}
           style={{ width: `${progress}%` }}
         />
       </div>
 
-      <p className={`${styles.remaining} ${isOver ? styles.overText : ""}`}>
+      <p className={`${styles.remaining} ${isOver ? styles.overText : ''}`}>
         ${Math.max(goal - saved, 0).toFixed(0)} left
       </p>
 

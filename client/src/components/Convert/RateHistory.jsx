@@ -1,4 +1,4 @@
-import styles from "./RateHistory.module.css";
+import styles from './RateHistory.module.css';
 
 const RateHistory = () => (
   <div className={styles.card}>

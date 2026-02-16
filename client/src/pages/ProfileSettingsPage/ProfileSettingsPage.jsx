@@ -1,16 +1,17 @@
-import DashboardLayout from "../../components/common/DashboardLayout";
-import Spinner from "../../components/Spinner/Spinner";
-import ProfileHeader from "../../components/ProfileSetting/ProfileHeader";
-import ProfileGrid from "../../components/ProfileSetting/ProfileGrid";
-import { useEffect, useState } from "react";
-import styles from "./ProfileSettingsPage.module.css";
-import Toast from "../../components/common/Toast";
-import { getUser, updateUser, deleteUser } from "../../api/user.api";
+import { useEffect, useState } from 'react';
+
+import { deleteUser, getUser, updateUser } from '../../api/user.api';
+import DashboardLayout from '../../components/common/DashboardLayout';
+import Toast from '../../components/common/Toast';
+import ProfileGrid from '../../components/ProfileSetting/ProfileGrid';
+import ProfileHeader from '../../components/ProfileSetting/ProfileHeader';
+import Spinner from '../../components/Spinner/Spinner';
+import styles from './ProfileSettingsPage.module.css';
 
 export default function ProfileSettingsPage() {
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState(null);
-  const [toastMessage, setToastMessage] = useState("")
+  const [toastMessage, setToastMessage] = useState('');
 
   /* ---------------- FETCH USER ---------------- */
   useEffect(() => {
@@ -21,13 +22,12 @@ export default function ProfileSettingsPage() {
     try {
       setLoading(true);
       const response = await getUser();
-      setUser(response)
+      setUser(response);
     } catch (err) {
       console.error(err);
-      alert("Failed to load user");
+      alert('Failed to load user');
     } finally {
       setLoading(false);
-
     }
   };
 
@@ -35,17 +35,18 @@ export default function ProfileSettingsPage() {
   const handleUpdateUser = async (payload) => {
     try {
       setLoading(true);
-      const data = await updateUser(payload); 
+      const data = await updateUser(payload);
       setUser((prev) => ({
         ...prev,
         ...payload,
       }));
-      setToastMessage("User updated successfully");
-      setTimeout(() => setToastMessage(""), 2000);
-
+      if (data) {
+        setToastMessage('User updated successfully');
+        setTimeout(() => setToastMessage(''), 2000);
+      }
     } catch (err) {
       console.error(err);
-      alert("Failed to update profile");
+      alert('Failed to update profile');
     } finally {
       setLoading(false);
     }
@@ -54,7 +55,7 @@ export default function ProfileSettingsPage() {
   /* ---------------- DELETE USER ---------------- */
   const handleDeleteUser = async () => {
     const confirmed = window.confirm(
-      "Are you sure? This action cannot be undone."
+      'Are you sure? This action cannot be undone.'
     );
 
     if (!confirmed) return;
@@ -62,16 +63,15 @@ export default function ProfileSettingsPage() {
     try {
       setLoading(true);
       await deleteUser(); // DELETE /api/user
-      setToastMessage("Account Deleted")
+      setToastMessage('Account Deleted');
       setTimeout(() => {
-        setToastMessage("")
-        localStorage.removeItem("token");
-        window.location.href = "/";
+        setToastMessage('');
+        localStorage.removeItem('token');
+        window.location.href = '/';
       }, 2000);
-
     } catch (err) {
       console.error(err);
-      alert("Failed to delete account");
+      alert('Failed to delete account');
     } finally {
       setLoading(false);
     }

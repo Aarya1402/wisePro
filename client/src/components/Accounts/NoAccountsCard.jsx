@@ -1,20 +1,18 @@
-import styles from "./AccountDetailsCard.module.css";
+import styles from './AccountDetailsCard.module.css';
 
 const NoAccountsCard = () => {
   return (
     <div className={styles.card}>
       <h3>No accounts linked</h3>
-      <p className={styles.sub}>
-        You haven’t linked any bank accounts yet.
-      </p>
+      <p className={styles.sub}>You haven’t linked any bank accounts yet.</p>
 
       <div
         style={{
           height: 160,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          color: "var(--text-secondary)",
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          color: 'var(--text-secondary)',
           fontSize: 14,
         }}
       >

@@ -1,8 +1,9 @@
-import { Request, Response, NextFunction } from 'express';
+import bcrypt from 'bcrypt';
+import { NextFunction, Request, Response } from 'express';
+
+import { prisma } from '../config/prisma';
 import * as AuthService from '../services/auth.service';
 import { AuthRequest } from '../types/AuthRequest.type';
-import { prisma } from '../config/prisma';
-import bcrypt from 'bcrypt';
 export const signup = async (
   req: Request,
   res: Response,

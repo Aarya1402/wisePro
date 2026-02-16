@@ -1,6 +1,6 @@
-import styles from "./BudgetsOverview.module.css";
+import styles from './BudgetsOverview.module.css';
 
-const BudgetsOverview = ({overview}) => {
+const BudgetsOverview = ({ overview }) => {
   return (
     <div className={styles.card}>
       <div className={styles.stats}>
@@ -19,8 +19,10 @@ const BudgetsOverview = ({overview}) => {
       </div>
 
       <div className={styles.progress}>
-        <div className={styles.fill} style={{ width: `${(overview?.progress)}%`, maxWidth:'100%' }}
- />
+        <div
+          className={styles.fill}
+          style={{ width: `${overview?.progress}%`, maxWidth: '100%' }}
+        />
       </div>
     </div>
   );

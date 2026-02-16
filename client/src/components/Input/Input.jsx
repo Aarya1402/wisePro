@@ -1,4 +1,4 @@
-import styles from "./Input.module.css";
+import styles from './Input.module.css';
 
 const Input = ({ label, error, register, name, ...props }) => {
   return (

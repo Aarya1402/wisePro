@@ -1,5 +1,5 @@
-import StockRow from "./StockRow";
-import styles from "./InvestmentsTable.module.css";
+import styles from './InvestmentsTable.module.css';
+import StockRow from './StockRow';
 
 export default function InvestmentsTable({ stocks, onSelect }) {
   if (!stocks) {

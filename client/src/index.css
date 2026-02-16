@@ -4,20 +4,20 @@
   --text-primary: #111827;
   --text-secondary: #6b7280;
   --border-color: #e5e7eb;
-  --primary: #9EE870;
-  --primary-text: #1A1D21;
+  --primary: #9ee870;
+  --primary-text: #1a1d21;
   --input-bg: #eef2ff;
   --error: #ef4444;
 }
 
-[data-theme="dark"] {
-  --bg-page: #1A1D21;
-  --bg-card: #1A1D21;
-  --text-primary: #E8EAED;
-  --text-secondary: #9CA3AF;
-  --border-color: #3A3F44;
-  --primary: #9EE870;
-  --primary-text: #1A1D21;
+[data-theme='dark'] {
+  --bg-page: #1a1d21;
+  --bg-card: #1a1d21;
+  --text-primary: #e8eaed;
+  --text-secondary: #9ca3af;
+  --border-color: #3a3f44;
+  --primary: #9ee870;
+  --primary-text: #1a1d21;
   --input-bg: #020617;
   --error: #f87171;
 }
@@ -30,7 +30,11 @@ body {
   margin: 0;
   background: var(--bg-page);
   color: var(--text-primary);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
   /* reserve space for the fixed navbar */
   padding-top: 56px;
 }

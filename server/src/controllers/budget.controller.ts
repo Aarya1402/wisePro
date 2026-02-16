@@ -1,8 +1,9 @@
 import { Request, Response } from 'express';
-import { prisma } from '../config/prisma';
+
 import { plaidClient } from '../config/plaid';
-import { AuthRequest } from '../types/AuthRequest.type';
+import { prisma } from '../config/prisma';
 import { sendBudgetAlertEmail } from '../services/sendBudgetAlertMail.service';
+import { AuthRequest } from '../types/AuthRequest.type';
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -46,7 +47,7 @@ export const getBudgetSummary = async (
     res.status(400).json({ message: 'Month is required' });
     return;
   }
-  console.log(authReq.user);
+  console.info(authReq.user);
   const budgets = await prisma.budget.findMany({
     where: {
       userId: authReq.user.userId,
@@ -94,7 +95,7 @@ export const getBudgetSummary = async (
       percent < 100 &&
       !b.notified80
     ) {
-      console.log(authReq.user.email);
+      console.info(authReq.user.email);
       await sendBudgetAlertEmail(
         authReq.user.email,
         b.category,
@@ -149,15 +150,11 @@ export const updateBudget = async (
   req: Request,
   res: Response
 ): Promise<void> => {
-  const authReq = req as AuthRequest;
-
-  // Get the category, month, and limit from the body
-  const { category, month, limit } = req.body as {
-    category?: string;
-    month?: string;
+  // Get the limit from the body
+  const { limit } = req.body as {
     limit: number;
   };
-  const { id } = req.params;
+  const { id } = await req.params;
 
   // Check if the budget exists
   const existingBudget = await prisma.budget.findUnique({

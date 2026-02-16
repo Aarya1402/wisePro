@@ -1,5 +1,6 @@
-import styles from "./ConverterCard.module.css";
-import React from "react";
+import React from 'react';
+
+import styles from './ConverterCard.module.css';
 export default function ConverterCard({
   draftAmount,
   setDraftAmount,
@@ -11,11 +12,7 @@ export default function ConverterCard({
   rate,
   fee,
   onApply,
-  onLock,
-  onConvert,
-  lockId,
 }) {
-
   const recipientGets = (appliedAmount * rate).toFixed(2);
   const totalCost = (appliedAmount + fee).toFixed(2);
 
@@ -60,17 +57,23 @@ export default function ConverterCard({
       <div className={styles.summary}>
         <div>
           <span>Exchange Rate</span>
-          <strong>1 {from} = {rate} {to}</strong>
+          <strong>
+            1 {from} = {rate} {to}
+          </strong>
         </div>
 
         <div>
           <span>Fee</span>
-          <strong>{fee} {from}</strong>
+          <strong>
+            {fee} {from}
+          </strong>
         </div>
 
         <div>
           <span>Total cost</span>
-          <strong>{totalCost} {from}</strong>
+          <strong>
+            {totalCost} {from}
+          </strong>
         </div>
       </div>
 
@@ -97,4 +100,3 @@ export default function ConverterCard({
     </div>
   );
 }
-

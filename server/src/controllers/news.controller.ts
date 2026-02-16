@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+
 import { finnhubClient } from '../services/finnhub.service';
 
 interface FinnhubNewsItem {

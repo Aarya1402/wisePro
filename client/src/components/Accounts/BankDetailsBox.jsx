@@ -1,11 +1,19 @@
-import styles from "./BankDetailsBox.module.css";
+import styles from './BankDetailsBox.module.css';
 
-const BankDetailsBox = ({account}) => {
+const BankDetailsBox = ({ account }) => {
   return (
     <div className={styles.box}>
       <strong>Types</strong>
-      <p>Type<br />{account.type}</p>
-      <p>Subtype<br/>{account.subtype}</p>
+      <p>
+        Type
+        <br />
+        {account.type}
+      </p>
+      <p>
+        Subtype
+        <br />
+        {account.subtype}
+      </p>
     </div>
   );
 };

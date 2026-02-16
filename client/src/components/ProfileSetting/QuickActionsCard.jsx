@@ -1,5 +1,5 @@
-import cardStyles from "./ProfileCard.module.css";
-import styles from "./QuickActionsCard.module.css";
+import cardStyles from './ProfileCard.module.css';
+import styles from './QuickActionsCard.module.css';
 
 export default function QuickActionsCard() {
   return (

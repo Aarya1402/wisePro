@@ -1,11 +1,12 @@
 import { Router } from 'express';
+
 import {
   createLinkToken,
+  createTransaction,
   exchangePublicToken,
+  fetchByFilter,
   getAccounts,
   getTransactions,
-  createTransaction,
-  fetchByFilter,
 } from '../controllers/plaid.controller';
 import { authMiddleware } from '../middlewares/auth.middleware';
 

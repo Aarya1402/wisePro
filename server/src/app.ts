@@ -1,17 +1,19 @@
 import 'dotenv/config';
+
+import cors from 'cors';
 import express from 'express';
-import authRoutes from './routes/auth.routes';
-import plaidRoutes from './routes/plaid.routes';
+
 import { errorMiddleware } from './middlewares/error.middleware';
-import expenseRoutes from './routes/expense.route';
+import authRoutes from './routes/auth.routes';
 import budgetRoutes from './routes/budget.routes';
 import dashboardRoutes from './routes/dashboard.routes';
 import exchangeRoutes from './routes/exchange.routes';
-import stockRoutes from './routes/stock.routes';
-import newsRoutes from './routes/news.routes';
+import expenseRoutes from './routes/expense.route';
 import financialHealthRoutes from './routes/financialHealth.routes';
+import newsRoutes from './routes/news.routes';
+import plaidRoutes from './routes/plaid.routes';
+import stockRoutes from './routes/stock.routes';
 
-const cors = require('cors');
 const app = express();
 
 app.use(

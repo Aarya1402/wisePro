@@ -1,12 +1,13 @@
 import { Router } from 'express';
-import { authMiddleware } from '../middlewares/auth.middleware';
+
 import {
   addStock,
-  refreshStockPrice,
-  refreshAllStocks,
   generateInvestmentSuggestions,
+  refreshAllStocks,
+  refreshStockPrice,
   searchStocks,
 } from '../controllers/stock.controller';
+import { authMiddleware } from '../middlewares/auth.middleware';
 
 const router = Router();
 

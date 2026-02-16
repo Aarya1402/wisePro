@@ -1,9 +1,10 @@
-import { useForm } from "react-hook-form";
-import { useState, useRef } from "react";
-import Input from "../Input/Input";
-import Button from "../Button/Button";
-import styles from "./LoginForm.module.css";
-import { apiClient } from "../../lib/axios";
+import { useRef, useState } from 'react';
+import { useForm } from 'react-hook-form';
+
+import { apiClient } from '../../lib/axios';
+import Button from '../Button/Button';
+import Input from '../Input/Input';
+import styles from './LoginForm.module.css';
 
 const LoginForm = ({ onSuccess, onMfaRequired }) => {
   const {
@@ -20,14 +21,14 @@ const LoginForm = ({ onSuccess, onMfaRequired }) => {
     submittingRef.current = true;
     setSubmitting(true);
     try {
-      const response = await apiClient.post("/api/auth/login", data, {
+      const response = await apiClient.post('/api/auth/login', data, {
         validateStatus: () => true,
       });
       const result = response.data;
 
       if (response.status < 200 || response.status >= 300) {
         // No form-level error display as per requirements
-        console.error("Login failed:", result.message || result);
+        console.error('Login failed:', result.message || result);
         return;
       }
 
@@ -38,9 +39,8 @@ const LoginForm = ({ onSuccess, onMfaRequired }) => {
       } else if (result.token && onSuccess) {
         onSuccess(result.token);
       }
-    }
-    catch (error) {
-      console.error("Login error:", error);
+    } catch (error) {
+      console.error('Login error:', error);
     } finally {
       submittingRef.current = false;
       setSubmitting(false);
@@ -60,11 +60,11 @@ const LoginForm = ({ onSuccess, onMfaRequired }) => {
         register={register}
         error={errors.email?.message}
         type="email"
-        {...register("email", {
-          required: "Email is required",
+        {...register('email', {
+          required: 'Email is required',
           pattern: {
             value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-            message: "Invalid email address",
+            message: 'Invalid email address',
           },
         })}
       />
@@ -76,11 +76,11 @@ const LoginForm = ({ onSuccess, onMfaRequired }) => {
         placeholder="••••••••"
         register={register}
         error={errors.password?.message}
-        {...register("password", {
-          required: "Password is required",
+        {...register('password', {
+          required: 'Password is required',
           minLength: {
             value: 6,
-            message: "Minimum 6 characters required",
+            message: 'Minimum 6 characters required',
           },
         })}
       />
@@ -91,4 +91,3 @@ const LoginForm = ({ onSuccess, onMfaRequired }) => {
 };
 
 export default LoginForm;
-

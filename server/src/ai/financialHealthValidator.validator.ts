@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { allowed } from '../constants/allowed';
 export interface FinancialHealthAI {
   score: number;

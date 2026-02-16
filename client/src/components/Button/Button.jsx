@@ -1,4 +1,4 @@
-import styles from "./Button.module.css";
+import styles from './Button.module.css';
 
 const Button = ({ text, disabled = false, type = 'button', ...rest }) => {
   return (

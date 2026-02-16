@@ -1,5 +1,6 @@
-import { useState } from "react";
-import styles from "./AccountField.module.css";
+import { useState } from 'react';
+
+import styles from './AccountField.module.css';
 
 const AccountField = ({ label, value, copy }) => {
   const [copied, setCopied] = useState(false);
@@ -12,7 +13,7 @@ const AccountField = ({ label, value, copy }) => {
       setCopied(true);
       setTimeout(() => setCopied(false), 1200);
     } catch (err) {
-      console.error("Copy failed", err);
+      console.error('Copy failed', err);
     }
   };
 
@@ -29,7 +30,7 @@ const AccountField = ({ label, value, copy }) => {
             onClick={handleCopy}
             title="Copy to clipboard"
           >
-            {copied ? "Copied!" : "⧉"}
+            {copied ? 'Copied!' : '⧉'}
           </button>
         )}
       </div>

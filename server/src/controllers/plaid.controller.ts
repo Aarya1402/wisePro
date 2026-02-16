@@ -1,9 +1,10 @@
 import { Request, Response } from 'express';
+import { CountryCode, Products } from 'plaid';
+
 import { plaidClient } from '../config/plaid';
 import { prisma } from '../config/prisma';
-import { Products, CountryCode } from 'plaid';
-import { applyTransactionFilters } from '../utils/transactionFilters';
 import { PlaidTransaction } from '../types/PlaidTransaction.type';
+import { applyTransactionFilters } from '../utils/transactionFilters';
 
 /**
  * Create Plaid link token
@@ -188,8 +189,6 @@ export const getTransactions = async (req: Request, res: Response) => {
   }
 };
 
-export const createTransaction = async (req: Request, res: Response) => {};
-
 export const fetchPlaidAccounts = async (accessToken: string) => {
   const response = await plaidClient.accountsGet({
     access_token: accessToken,
@@ -258,7 +257,6 @@ export const fetchByFilter = async (req: Request, res: Response) => {
     minAmount,
     maxAmount,
     category,
-    status,
   } = req.query;
 
   if (!startDate || !endDate) {

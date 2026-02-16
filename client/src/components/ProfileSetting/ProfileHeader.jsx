@@ -1,4 +1,4 @@
-import styles from "./ProfileHeader.module.css"
+import styles from './ProfileHeader.module.css';
 export default function ProfileHeader({ user }) {
   return (
     <div className={styles.profileHeader}>

@@ -1,1 +1,1 @@
-export const currencies = ["USD", "EUR", "GBP","INR"];
+export const currencies = ['USD', 'EUR', 'GBP', 'INR'];

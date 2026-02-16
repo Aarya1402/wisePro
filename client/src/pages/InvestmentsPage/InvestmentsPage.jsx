@@ -1,12 +1,16 @@
-import { useEffect, useState } from "react";
-import DashboardLayout from "../../components/common/DashboardLayout";
-import InvestmentsHeader from "../../components/Investments/InvestmentsHeader";
-import InvestmentsTable from "../../components/Investments/InvestmentsTable";
-import AddStockModal from "../../components/Investments/AddStockModal";
-import StockDetailsModal from "../../components/Investments/StockDetailsModal";
-import InvestmentSuggestionsModal from "../../components/Investments/InvestmentsSuggestionsModal";
-import { refreshAllStocks,fetchInvestmentSuggestions } from "../../api/investments.api";
-import styles from "./InvestmentsPage.module.css";
+import { useEffect, useState } from 'react';
+
+import {
+  fetchInvestmentSuggestions,
+  refreshAllStocks,
+} from '../../api/investments.api';
+import DashboardLayout from '../../components/common/DashboardLayout';
+import AddStockModal from '../../components/Investments/AddStockModal';
+import InvestmentsHeader from '../../components/Investments/InvestmentsHeader';
+import InvestmentSuggestionsModal from '../../components/Investments/InvestmentsSuggestionsModal';
+import InvestmentsTable from '../../components/Investments/InvestmentsTable';
+import StockDetailsModal from '../../components/Investments/StockDetailsModal';
+import styles from './InvestmentsPage.module.css';
 
 export default function InvestmentsPage() {
   const [stocks, setStocks] = useState([]);
@@ -38,14 +42,14 @@ export default function InvestmentsPage() {
       const res = await refreshAllStocks();
       setStocks(res);
     } catch (err) {
-      console.error("Failed to refresh stocks", err);
+      console.error('Failed to refresh stocks', err);
     }
   };
   useEffect(() => {
     handleRefreshAll();
   }, []);
 
-   if (loading) {
+  if (loading) {
     return (
       <div className={styles.loaderWrapper}>
         <Spinner />
@@ -55,34 +59,31 @@ export default function InvestmentsPage() {
 
   return (
     <>
-    <DashboardLayout header="My Investments">
-      <div className={styles.page}>
-        <InvestmentsHeader
-          onAdd={() => setShowAdd(true)}
-          onRefreshAll={handleRefreshAll}
-          onAISuggestions={handleAISuggestions}
-        />
+      <DashboardLayout header="My Investments">
+        <div className={styles.page}>
+          <InvestmentsHeader
+            onAdd={() => setShowAdd(true)}
+            onRefreshAll={handleRefreshAll}
+            onAISuggestions={handleAISuggestions}
+          />
 
-        <InvestmentsTable
-          stocks={stocks}
-          onSelect={setSelected}
-        />
-      </div>
+          <InvestmentsTable stocks={stocks} onSelect={setSelected} />
+        </div>
 
-      {showAdd && (
-        <AddStockModal
-          onClose={() => setShowAdd(false)}
-          onAdded={(s) => setStocks((p) => [...p, s])}
-        />
-      )}
+        {showAdd && (
+          <AddStockModal
+            onClose={() => setShowAdd(false)}
+            onAdded={(s) => setStocks((p) => [...p, s])}
+          />
+        )}
 
-      {selected && (
-        <StockDetailsModal
-          stock={selected}
-          onClose={() => setSelected(null)}
-        />
-      )}
-    </DashboardLayout>
+        {selected && (
+          <StockDetailsModal
+            stock={selected}
+            onClose={() => setSelected(null)}
+          />
+        )}
+      </DashboardLayout>
       <InvestmentSuggestionsModal
         open={open}
         loading={loading}
@@ -90,6 +91,6 @@ export default function InvestmentsPage() {
         error={error}
         onClose={() => setOpen(false)}
       />
-      </>
+    </>
   );
 }

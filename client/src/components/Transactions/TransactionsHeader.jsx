@@ -1,4 +1,4 @@
-import styles from "./TransactionsHeader.module.css";
+import styles from './TransactionsHeader.module.css';
 
 const TransactionsHeader = () => {
   return (

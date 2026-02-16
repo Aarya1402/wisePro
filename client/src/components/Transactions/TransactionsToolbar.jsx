@@ -1,11 +1,11 @@
-import styles from "./TransactionsToolbar.module.css";
+import styles from './TransactionsToolbar.module.css';
 
 const TransactionsToolbar = ({
   onSearchInputChange,
   searchInput,
   status,
   onStatusChange,
-  onSearchSubmit
+  onSearchSubmit,
 }) => {
   return (
     <div className={styles.toolbar}>
@@ -15,7 +15,7 @@ const TransactionsToolbar = ({
         value={searchInput}
         onChange={(e) => onSearchInputChange(e.target.value)}
         onKeyDown={(e) => {
-          if (e.key === "Enter") {
+          if (e.key === 'Enter') {
             onSearchSubmit();
           }
         }}

@@ -1,8 +1,8 @@
-import { apiClient } from "../lib/axios";
+import { apiClient } from '../lib/axios';
 
-const handleError = (error, fallback = "Request failed") => {
+const handleError = (error, fallback = 'Request failed') => {
   if (error.response) {
-    if (error.response.status === 401) throw new Error("Unauthorized");
+    if (error.response.status === 401) throw new Error('Unauthorized');
     const message = error.response.data?.message;
     throw new Error(message || fallback);
   }
@@ -11,21 +11,21 @@ const handleError = (error, fallback = "Request failed") => {
 
 export const createLinkToken = async () => {
   try {
-    const { data } = await apiClient.post("/api/plaid/create-link-token");
+    const { data } = await apiClient.post('/api/plaid/create-link-token');
     return data;
   } catch (error) {
-    handleError(error, "Failed to create link token");
+    handleError(error, 'Failed to create link token');
   }
 };
 
 export const exchangePublicToken = async (publicToken) => {
   try {
-    const { data } = await apiClient.post("/api/plaid/exchange-token", {
+    const { data } = await apiClient.post('/api/plaid/exchange-token', {
       public_token: publicToken,
     });
     return data;
   } catch (error) {
-    handleError(error, "Failed to exchange token");
+    handleError(error, 'Failed to exchange token');
   }
 };
 
@@ -43,21 +43,21 @@ export const fetchTransactions = async (
   };
 
   try {
-    const { data } = await apiClient.get("/api/plaid/transactions", {
+    const { data } = await apiClient.get('/api/plaid/transactions', {
       params,
     });
     return data;
   } catch (error) {
-    handleError(error, "Failed to fetch transactions");
+    handleError(error, 'Failed to fetch transactions');
   }
 };
 
 export const fetchAccounts = async () => {
   try {
-    const { data } = await apiClient.get("/api/plaid/accounts");
+    const { data } = await apiClient.get('/api/plaid/accounts');
     return data;
   } catch (error) {
-    handleError(error, "Failed to fetch accounts");
+    handleError(error, 'Failed to fetch accounts');
   }
 };
 
@@ -67,9 +67,9 @@ export const getTransactionsByAccountId = async (accountId) => {
     const { data } = await apiClient.get(`/api/transactions/${accountId}`);
     return data;
   } catch (error) {
-    handleError(error, "Failed to fetch transactions for account");
+    handleError(error, 'Failed to fetch transactions for account');
   }
-}
+};
 
 export const fetchFilteredTransactions = async ({
   startDate,
@@ -80,7 +80,7 @@ export const fetchFilteredTransactions = async ({
   minAmount,
   maxAmount,
   category,
-  status
+  status,
 }) => {
   const params = {
     startDate,
@@ -96,12 +96,11 @@ export const fetchFilteredTransactions = async ({
   if (status) params.status = status;
 
   try {
-    const { data } = await apiClient.get("/api/plaid/transaction/filter", {
+    const { data } = await apiClient.get('/api/plaid/transaction/filter', {
       params,
     });
     return data;
   } catch (error) {
-    handleError(error, "Failed to fetch filtered transactions");
+    handleError(error, 'Failed to fetch filtered transactions');
   }
 };
-

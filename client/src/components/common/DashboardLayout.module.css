@@ -1,5 +1,5 @@
 .layout {
-    display: flex;
+  display: flex;
   justify-content: center;
   /* leave space for the fixed sidebar */
   padding-left: 240px;

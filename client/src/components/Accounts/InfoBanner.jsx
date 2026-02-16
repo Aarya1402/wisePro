@@ -1,4 +1,4 @@
-import styles from "./InfoBanner.module.css";
+import styles from './InfoBanner.module.css';
 
 const InfoBanner = () => {
   return (
@@ -7,8 +7,8 @@ const InfoBanner = () => {
       <div>
         <strong>Local bank details in 40+ countries</strong>
         <p>
-          Get paid like a local in USD, EUR, GBP, AUD, CAD, and more.
-          Share your account details to receive money faster and cheaper.
+          Get paid like a local in USD, EUR, GBP, AUD, CAD, and more. Share your
+          account details to receive money faster and cheaper.
         </p>
       </div>
     </div>

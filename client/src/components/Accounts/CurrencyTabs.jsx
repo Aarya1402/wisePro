@@ -1,5 +1,5 @@
-import styles from "./CurrencyTabs.module.css";
-import { currencies } from "../../constants/currencies";
+import { currencies } from '../../constants/currencies';
+import styles from './CurrencyTabs.module.css';
 
 const CurrencyTabs = ({ value, onChange }) => {
   return (
@@ -7,9 +7,7 @@ const CurrencyTabs = ({ value, onChange }) => {
       {currencies.map((c) => (
         <button
           key={c}
-          className={`${styles.tab} ${
-            value === c ? styles.active : ""
-          }`}
+          className={`${styles.tab} ${value === c ? styles.active : ''}`}
           onClick={() => onChange(c)}
         >
           {c}

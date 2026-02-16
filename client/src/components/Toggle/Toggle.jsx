@@ -1,4 +1,4 @@
-import styles from "./Toggle.module.css";
+import styles from './Toggle.module.css';
 
 const Toggle = ({ label, checked, onChange }) => {
   return (

@@ -1,6 +1,6 @@
-import NewsCard from "./NewsCard";
-import NewsSkeleton from "./NewsSkeleton";
-import styles from "./news.module.css";
+import styles from './news.module.css';
+import NewsCard from './NewsCard';
+import NewsSkeleton from './NewsSkeleton';
 
 export default function NewsList({ news, loading }) {
   if (loading) {

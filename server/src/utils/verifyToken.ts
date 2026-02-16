@@ -19,9 +19,6 @@ export async function verifyToken(token: string): Promise<JwtPayload> {
 
   return new Promise((resolve, reject) => {
     try {
-      // Decode the token first to check if it's expired
-      const decoded = jwt.decode(token) as JwtPayload | null;
-      // console.log("Decoded token (pre-verify):", decoded);
       const verified = jwt.verify(token, secret, {
         algorithms: ['HS256'],
       }) as JwtPayload;

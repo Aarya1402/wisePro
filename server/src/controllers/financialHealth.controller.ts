@@ -1,7 +1,8 @@
 import { Request, Response } from 'express';
+
 import { prisma } from '../config/prisma';
-import { AuthRequest } from '../types/AuthRequest.type';
 import { generateAndSaveFinancialHealth } from '../services/financialHealth.service';
+import { AuthRequest } from '../types/AuthRequest.type';
 
 export const getFinancialHealth = async (req: Request, res: Response) => {
   const authReq = req as AuthRequest;

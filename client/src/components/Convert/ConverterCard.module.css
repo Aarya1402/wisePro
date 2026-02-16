@@ -114,7 +114,8 @@
   gap: 12px;
 }
 
-input, select {
+input,
+select {
   flex: 1;
   padding: 10px;
   background: var(--input-bg);

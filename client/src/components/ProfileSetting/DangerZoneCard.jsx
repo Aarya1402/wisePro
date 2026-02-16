@@ -1,6 +1,6 @@
-import cardStyles from "./ProfileCard.module.css";
-import btn from "./buttons.module.css";
-import styles from "./DangerZoneCard.module.css";
+import btn from './buttons.module.css';
+import styles from './DangerZoneCard.module.css';
+import cardStyles from './ProfileCard.module.css';
 
 export default function DangerZoneCard({ onDeleteUser }) {
   return (
@@ -10,13 +10,9 @@ export default function DangerZoneCard({ onDeleteUser }) {
         Once you delete your account, there is no going back.
       </p>
 
-      <button
-        className={btn.btnDanger}
-        onClick={onDeleteUser}
-      >
+      <button className={btn.btnDanger} onClick={onDeleteUser}>
         Delete Account
       </button>
     </div>
   );
 }
-

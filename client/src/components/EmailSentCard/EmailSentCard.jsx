@@ -1,4 +1,4 @@
-import styles from "./EmailSentCard.module.css";
+import styles from './EmailSentCard.module.css';
 
 const EmailSentCard = ({ email }) => {
   return (

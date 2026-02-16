@@ -1,11 +1,11 @@
 import {
-  LineChart,
   Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
   XAxis,
   YAxis,
-  Tooltip,
-  ResponsiveContainer,
-} from "recharts";
+} from 'recharts';
 
 export default function StockHistoryChart({ data }) {
   if (!data.length) return <p>Loading chart...</p>;
@@ -16,11 +16,7 @@ export default function StockHistoryChart({ data }) {
         <XAxis dataKey="date" />
         <YAxis />
         <Tooltip />
-        <Line
-          type="monotone"
-          dataKey="price"
-          stroke="var(--primary)"
-        />
+        <Line type="monotone" dataKey="price" stroke="var(--primary)" />
       </LineChart>
     </ResponsiveContainer>
   );

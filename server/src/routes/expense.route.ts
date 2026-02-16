@@ -1,9 +1,10 @@
 import { Router } from 'express';
-import { authMiddleware } from '../middlewares/auth.middleware';
+
 import {
-  getExpenses,
   createManualExpense,
+  getExpenses,
 } from '../controllers/expense.controller';
+import { authMiddleware } from '../middlewares/auth.middleware';
 
 const router = Router();
 

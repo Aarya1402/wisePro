@@ -10,7 +10,6 @@ export const sendBudgetAlertEmail = async (
     percent >= 100
       ? `🚨 Budget exceeded for ${category}`
       : `⚠️ Budget limit warning for ${category}`;
-  console.log(email);
   const html = `
     <h2>${category} Budget Alert</h2>
     <p>You have used <strong>${percent}%</strong> of your budget.</p>

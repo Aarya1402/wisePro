@@ -1,11 +1,9 @@
-import BudgetJarCard from "./BudgetJarCard";
-import styles from "./BudgetJarGrid.module.css";
+import BudgetJarCard from './BudgetJarCard';
+import styles from './BudgetJarGrid.module.css';
 
-const BudgetJarGrid = ({ jars, month,onEdit }) => {
+const BudgetJarGrid = ({ jars, month, onEdit }) => {
   // Convert object → array
-  const jarEntries = jars
-    ? Object.entries(jars)
-    : [];
+  const jarEntries = jars ? Object.entries(jars) : [];
 
   if (jarEntries.length === 0) {
     return (
@@ -20,7 +18,7 @@ const BudgetJarGrid = ({ jars, month,onEdit }) => {
       {jarEntries.map(([category, data]) => (
         <BudgetJarCard
           key={category}
-          name={category.replaceAll("_", " ")}
+          name={category.replaceAll('_', ' ')}
           saved={data.spent}
           goal={data.limit}
           month={month}

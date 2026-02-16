@@ -1,25 +1,29 @@
-import DashboardLayout from "../../components/common/DashboardLayout";
-import BudgetsOverview from "../../components/Jars/BudgetsOverview";
-import BudgetJarGrid from "../../components/Jars/BudgetJarGrid";
-import MonthSelector from "../../components/Jars/MonthSelector";
-import CreateJarModal from "../../components/Jars/CreateJarModal";
-import EditJarModal from "../../components/Jars/EditJarModal";
-import { createBudget, fetchBudgetSummary, updateBudget } from "../../api/budgets.api";
-import styles from "./BudgetsPage.module.css";
-import Spinner from "../../components/Spinner/Spinner"
-import { useState, useEffect } from "react";
+import { useEffect, useState } from 'react';
+
+import {
+  createBudget,
+  fetchBudgetSummary,
+  updateBudget,
+} from '../../api/budgets.api';
+import DashboardLayout from '../../components/common/DashboardLayout';
+import BudgetJarGrid from '../../components/Jars/BudgetJarGrid';
+import BudgetsOverview from '../../components/Jars/BudgetsOverview';
+import CreateJarModal from '../../components/Jars/CreateJarModal';
+import EditJarModal from '../../components/Jars/EditJarModal';
+import MonthSelector from '../../components/Jars/MonthSelector';
+import Spinner from '../../components/Spinner/Spinner';
+import styles from './BudgetsPage.module.css';
 
 const BudgetsPage = () => {
-  const [month, setMonth] = useState("2026-02");
+  const [month, setMonth] = useState('2026-02');
   const [openCreate, setOpenCreate] = useState(false);
+  // eslint-disable-next-line no-unused-vars
   const [summary, setSummary] = useState(null);
   const [loading, setLoading] = useState(true);
 
   const [jars, setJars] = useState([]);
   const [overview, setOverview] = useState(null);
   const [editJar, setEditJar] = useState(null);
-
-
 
   const handleCreateJar = async (data) => {
     try {
@@ -44,7 +48,6 @@ const BudgetsPage = () => {
     }
   };
   const fetchBudgetsForMonth = async (month) => {
-
     setLoading(true);
     try {
       const data = await fetchBudgetSummary(month);
@@ -54,17 +57,18 @@ const BudgetsPage = () => {
     } catch (err) {
       console.error(err);
       setJars([]);
-    } finally { setLoading(false); }
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
     fetchBudgetsForMonth(month);
-  }, []);
+  }, [month]);
 
   const handleEditJar = (jar) => {
     setEditJar(jar);
   };
-
 
   const handleUpdateJar = async (updated) => {
     setLoading(true);
@@ -86,13 +90,14 @@ const BudgetsPage = () => {
     }
   };
 
-
   return (
     <>
-      {loading && <div className={styles.loaderWrapper}>
-        <Spinner />
-      </div>} 
-      {!loading &&
+      {loading && (
+        <div className={styles.loaderWrapper}>
+          <Spinner />
+        </div>
+      )}
+      {!loading && (
         <DashboardLayout header="Jars">
           <div className={styles.page}>
             <div className={styles.header}>
@@ -109,16 +114,11 @@ const BudgetsPage = () => {
                 >
                   + Create Jar
                 </button>
-
               </div>
             </div>
 
             <BudgetsOverview overview={overview} month={month} />
-            <BudgetJarGrid
-              jars={jars}
-              month={month}
-              onEdit={handleEditJar}
-            />
+            <BudgetJarGrid jars={jars} month={month} onEdit={handleEditJar} />
 
             <CreateJarModal
               open={openCreate}
@@ -131,10 +131,9 @@ const BudgetsPage = () => {
               onClose={() => setEditJar(null)}
               onSave={handleUpdateJar}
             />
-
-
           </div>
-        </DashboardLayout>}
+        </DashboardLayout>
+      )}
     </>
   );
 };

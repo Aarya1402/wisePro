@@ -1,20 +1,20 @@
-import { useState } from "react";
-import { addStock } from "../../api/investments.api";
-import styles from "./AddStockModal.module.css";
+import { useState } from 'react';
+
+import { addStock } from '../../api/investments.api';
+import styles from './AddStockModal.module.css';
 
 export default function AddStockModal({ onClose, onAdded }) {
   const [form, setForm] = useState({
-    name: "",
-    symbol: "",
-    exchange: "NASDAQ",
-    currency: "USD",
-    quantity: "",
-    buyPrice: "",
-    buyDate: "",
+    name: '',
+    symbol: '',
+    exchange: 'NASDAQ',
+    currency: 'USD',
+    quantity: '',
+    buyPrice: '',
+    buyDate: '',
   });
 
   const submit = async () => {
-    
     if (
       !form.name ||
       !form.symbol ||
@@ -22,7 +22,7 @@ export default function AddStockModal({ onClose, onAdded }) {
       !form.buyPrice ||
       !form.buyDate
     ) {
-      alert("Please fill all required fields");
+      alert('Please fill all required fields');
       return;
     }
 
@@ -109,4 +109,3 @@ export default function AddStockModal({ onClose, onAdded }) {
     </div>
   );
 }
-;

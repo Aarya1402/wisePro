@@ -1,4 +1,4 @@
-import styles from "./news.module.css";
+import styles from './news.module.css';
 
 export default function NewsSkeleton() {
   return (

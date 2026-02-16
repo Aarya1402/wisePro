@@ -1,21 +1,23 @@
-import { useState } from "react";
-import styles from "./CreateJarModal.module.css";
-import { BUDGET_CATEGORIES } from "../../constants/budgetCategoreis";
-import MenuItem from "@mui/material/MenuItem";
-import Select from "@mui/material/Select";
-import FormControl from "@mui/material/FormControl";
+import FormControl from '@mui/material/FormControl';
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
+import { useState } from 'react';
+
+import { BUDGET_CATEGORIES } from '../../constants/budgetCategoreis';
+import styles from './CreateJarModal.module.css';
 
 const getCurrentMonth = () => {
   const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
 };
 
 const CreateJarModal = ({ open, onClose, onCreate }) => {
-  const [category, setCategory] = useState("");
-  const [goal, setGoal] = useState("");
-  const [saved, setSaved] = useState(0);
+  const [category, setCategory] = useState('');
+  const [goal, setGoal] = useState('');
+  // The `saved` variable is used in the `handleSubmit` function.
+  // The `_setSaved` setter is unused, but correctly prefixed with an underscore and ignored by eslint.
+  const [saved, _setSaved] = useState(0);
   const [month] = useState(getCurrentMonth());
-
 
   if (!open) return null;
 
@@ -34,14 +36,11 @@ const CreateJarModal = ({ open, onClose, onCreate }) => {
 
   return (
     <div className={styles.overlay} onClick={onClose}>
-      <div
-        className={styles.modal}
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
         <div className={styles.container}>
-        <h3>Create Jar</h3>
-        <p className={styles.subtext}>Monthly budget setup</p>
-</div>
+          <h3>Create Jar</h3>
+          <p className={styles.subtext}>Monthly budget setup</p>
+        </div>
         <label>Category</label>
         <FormControl fullWidth size="small">
           <Select
@@ -62,13 +61,13 @@ const CreateJarModal = ({ open, onClose, onCreate }) => {
 
             {BUDGET_CATEGORIES.map((cat) => (
               <MenuItem key={cat} value={cat}>
-                {cat.replaceAll("_", " ")}
+                {cat.replaceAll('_', ' ')}
               </MenuItem>
             ))}
           </Select>
         </FormControl>
         <label>Month</label>
-        <input type="month" defaultValue={month}/>
+        <input type="month" defaultValue={month} />
 
         <label>Budget Goal</label>
         <input
@@ -78,7 +77,6 @@ const CreateJarModal = ({ open, onClose, onCreate }) => {
           onChange={(e) => setGoal(e.target.value)}
         />
 
-       
         <div className={styles.actions}>
           <button onClick={onClose}>Cancel</button>
           <button onClick={handleSubmit}>Create Jar</button>

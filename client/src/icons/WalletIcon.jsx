@@ -20,12 +20,7 @@ const WalletIcon = ({ size = 28 }) => (
       strokeLinecap="round"
       strokeLinejoin="round"
     />
-    <circle
-      cx="17"
-      cy="13"
-      r="1"
-      fill="currentColor"
-    />
+    <circle cx="17" cy="13" r="1" fill="currentColor" />
   </svg>
 );
 

@@ -1,4 +1,4 @@
-import styles from "./MonthSelector.module.css";
+import styles from './MonthSelector.module.css';
 
 const MonthSelector = ({ value, onChange }) => {
   const getLastSixMonths = () => {
@@ -10,11 +10,11 @@ const MonthSelector = ({ value, onChange }) => {
 
       const value = `${date.getFullYear()}-${String(
         date.getMonth() + 1
-      ).padStart(2, "0")}`;
+      ).padStart(2, '0')}`;
 
-      const label = date.toLocaleString("default", {
-        month: "long",
-        year: "numeric",
+      const label = date.toLocaleString('default', {
+        month: 'long',
+        year: 'numeric',
       });
 
       months.push({ value, label });

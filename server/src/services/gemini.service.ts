@@ -1,5 +1,5 @@
-import { genAI } from '../config/gemini';
 import { buildFinancialHealthPrompt } from '../ai/financialHealth.prompt';
+import { genAI } from '../config/gemini';
 import type { FinancialMetrics } from './financialMetrics.service';
 
 export function extractJson(text: string): string {
@@ -22,7 +22,7 @@ export const generateFinancialHealthAI = async (metrics: FinancialMetrics) => {
   try {
     return JSON.parse(cleanText);
   } catch (err) {
-    console.error('RAW AI RESPONSE:', text);
+    console.error('RAW AI RESPONSE:', text, err);
     throw new Error('Invalid AI JSON response');
   }
 };

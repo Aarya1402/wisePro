@@ -1,11 +1,11 @@
-import { apiClient } from "../lib/axios";
+import { apiClient } from '../lib/axios';
 
 export const getFinancialScore = async () => {
-  const { data } = await apiClient.get("/api/insights/financial-health");
+  const { data } = await apiClient.get('/api/insights/financial-health');
   return data;
 };
 
 export const recalculateFinancialScore = async () => {
-  const { data } = await apiClient.post("/api/insights/recalculate");
+  const { data } = await apiClient.post('/api/insights/recalculate');
   return data;
 };

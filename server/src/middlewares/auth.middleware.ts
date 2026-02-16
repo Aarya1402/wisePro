@@ -1,6 +1,7 @@
-import { Request, Response, NextFunction } from 'express';
-import { verifyToken } from '../utils/verifyToken';
+import { NextFunction, Request, Response } from 'express';
+
 import { prisma } from '../config/prisma';
+import { verifyToken } from '../utils/verifyToken';
 
 // Custom JWT Payload interface matching what we sign in tokens
 interface JwtPayload {
@@ -12,6 +13,7 @@ interface JwtPayload {
 
 // Extend Express Request
 declare global {
+  // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace Express {
     interface Request {
       user?: JwtPayload;
@@ -40,7 +42,7 @@ export async function authMiddleware(
         message: 'Invalid token: missing userId',
       });
     }
-    console.log('authMiddleware - Decoded token payload:', decoded);
+    console.info('authMiddleware - Decoded token payload:', decoded);
 
     if (!decoded.email) {
       const user = await prisma.user.findUnique({
@@ -55,9 +57,10 @@ export async function authMiddleware(
 
     req.user = decoded;
     next();
-  } catch (error) {
+  } catch (_error) {
     return res.status(401).json({
       message: 'Invalid or expired token',
+      error: _error,
     });
   }
 }

@@ -1,10 +1,11 @@
-import { useState, useRef } from "react";
-import { useForm } from "react-hook-form";
-import Input from "../Input/Input";
-import Button from "../Button/Button";
-import Toggle from "../Toggle/Toggle";
-import styles from "./SignupForm.module.css";
-import { apiClient } from "../../lib/axios";
+import { useRef, useState } from 'react';
+import { useForm } from 'react-hook-form';
+
+import { apiClient } from '../../lib/axios';
+import Button from '../Button/Button';
+import Input from '../Input/Input';
+import Toggle from '../Toggle/Toggle';
+import styles from './SignupForm.module.css';
 
 const SignupForm = ({ onSignupSuccess }) => {
   const [mfaEnabled, setMfaEnabled] = useState(false);
@@ -21,7 +22,7 @@ const SignupForm = ({ onSignupSuccess }) => {
     setSubmitting(true);
     try {
       const response = await apiClient.post(
-        "/api/auth/signup",
+        '/api/auth/signup',
         {
           ...data,
           mfaEnabled,
@@ -33,7 +34,7 @@ const SignupForm = ({ onSignupSuccess }) => {
 
       if (response.status < 200 || response.status >= 300) {
         // No form-level error display as per requirements
-        console.error("Signup failed:", result.message || result);
+        console.error('Signup failed:', result.message || result);
         return;
       }
 
@@ -41,7 +42,7 @@ const SignupForm = ({ onSignupSuccess }) => {
         onSignupSuccess(data.email);
       }
     } catch (error) {
-      console.error("Signup error:", error);
+      console.error('Signup error:', error);
     } finally {
       submittingRef.current = false;
       setSubmitting(false);
@@ -63,11 +64,11 @@ const SignupForm = ({ onSignupSuccess }) => {
         placeholder="John Doe"
         register={register}
         error={errors.name?.message}
-        {...register("name", {
-          required: "Full name is required",
+        {...register('name', {
+          required: 'Full name is required',
           minLength: {
             value: 2,
-            message: "Minimum 2 characters required",
+            message: 'Minimum 2 characters required',
           },
         })}
       />
@@ -78,11 +79,11 @@ const SignupForm = ({ onSignupSuccess }) => {
         placeholder="you@example.com"
         register={register}
         error={errors.email?.message}
-        {...register("email", {
-          required: "Email is required",
+        {...register('email', {
+          required: 'Email is required',
           pattern: {
             value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-            message: "Invalid email address",
+            message: 'Invalid email address',
           },
         })}
       />
@@ -94,11 +95,11 @@ const SignupForm = ({ onSignupSuccess }) => {
         placeholder="••••••••"
         register={register}
         error={errors.password?.message}
-        {...register("password", {
-          required: "Password is required",
+        {...register('password', {
+          required: 'Password is required',
           minLength: {
             value: 6,
-            message: "Minimum 6 characters required",
+            message: 'Minimum 6 characters required',
           },
         })}
       />
@@ -115,4 +116,3 @@ const SignupForm = ({ onSignupSuccess }) => {
 };
 
 export default SignupForm;
-

@@ -1,10 +1,10 @@
-import { apiClient } from "../lib/axios";
+import { apiClient } from '../lib/axios';
 
 /**
  * Fetch financial news headlines
  */
 export const fetchHeadlines = async () => {
-  const { data } = await apiClient.get("/api/news/headlines");
+  const { data } = await apiClient.get('/api/news/headlines');
   return data;
 };
 

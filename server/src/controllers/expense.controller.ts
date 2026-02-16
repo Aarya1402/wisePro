@@ -1,9 +1,9 @@
 import { Request, Response } from 'express';
 
 import { plaidClient } from '../config/plaid';
-import { normalizeExpense } from '../utils/normalizeExpense';
 import { prisma } from '../config/prisma';
 import { AuthRequest } from '../types/AuthRequest.type';
+import { normalizeExpense } from '../utils/normalizeExpense';
 
 export const getExpenses = async (
   req: Request,
@@ -38,11 +38,10 @@ export const createManualExpense = async (
 ): Promise<void> => {
   const authReq = req as AuthRequest;
 
-  const { amount, name, date, category } = req.body as {
+  const { amount, name, date } = req.body as {
     amount: number;
     name: string;
     date: string;
-    category: string;
   };
   const item = await prisma.plaidItem.findFirst({
     where: { userId: authReq.user.userId },

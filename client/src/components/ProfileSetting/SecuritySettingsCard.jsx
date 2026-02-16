@@ -1,9 +1,10 @@
-import { useState, useCallback } from "react";
-import SettingRow from "./SettingRow";
-import ChangePasswordModal from "./ChangePasswordModal";
-import { updateUser } from "../../api/user.api";
-import cardStyles from "./ProfileCard.module.css";
-import btn from "./buttons.module.css";
+import { useCallback, useState } from 'react';
+
+import { updateUser } from '../../api/user.api';
+import btn from './buttons.module.css';
+import ChangePasswordModal from './ChangePasswordModal';
+import cardStyles from './ProfileCard.module.css';
+import SettingRow from './SettingRow';
 
 export default function SecuritySettingsCard({ user }) {
   const [open, setOpen] = useState(false);
@@ -24,7 +25,7 @@ export default function SecuritySettingsCard({ user }) {
         mfaEnabled: nextValue, // ✅ boolean only
       });
     } catch (err) {
-      console.error("Failed to update MFA", err);
+      console.error('Failed to update MFA', err);
       setMfaEnabled(!nextValue); // rollback on failure
     } finally {
       setSaving(false);
@@ -45,7 +46,7 @@ export default function SecuritySettingsCard({ user }) {
               onClick={handleMfaToggle}
               disabled={saving}
             >
-              {mfaEnabled ? "Enabled" : "Enable"}
+              {mfaEnabled ? 'Enabled' : 'Enable'}
             </button>
           }
         />
@@ -54,10 +55,7 @@ export default function SecuritySettingsCard({ user }) {
           title="Change Password"
           description="Update your password regularly"
           action={
-            <button
-              className={btn.btnSecondary}
-              onClick={() => setOpen(true)}
-            >
+            <button className={btn.btnSecondary} onClick={() => setOpen(true)}>
               Change
             </button>
           }

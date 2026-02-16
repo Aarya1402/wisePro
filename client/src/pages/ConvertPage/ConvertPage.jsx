@@ -1,34 +1,30 @@
-import { useEffect, useState } from "react";
-import DashboardLayout from "../../components/common/DashboardLayout";
-import ConverterCard from "../../components/Convert/ConverterCard";
-import AutoConvertCard from "../../components/Convert/AutoConvertCard";
-import RateAlertsCard from "../../components/Convert/RateAlertsCard";
-import MidMarketBox from "../../components/Convert/MidMarketBox";
-import FeeCalculator from "../../components/Convert/FeeCalculator";
-import RateHistory from "../../components/Convert/RateHistory";
-import Toast from "../../components/common/Toast";
-import styles from "./ConvertPage.module.css";
+import { useEffect, useState } from 'react';
 
-import {
-  getRate,
-  lockRate,
-  convertWithLock,
-} from "../../api/exchange.api";
+import { convertWithLock, getRate, lockRate } from '../../api/exchange.api';
+import DashboardLayout from '../../components/common/DashboardLayout';
+import Toast from '../../components/common/Toast';
+import AutoConvertCard from '../../components/Convert/AutoConvertCard';
+import ConverterCard from '../../components/Convert/ConverterCard';
+import FeeCalculator from '../../components/Convert/FeeCalculator';
+import MidMarketBox from '../../components/Convert/MidMarketBox';
+import RateAlertsCard from '../../components/Convert/RateAlertsCard';
+import RateHistory from '../../components/Convert/RateHistory';
+import styles from './ConvertPage.module.css';
 
 const ConvertPage = () => {
   // Draft (inputs)
   const [draftAmount, setDraftAmount] = useState(1000);
-  const [draftFrom, setDraftFrom] = useState("USD");
-  const [draftTo, setDraftTo] = useState("INR");
+  const [draftFrom, setDraftFrom] = useState('USD');
+  const [draftTo, setDraftTo] = useState('INR');
 
   // Applied (conversion)
   const [amount, setAmount] = useState(1000);
-  const [from, setFrom] = useState("USD");
-  const [to, setTo] = useState("INR");
+  const [from, setFrom] = useState('USD');
+  const [to, setTo] = useState('INR');
 
   const [rate, setRate] = useState(0);
   const [lockId, setLockId] = useState(null);
-  const [toastMessage, setToastMessage] = useState("");
+  const [toastMessage, setToastMessage] = useState('');
   const fee = 4;
 
   // 🔹 Define before useEffect
@@ -39,6 +35,7 @@ const ConvertPage = () => {
 
   // Fetch rate only when draft currency changes
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchRate(draftFrom, draftTo);
     setLockId(null); // 🔥 invalidate old lock
   }, [draftFrom, draftTo]);
@@ -50,14 +47,14 @@ const ConvertPage = () => {
     setTo(draftTo);
 
     await fetchRate(draftFrom, draftTo); // 🔥 ensure rate matches applied
-    setLockId(null);                     // 🔥 reset lock
+    setLockId(null); // 🔥 reset lock
   };
 
   const handleLock = async () => {
     const res = await lockRate(from, to, rate, amount);
     setLockId(res.lockId);
-    setToastMessage("Rate locked for 30 minutes");
-    setTimeout(() => setToastMessage(""), 2000);
+    setToastMessage('Rate locked for 30 minutes');
+    setTimeout(() => setToastMessage(''), 2000);
   };
 
   const handleConvert = async () => {
@@ -85,7 +82,6 @@ const ConvertPage = () => {
               onConvert={handleConvert}
               lockId={lockId}
             />
-
           </div>
 
           <div className={styles.right}>

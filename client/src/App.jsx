@@ -1,21 +1,22 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Navbar from "./components/Navbar/Navbar";
-import AuthPage from "./pages/AuthPage/AuthPage";
-import DashboardPage from "./pages/DashboardPage/DashboardPage";
-import VerifyEmailPage from "./pages/VerifyEmailPage/VerifyEmailPage";
-import TransactionsPage from "./pages/TransactionsPage/TransactionsPage";
-import AccountDetailsPage from "./pages/AccountDetailsPage/AccountDetailsPage";
-import BudgetsPage from "./pages/BudgetsPage/BudgetsPage";
-import ConvertPage from "./pages/ConvertPage/ConvertPage";
-import FinancialHealthPage from "./pages/FinancialHealthPage/FinancialHealthPage";
-import { useLocation } from "react-router-dom";
-import Sidebar from "./components/Layout/Sidebar"; 
-import ProfileSettingsPage from "./pages/ProfileSettingsPage/ProfileSettingsPage";
-import InvestmentsPage from "./pages/InvestmentsPage/InvestmentsPage";
-import NewsPage from "./pages/NewsPage/NewsPage";
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+
+import Sidebar from './components/Layout/Sidebar';
+import Navbar from './components/Navbar/Navbar';
+import AccountDetailsPage from './pages/AccountDetailsPage/AccountDetailsPage';
+import AuthPage from './pages/AuthPage/AuthPage';
+import BudgetsPage from './pages/BudgetsPage/BudgetsPage';
+import ConvertPage from './pages/ConvertPage/ConvertPage';
+import DashboardPage from './pages/DashboardPage/DashboardPage';
+import FinancialHealthPage from './pages/FinancialHealthPage/FinancialHealthPage';
+import InvestmentsPage from './pages/InvestmentsPage/InvestmentsPage';
+import NewsPage from './pages/NewsPage/NewsPage';
+import ProfileSettingsPage from './pages/ProfileSettingsPage/ProfileSettingsPage';
+import TransactionsPage from './pages/TransactionsPage/TransactionsPage';
+import VerifyEmailPage from './pages/VerifyEmailPage/VerifyEmailPage';
 function AppContent() {
   const location = useLocation();
-  const isAuthPage = location.pathname === "/";
+  const isAuthPage = location.pathname === '/';
 
   return (
     <>
@@ -29,11 +30,10 @@ function AppContent() {
         <Route path="/accounts" element={<AccountDetailsPage />} />
         <Route path="/jars" element={<BudgetsPage />} />"
         <Route path="/convert" element={<ConvertPage />} />
-        <Route path="/profile" element={<ProfileSettingsPage/>}/>
-        <Route path="/investments" element={<InvestmentsPage/>}/>
-        <Route path="/financialhealth" element={<FinancialHealthPage/>}/>
-        <Route path="/news" element={<NewsPage/>}/>
-
+        <Route path="/profile" element={<ProfileSettingsPage />} />
+        <Route path="/investments" element={<InvestmentsPage />} />
+        <Route path="/financialhealth" element={<FinancialHealthPage />} />
+        <Route path="/news" element={<NewsPage />} />
       </Routes>
     </>
   );
@@ -48,4 +48,3 @@ function App() {
 }
 
 export default App;
-

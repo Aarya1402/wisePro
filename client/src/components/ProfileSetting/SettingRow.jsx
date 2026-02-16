@@ -1,4 +1,4 @@
-import styles from "./rows.module.css";
+import styles from './rows.module.css';
 
 export default function SettingRow({ title, description, action }) {
   return (
@@ -8,9 +8,7 @@ export default function SettingRow({ title, description, action }) {
         <p>{description}</p>
       </div>
 
-      <div className={styles.settingAction}>
-        {action}
-      </div>
+      <div className={styles.settingAction}>{action}</div>
     </div>
   );
 }

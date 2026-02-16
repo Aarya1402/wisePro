@@ -1,17 +1,16 @@
-import { useEffect, useState } from "react";
-import DashboardLayout from "../../components/common/DashboardLayout";
-import Spinner from "../../components/Spinner/Spinner";
+import { useEffect, useState } from 'react';
+
 import {
   getFinancialScore,
   recalculateFinancialScore,
-} from "../../api/aiScore.api";
-
-import ScoreCard from "../../components/FinancialHealth/ScoreCard";
-import ScoreBreakdown from "../../components/FinancialHealth/ScoreBreakdown";
-import InsightsList from "../../components/FinancialHealth/InsightsList";
-import RecommendationsList from "../../components/FinancialHealth/RecommendationsList";
-
-import styles from "./FinancialHealthPage.module.css";
+} from '../../api/aiScore.api';
+import DashboardLayout from '../../components/common/DashboardLayout';
+import InsightsList from '../../components/FinancialHealth/InsightsList';
+import RecommendationsList from '../../components/FinancialHealth/RecommendationsList';
+import ScoreBreakdown from '../../components/FinancialHealth/ScoreBreakdown';
+import ScoreCard from '../../components/FinancialHealth/ScoreCard';
+import Spinner from '../../components/Spinner/Spinner';
+import styles from './FinancialHealthPage.module.css';
 
 export default function FinancialHealthPage() {
   const [data, setData] = useState(null);
@@ -71,7 +70,7 @@ export default function FinancialHealthPage() {
         <ScoreBreakdown breakdown={data.aiResponse.factorBreakdown} />
         <h3>Your strengths</h3>
         <InsightsList insights={data.strengths} />
-<h3>Your weaknesses</h3>
+        <h3>Your weaknesses</h3>
         <InsightsList insights={data.weaknesses} />
 
         <RecommendationsList recommendations={data.recommendations} />

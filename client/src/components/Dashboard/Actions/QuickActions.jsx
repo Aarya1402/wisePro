@@ -1,5 +1,5 @@
-import ActionButton from "./ActionButton";
-import styles from "./QuickActions.module.css";
+import ActionButton from './ActionButton';
+import styles from './QuickActions.module.css';
 
 const QuickActions = () => (
   <div className={styles.actions}>
@@ -9,4 +9,4 @@ const QuickActions = () => (
     <ActionButton label="Add Recipient" />
   </div>
 );
-export default QuickActions;  
+export default QuickActions;

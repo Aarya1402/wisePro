@@ -1,8 +1,9 @@
 import { Router } from 'express';
+
 import {
+  convertWithLockedRate,
   getExchangeRate,
   lockExchangeRate,
-  convertWithLockedRate,
 } from '../controllers/exchange.controller';
 import { authMiddleware } from '../middlewares/auth.middleware';
 

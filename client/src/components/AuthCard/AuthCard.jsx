@@ -1,15 +1,12 @@
-import { useState } from "react";
-import styles from "./AuthCard.module.css";
-import Tabs from "../Tabs/Tabs";
-import LoginForm from "../LoginForm/LoginForm";
-import SignupForm from "../SignupForm/SignupForm";
+import { useState } from 'react';
 
-const AuthCard = ({
-  onSignupSuccess,
-  onLoginSuccess,
-  onLoginMfaRequired,
-}) => {
-  const [activeTab, setActiveTab] = useState("login");
+import LoginForm from '../LoginForm/LoginForm';
+import SignupForm from '../SignupForm/SignupForm';
+import Tabs from '../Tabs/Tabs';
+import styles from './AuthCard.module.css';
+
+const AuthCard = ({ onSignupSuccess, onLoginSuccess, onLoginMfaRequired }) => {
+  const [activeTab, setActiveTab] = useState('login');
 
   return (
     <div className={styles.card}>
@@ -21,7 +18,7 @@ const AuthCard = ({
 
       <Tabs activeTab={activeTab} onChange={setActiveTab} />
 
-      {activeTab === "login" ? (
+      {activeTab === 'login' ? (
         <LoginForm
           onSuccess={onLoginSuccess}
           onMfaRequired={onLoginMfaRequired}
@@ -34,4 +31,3 @@ const AuthCard = ({
 };
 
 export default AuthCard;
-

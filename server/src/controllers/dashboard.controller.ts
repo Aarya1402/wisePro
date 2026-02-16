@@ -1,10 +1,11 @@
 import { Request, Response } from 'express';
+
 import { prisma } from '../config/prisma';
-import {
-  fetchPlaidAccounts,
-  fetchAllPlaidTransactions,
-} from './plaid.controller';
 import { AuthRequest } from '../types/AuthRequest.type';
+import {
+  fetchAllPlaidTransactions,
+  fetchPlaidAccounts,
+} from './plaid.controller';
 
 export const getDashboardController = async (
   req: Request,
@@ -75,7 +76,7 @@ export const getDashboardController = async (
     /* ======================
        5. MONEY STATS
     ====================== */
-    const startOfMonth = new Date(
+    const _startOfMonth = new Date(
       new Date().getFullYear(),
       new Date().getMonth(),
       1

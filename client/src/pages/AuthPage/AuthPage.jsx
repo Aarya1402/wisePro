@@ -1,39 +1,40 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import styles from "./AuthPage.module.css";
-import AuthCard from "../../components/AuthCard/AuthCard";
-import EmailSentCard from "../../components/EmailSentCard/EmailSentCard";
-import OtpVerificationCard from "../../components/OtpVerificationCard/OtpVerificationCard";
-import { apiClient } from "../../lib/axios";
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+import AuthCard from '../../components/AuthCard/AuthCard';
+import EmailSentCard from '../../components/EmailSentCard/EmailSentCard';
+import OtpVerificationCard from '../../components/OtpVerificationCard/OtpVerificationCard';
+import { apiClient } from '../../lib/axios';
+import styles from './AuthPage.module.css';
 
 const AuthPage = () => {
-  const [step, setStep] = useState("login");
-  const [email, setEmail] = useState("");
-  const [otpError, setOtpError] = useState("");
+  const [step, setStep] = useState('login');
+  const [email, setEmail] = useState('');
+  const [otpError, setOtpError] = useState('');
   const navigate = useNavigate();
 
   // Called from SignupForm
   const handleSignupSuccess = (userEmail) => {
     setEmail(userEmail);
-    setStep("emailSent");
+    setStep('emailSent');
   };
 
   const handleLoginSuccess = (token) => {
-    localStorage.setItem("token", token);
-    navigate("/dashboard", { replace: true });
+    localStorage.setItem('token', token);
+    navigate('/dashboard', { replace: true });
   };
 
   const handleLoginMfaRequired = (userEmail) => {
     setEmail(userEmail);
-    setStep("otp");
+    setStep('otp');
   };
 
   const handleOtpVerify = async (otp) => {
     try {
-      setOtpError("");
+      setOtpError('');
 
       const response = await apiClient.post(
-        "/api/auth/verify-mfa",
+        '/api/auth/verify-mfa',
         { email, otp },
         { validateStatus: () => true }
       );
@@ -41,22 +42,22 @@ const AuthPage = () => {
       const result = response.data;
 
       if (response.status < 200 || response.status >= 300) {
-        setOtpError(result.message || "Invalid or expired OTP");
+        setOtpError(result.message || 'Invalid or expired OTP');
         return;
       }
 
       if (result.token) {
-        localStorage.setItem("token", result.token);
-        navigate("/dashboard", { replace: true });
+        localStorage.setItem('token', result.token);
+        navigate('/dashboard', { replace: true });
       }
-    } catch (error) {
-      setOtpError("Something went wrong. Please try again.");
+    } catch (_error) {
+      setOtpError('Something went wrong. Please try again.', _error);
     }
   };
 
   return (
     <div className={styles.container}>
-      { (step === "login" || step === "signup") && (
+      {(step === 'login' || step === 'signup') && (
         <AuthCard
           onSignupSuccess={handleSignupSuccess}
           onLoginSuccess={handleLoginSuccess}
@@ -64,8 +65,8 @@ const AuthPage = () => {
         />
       )}
 
-      {step === "emailSent" && <EmailSentCard email={email} />}
-      {step === "otp" && (
+      {step === 'emailSent' && <EmailSentCard email={email} />}
+      {step === 'otp' && (
         <OtpVerificationCard onVerify={handleOtpVerify} error={otpError} />
       )}
     </div>
@@ -73,4 +74,3 @@ const AuthPage = () => {
 };
 
 export default AuthPage;
-

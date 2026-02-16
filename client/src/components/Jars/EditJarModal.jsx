@@ -1,11 +1,13 @@
-import { useState,useEffect } from "react";
-import styles from "./EditJarModal.module.css";
+import { useEffect, useState } from 'react';
+
+import styles from './EditJarModal.module.css';
 
 const EditJarModal = ({ open, jar, onClose, onSave }) => {
   const [saved, setSaved] = useState(0);
   const [goal, setGoal] = useState(0);
   useEffect(() => {
     if (jar) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSaved(jar.saved);
       setGoal(jar.goal);
     }

@@ -1,0 +1,122 @@
+
+> client@0.0.0 lint
+> eslint .
+
+
+/home/aarya/Internship_Projects/2_finanace_manager/mern-training-2025/client/src/components/Convert/ConverterCard.jsx
+  15:3  error  'onLock' is defined but never used     no-unused-vars
+  16:3  error  'onConvert' is defined but never used  no-unused-vars
+  17:3  error  'lockId' is defined but never used     no-unused-vars
+
+/home/aarya/Internship_Projects/2_finanace_manager/mern-training-2025/client/src/components/Investments/StockRow.jsx
+  3:43  error  'onClick' is defined but never used  no-unused-vars
+
+/home/aarya/Internship_Projects/2_finanace_manager/mern-training-2025/client/src/components/Jars/CreateJarModal.jsx
+  17:17  error  'setSaved' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/home/aarya/Internship_Projects/2_finanace_manager/mern-training-2025/client/src/components/Jars/EditJarModal.jsx
+  10:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+   8 |   useEffect(() => {
+   9 |     if (jar) {
+> 10 |       setSaved(jar.saved);
+     |       ^^^^^^^^ Avoid calling setState() directly within an effect
+  11 |       setGoal(jar.goal);
+  12 |     }
+  13 |   }, [jar]);  react-hooks/set-state-in-effect
+
+/home/aarya/Internship_Projects/2_finanace_manager/mern-training-2025/client/src/components/OtpInput/OtpInput.jsx
+  19:35  error  'e' is defined but never used  no-unused-vars
+
+/home/aarya/Internship_Projects/2_finanace_manager/mern-training-2025/client/src/components/ProfileSetting/NotificationPreferencesCard.jsx
+  1:10  error  'useCallback' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+  1:23  error  'useState' is defined but never used. Allowed unused vars must match /^[A-Z_]/u     no-unused-vars
+  6:61  error  'onUpdateUser' is defined but never used                                            no-unused-vars
+
+/home/aarya/Internship_Projects/2_finanace_manager/mern-training-2025/client/src/components/ProfileSetting/ToggleRow.jsx
+  8:10  error  'saving' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/home/aarya/Internship_Projects/2_finanace_manager/mern-training-2025/client/src/components/Transactions/TransactionRow.jsx
+  14:5  error  Error: This value cannot be modified
+
+Modifying component props or hook arguments is not allowed. Consider using a local variable instead.
+
+  12 |   let displayAmount = Math.abs(transaction.amount);
+  13 |   if (!transaction.currency)
+> 14 |     transaction.currency = transaction.iso_currency_code;
+     |     ^^^^^^^^^^^ value cannot be modified
+  15 |   if (transaction.currency !== selectedCurrency) {
+  16 |     const key = `${transaction.currency}->${selectedCurrency}`;
+  17 |     const rate = rates[key];  react-hooks/immutability
+
+/home/aarya/Internship_Projects/2_finanace_manager/mern-training-2025/client/src/components/Transactions/TransactionsContainer.jsx
+  19:20  error  'setCategory' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u   no-unused-vars
+  20:21  error  'setMinAmount' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+  21:21  error  'setMaxAmount' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+  51:18  error  'err' is defined but never used                                                               no-unused-vars
+
+/home/aarya/Internship_Projects/2_finanace_manager/mern-training-2025/client/src/components/Transactions/TransactionsList.jsx
+  16:3  error  'searchInput' is defined but never used   no-unused-vars
+  23:3  error  'onPageChange' is defined but never used  no-unused-vars
+
+/home/aarya/Internship_Projects/2_finanace_manager/mern-training-2025/client/src/context/ThemeContext.jsx
+  25:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/home/aarya/Internship_Projects/2_finanace_manager/mern-training-2025/client/src/pages/AuthPage/AuthPage.jsx
+  53:14  error  'error' is defined but never used  no-unused-vars
+
+/home/aarya/Internship_Projects/2_finanace_manager/mern-training-2025/client/src/pages/BudgetsPage/BudgetsPage.jsx
+  20:10  error    'summary' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                   no-unused-vars
+  20:19  error    'setSummary' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                no-unused-vars
+  66:6   warning  React Hook useEffect has a missing dependency: 'month'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/home/aarya/Internship_Projects/2_finanace_manager/mern-training-2025/client/src/pages/ConvertPage/ConvertPage.jsx
+  38:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  36 |   // Fetch rate only when draft currency changes
+  37 |   useEffect(() => {
+> 38 |     fetchRate(draftFrom, draftTo);
+     |     ^^^^^^^^^ Avoid calling setState() directly within an effect
+  39 |     setLockId(null); // 🔥 invalidate old lock
+  40 |   }, [draftFrom, draftTo]);
+  41 |  react-hooks/set-state-in-effect
+
+/home/aarya/Internship_Projects/2_finanace_manager/mern-training-2025/client/src/pages/DashboardPage/DashboardPage.jsx
+  43:6  warning  React Hook useEffect has a missing dependency: 'navigate'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/home/aarya/Internship_Projects/2_finanace_manager/mern-training-2025/client/src/pages/ProfileSettingsPage/ProfileSettingsPage.jsx
+  38:13  error  'data' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+/home/aarya/Internship_Projects/2_finanace_manager/mern-training-2025/client/src/pages/VerifyEmailPage/VerifyEmailPage.jsx
+  22:7   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  20 |   useEffect(() => {
+  21 |     if (!userId) {
+> 22 |       setStatus('error');
+     |       ^^^^^^^^^ Avoid calling setState() directly within an effect
+  23 |       setError('Invalid verification link.');
+  24 |       return;
+  25 |     }  react-hooks/set-state-in-effect
+  57:16  error  'err' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            no-unused-vars
+  87:14  error  'err' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            no-unused-vars
+
+✖ 29 problems (26 errors, 3 warnings)
+

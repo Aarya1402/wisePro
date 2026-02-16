@@ -1,10 +1,11 @@
-import { useState } from "react";
-import OtpInput from "../OtpInput/OtpInput";
-import Button from "../Button/Button";
-import styles from "./OtpVerificationCard.module.css";
+import { useState } from 'react';
+
+import Button from '../Button/Button';
+import OtpInput from '../OtpInput/OtpInput';
+import styles from './OtpVerificationCard.module.css';
 
 const OtpVerificationCard = ({ onVerify, error }) => {
-  const [otp, setOtp] = useState("");
+  const [otp, setOtp] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -28,4 +29,3 @@ const OtpVerificationCard = ({ onVerify, error }) => {
 };
 
 export default OtpVerificationCard;
-

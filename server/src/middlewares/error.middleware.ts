@@ -1,4 +1,4 @@
-import { Request, Response, NextFunction } from 'express';
+import { NextFunction, Request, Response } from 'express';
 
 interface AppError extends Error {
   statusCode?: number;
@@ -8,7 +8,7 @@ export const errorMiddleware = (
   err: AppError,
   _req: Request,
   res: Response,
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
   _next: NextFunction
 ) => {
   console.error(err);

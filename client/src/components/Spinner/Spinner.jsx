@@ -1,5 +1,6 @@
 // src/components/Spinner.jsx
 import React from 'react';
+
 import styles from './Spinner.module.css'; // Import the spinner CSS for styles
 
 const Spinner = () => {

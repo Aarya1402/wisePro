@@ -1,9 +1,9 @@
 import { prisma } from '../config/prisma';
-import { hashPassword, comparePassword } from '../utils/bcrypt';
+import { comparePassword, hashPassword } from '../utils/bcrypt';
 import { signToken } from '../utils/jwt';
+import { verifyToken } from '../utils/verifyToken';
 import { sendEmail } from './email.service';
 import { createMfaOtp } from './mfa.service';
-import { verifyToken } from '../utils/verifyToken';
 
 interface SignupInput {
   name: string;

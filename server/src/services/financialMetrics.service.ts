@@ -1,5 +1,5 @@
-import { prisma } from '../config/prisma';
 import { plaidClient } from '../config/plaid';
+import { prisma } from '../config/prisma';
 
 export type FinancialMetrics = Awaited<
   ReturnType<typeof buildFinancialMetricsInternal>

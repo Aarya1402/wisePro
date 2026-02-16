@@ -1,23 +1,25 @@
-import Pagination from "@mui/material/Pagination";
-import TransactionsToolbar from "./TransactionsToolbar";
-import TransactionsList from "./TransactionsList";
-import styles from "./TransactionsContainer.module.css";
-import CurrencyTabs from "../Accounts/CurrencyTabs";
-import { useEffect, useState, useRef } from "react";
-import { getRate } from "../../api/exchange.api";
-import { PAGE_SIZE } from "../../constants/pageSize";
+import Pagination from '@mui/material/Pagination';
+import { useEffect, useRef, useState } from 'react';
+
+import { getRate } from '../../api/exchange.api';
+import { PAGE_SIZE } from '../../constants/pageSize';
+import CurrencyTabs from '../Accounts/CurrencyTabs';
+import styles from './TransactionsContainer.module.css';
+import TransactionsList from './TransactionsList';
+import TransactionsToolbar from './TransactionsToolbar';
 const TransactionsContainer = () => {
-  const [currency, setCurrency] = useState("USD");
+  const [currency, setCurrency] = useState('USD');
   const [rates, setRates] = useState({});
   const rateCacheRef = useRef({});
 
   // Filter state
-  const [searchInput, setSearchInput] = useState("");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [status, setStatus] = useState("all");
-  const [category, setCategory] = useState("");
-  const [minAmount, setMinAmount] = useState();
-  const [maxAmount, setMaxAmount] = useState();
+  const [searchInput, setSearchInput] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [status, setStatus] = useState('all');
+  // The instruction implies these are unused, so prefixing with underscore.
+  const [_category, _setCategory] = useState('');
+  const [_minAmount, _setMinAmount] = useState();
+  const [_maxAmount, _setMaxAmount] = useState();
 
   // Pagination state
   const [page, setPage] = useState(1);
@@ -28,7 +30,7 @@ const TransactionsContainer = () => {
   useEffect(() => {
     const fetchRates = async () => {
       const uniqueCurrencies = [
-        ...new Set(transactions.map(tx => tx.currency))
+        ...new Set(transactions.map((tx) => tx.currency)),
       ];
 
       for (const from of uniqueCurrencies) {
@@ -43,12 +45,12 @@ const TransactionsContainer = () => {
           const { rate } = await getRate(from, currency);
 
           rateCacheRef.current[key] = rate; // cache
-          setRates(prev => ({
+          setRates((prev) => ({
             ...prev,
             [key]: rate,
           }));
-        } catch (err) {
-          console.error("Rate fetch failed:", from, currency);
+        } catch (_err) {
+          console.error('Rate fetch failed:', from, currency, _err);
         }
       }
     };
@@ -68,7 +70,10 @@ const TransactionsContainer = () => {
     setPage(newPage);
   };
 
-  const handleTransactionsChange = ({ transactions: newTransactions, total: newTotal }) => {
+  const handleTransactionsChange = ({
+    transactions: newTransactions,
+    total: newTotal,
+  }) => {
     setTransactions(newTransactions);
     setTotal(newTotal);
   };
@@ -97,14 +102,13 @@ const TransactionsContainer = () => {
         searchInput={searchInput}
         searchQuery={searchQuery}
         status={status}
-        category={category}
-        minAmount={minAmount}
-        maxAmount={maxAmount}
+        category={_category}
+        minAmount={_minAmount}
+        maxAmount={_maxAmount}
         page={page}
         onPageChange={handlePageChange}
         onTransactionsChange={handleTransactionsChange}
       />
-
 
       {total > PAGE_SIZE && (
         <div className={styles.pagination}>

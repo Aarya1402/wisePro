@@ -1,4 +1,4 @@
-import styles from "../../pages/FinancialHealthPage/FinancialHealthPage.module.css";
+import styles from '../../pages/FinancialHealthPage/FinancialHealthPage.module.css';
 
 export default function ScoreCard({
   score,
@@ -24,7 +24,7 @@ export default function ScoreCard({
         onClick={onRecalculate}
         disabled={loading}
       >
-        {loading ? "Analyzing..." : "Recalculate Score"}
+        {loading ? 'Analyzing...' : 'Recalculate Score'}
       </button>
     </div>
   );

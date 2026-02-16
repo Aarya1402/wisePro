@@ -4,7 +4,7 @@
   left: 0;
 
   width: 240px;
-  height: calc(100vh - 56px); 
+  height: calc(100vh - 56px);
 
   background: var(--bg-card);
   border-right: 1px solid var(--border-color);
@@ -15,11 +15,10 @@
   padding: 16px 12px;
 }
 .menu {
-  flex: 1;                /* takes available space */
-  overflow-y: auto;       /* scroll when content overflows */
-  padding-right: 4px;     /* prevents scrollbar overlap */
+  flex: 1; /* takes available space */
+  overflow-y: auto; /* scroll when content overflows */
+  padding-right: 4px; /* prevents scrollbar overlap */
 }
-
 
 .section {
   margin-bottom: 24px;
@@ -40,7 +39,6 @@
 /* ACTIVE ITEM */
 .active {
   background: var(--primary);
-  
 }
 .active:hover {
   background: var(--primary);
@@ -48,7 +46,7 @@
 }
 
 .logout {
-  margin-top: auto;       /* pushes logout to bottom */
+  margin-top: auto; /* pushes logout to bottom */
   padding: 12px;
   color: var(--error);
   cursor: pointer;

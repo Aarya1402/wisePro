@@ -1,4 +1,4 @@
-import SideCard from "./SideCard";
+import SideCard from './SideCard';
 
 const AutoConvertCard = () => {
   return (
@@ -7,7 +7,7 @@ const AutoConvertCard = () => {
       subtitle="Automatically convert when rate hits your target"
     >
       <label>Target Rate</label>
-      <input  value="0.9200" />
+      <input value="0.9200" />
 
       <label style={{ marginTop: 8 }}>
         <input type="checkbox" /> Enable Auto-Convert

@@ -1,5 +1,5 @@
-import StatusRow from "./StatusRow";
-import cardStyles from "./ProfileCard.module.css";
+import cardStyles from './ProfileCard.module.css';
+import StatusRow from './StatusRow';
 
 export default function AccountStatusCard({ user }) {
   return (
@@ -13,7 +13,7 @@ export default function AccountStatusCard({ user }) {
 
       <StatusRow
         label="Verification Status"
-        value={user.emailVerified ? "Verified" : "Unverified"}
+        value={user.emailVerified ? 'Verified' : 'Unverified'}
         success={user.emailVerified}
       />
     </div>

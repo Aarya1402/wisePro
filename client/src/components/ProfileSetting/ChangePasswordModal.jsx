@@ -1,39 +1,39 @@
-import { useState } from "react";
-import styles from "./ChangePasswordModal.module.css";
-import { changePassword } from "../../api/user.api";
-import { useNavigate } from "react-router-dom"
-import Toast from "../common/Toast"
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+import { changePassword } from '../../api/user.api';
+import Toast from '../common/Toast';
+import styles from './ChangePasswordModal.module.css';
 export default function ChangePasswordModal({ onClose }) {
   const [form, setForm] = useState({
-    currentPassword: "",
-    newPassword: "",
-    confirmNewPassword: "",
+    currentPassword: '',
+    newPassword: '',
+    confirmNewPassword: '',
   });
 
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const navigate = useNavigate();
-  const[message, setMessage] = useState("");
+  const [message, setMessage] = useState('');
   const handleSubmit = async () => {
-    setError("");
+    setError('');
 
     if (form.newPassword !== form.confirmNewPassword) {
-      setError("Passwords do not match");
+      setError('Passwords do not match');
       return;
     }
 
     try {
       setLoading(true);
       await changePassword(form);
-      
-      setMessage("Password changed successfully. Please login again");
-    
-      setTimeout(() =>{ 
+
+      setMessage('Password changed successfully. Please login again');
+
+      setTimeout(() => {
         onClose();
-        localStorage.removeItem("token");
-        navigate("/");
+        localStorage.removeItem('token');
+        navigate('/');
       }, 2000);
-      
     } catch (err) {
       setError(err.message);
     } finally {
@@ -60,9 +60,7 @@ export default function ChangePasswordModal({ onClose }) {
             type="password"
             placeholder="New password"
             value={form.newPassword}
-            onChange={(e) =>
-              setForm({ ...form, newPassword: e.target.value })
-            }
+            onChange={(e) => setForm({ ...form, newPassword: e.target.value })}
           />
 
           <input
@@ -81,13 +79,12 @@ export default function ChangePasswordModal({ onClose }) {
               Cancel
             </button>
             <button onClick={handleSubmit} disabled={loading}>
-              {loading ? "Saving..." : "Change Password"}
+              {loading ? 'Saving...' : 'Change Password'}
             </button>
           </div>
           {message && <p>{message}</p>}
         </div>
       </div>
-
     </>
   );
 }

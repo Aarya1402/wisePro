@@ -1,4 +1,4 @@
-import styles from "./SideCard.module.css";
+import styles from './SideCard.module.css';
 
 const SideCard = ({ title, subtitle, children }) => {
   return (

@@ -16,7 +16,7 @@
 }
 
 /* Toggle switch */
-.row input[type="checkbox"] {
+.row input[type='checkbox'] {
   width: 20px;
   height: 20px;
   appearance: none;
@@ -26,12 +26,12 @@
   cursor: pointer;
 }
 
-.row input[type="checkbox"]:checked {
+.row input[type='checkbox']:checked {
   background: var(--primary);
 }
 
-.row input[type="checkbox"]::after {
-  content: "";
+.row input[type='checkbox']::after {
+  content: '';
   width: 16px;
   height: 16px;
   background: white;
@@ -42,7 +42,7 @@
   transition: 0.2s ease;
 }
 
-.row input[type="checkbox"]:checked::after {
+.row input[type='checkbox']:checked::after {
   left: 22px;
 }
 
@@ -104,7 +104,7 @@
 }
 
 .slider::before {
-  content: "";
+  content: '';
   position: absolute;
   height: 18px;
   width: 18px;

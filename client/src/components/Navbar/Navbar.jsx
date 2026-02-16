@@ -1,7 +1,7 @@
-import styles from "./Navbar.module.css";
-import { useTheme } from "../../context/ThemeContext";
-import SunIcon from "../../icons/SunIcon";
-import MoonIcon from "../../icons/MoonIcon";
+import { useTheme } from '../../context/ThemeContext';
+import MoonIcon from '../../icons/MoonIcon';
+import SunIcon from '../../icons/SunIcon';
+import styles from './Navbar.module.css';
 const Navbar = () => {
   const { theme, toggleTheme } = useTheme();
 
@@ -17,7 +17,7 @@ const Navbar = () => {
         onClick={toggleTheme}
         title="Toggle theme"
       >
-        {theme === "light" ? <MoonIcon /> : <SunIcon />}
+        {theme === 'light' ? <MoonIcon /> : <SunIcon />}
       </button>
     </header>
   );

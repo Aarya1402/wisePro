@@ -1,5 +1,5 @@
-import SideCard from "./SideCard";
-import styles from "./FeeCalculator.module.css";
+import styles from './FeeCalculator.module.css';
+import SideCard from './SideCard';
 
 const FeeCalculator = ({ amount, fee, rate, receive, from, to }) => {
   return (

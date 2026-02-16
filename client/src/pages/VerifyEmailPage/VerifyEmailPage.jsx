@@ -1,25 +1,27 @@
-import { useEffect, useRef, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
-import OtpVerificationCard from "../../components/OtpVerificationCard/OtpVerificationCard";
-import styles from "./VerifyEmailPage.module.css";
-import { apiClient } from "../../lib/axios";
+import { useEffect, useRef, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+
+import OtpVerificationCard from '../../components/OtpVerificationCard/OtpVerificationCard';
+import { apiClient } from '../../lib/axios';
+import styles from './VerifyEmailPage.module.css';
 
 const VerifyEmailPage = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  const [status, setStatus] = useState("loading"); // loading | mfa | error
-  const [email, setEmail] = useState("");
-  const [error, setError] = useState("");
-  const [otpError, setOtpError] = useState("");
+  const [status, setStatus] = useState('loading'); // loading | mfa | error
+  const [email, setEmail] = useState('');
+  const [error, setError] = useState('');
+  const [otpError, setOtpError] = useState('');
 
-  const userId = searchParams.get("user");
+  const userId = searchParams.get('user');
   const hasVerifiedRef = useRef(false);
 
   useEffect(() => {
     if (!userId) {
-      setStatus("error");
-      setError("Invalid verification link.");
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setStatus('error');
+      setError('Invalid verification link.');
       return;
     }
 
@@ -31,31 +33,31 @@ const VerifyEmailPage = () => {
 
     const verifyEmail = async () => {
       try {
-        const response = await apiClient.get("/api/auth/verify-email", {
+        const response = await apiClient.get('/api/auth/verify-email', {
           params: { user: userId },
           validateStatus: () => true,
         });
         const result = response.data;
 
         if (response.status < 200 || response.status >= 300) {
-          setStatus("error");
-          setError(result.message || "Email verification failed.");
+          setStatus('error');
+          setError(result.message || 'Email verification failed.');
           return;
         }
 
         if (result.mfaRequired) {
           setEmail(result.email);
-          setStatus("mfa");
+          setStatus('mfa');
         } else if (result.token) {
-          localStorage.setItem("token", result.token);
-           navigate("/dashboard", { replace: true });
+          localStorage.setItem('token', result.token);
+          navigate('/dashboard', { replace: true });
         } else {
-          setStatus("error");
-          setError("Unexpected server response.");
+          setStatus('error');
+          setError('Unexpected server response.');
         }
       } catch (err) {
-        setStatus("error");
-        setError("Something went wrong. Please try again.");
+        setStatus('error');
+        setError('Something went wrong. Please try again.', err);
       }
     };
 
@@ -64,10 +66,10 @@ const VerifyEmailPage = () => {
 
   const handleVerifyOtp = async (otp) => {
     try {
-      setOtpError("");
+      setOtpError('');
 
       const response = await apiClient.post(
-        "/api/auth/verify-mfa",
+        '/api/auth/verify-mfa',
         { email, otp },
         { validateStatus: () => true }
       );
@@ -75,20 +77,20 @@ const VerifyEmailPage = () => {
       const result = response.data;
 
       if (response.status < 200 || response.status >= 300) {
-        setOtpError(result.message || "Invalid or expired OTP");
+        setOtpError(result.message || 'Invalid or expired OTP');
         return;
       }
 
       if (result.token) {
-        localStorage.setItem("token", result.token);
-         navigate("/dashboard", { replace: true });
+        localStorage.setItem('token', result.token);
+        navigate('/dashboard', { replace: true });
       }
     } catch (err) {
-      setOtpError("Something went wrong. Please try again.");
+      setOtpError('Something went wrong. Please try again.', err);
     }
   };
 
-  if (status === "loading") {
+  if (status === 'loading') {
     return (
       <div className={styles.container}>
         <div className={styles.card}>
@@ -98,7 +100,7 @@ const VerifyEmailPage = () => {
     );
   }
 
-  if (status === "error") {
+  if (status === 'error') {
     return (
       <div className={styles.container}>
         <div className={styles.card}>
@@ -126,5 +128,3 @@ const VerifyEmailPage = () => {
 };
 
 export default VerifyEmailPage;
-
-

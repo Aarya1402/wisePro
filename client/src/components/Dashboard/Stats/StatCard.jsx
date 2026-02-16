@@ -1,4 +1,4 @@
-import styles from "./StatCard.module.css";
+import styles from './StatCard.module.css';
 
 const StatCard = ({ label, value }) => {
   return (

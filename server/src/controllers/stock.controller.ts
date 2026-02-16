@@ -1,10 +1,11 @@
-import { prisma } from '../config/prisma';
-import { AuthRequest } from '../types/AuthRequest.type';
 import { Request, Response } from 'express';
-import { fetchLatestStockPrice } from '../services/latestStockPriceFetcher.service';
+
+import { prisma } from '../config/prisma';
 import { ALLOWED_EXCHANGES } from '../constants/allowedExchanges';
-import { httpClient } from '../lib/axios';
 import { TEN_MINUTES } from '../constants/tenMinutes';
+import { httpClient } from '../lib/axios';
+import { fetchLatestStockPrice } from '../services/latestStockPriceFetcher.service';
+import { AuthRequest } from '../types/AuthRequest.type';
 export function extractJson(text: string): string {
   return text
     .replace(/```json/g, '')
@@ -119,7 +120,6 @@ export const refreshAllStocks = async (req: Request, res: Response) => {
 };
 
 import { genAI } from '../config/gemini';
-import { get, METHODS } from 'node:http';
 
 export const generateInvestmentSuggestions = async (
   req: Request,
@@ -218,7 +218,7 @@ Rules:
         const cleanText = extractJson(text);
         parsed = JSON.parse(cleanText);
       } catch (err) {
-        console.error('Gemini JSON parse failed:', text);
+        console.error('Gemini JSON parse failed:', text, err);
 
         res.status(500).json({
           message: 'AI response was not in expected format',

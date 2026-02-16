@@ -1,7 +1,7 @@
 #root {
-display: relative; 
-height: 100%;
-width: 100%;
+  display: relative;
+  height: 100%;
+  width: 100%;
   padding: 1px;
   text-align: center;
 }

@@ -1,5 +1,5 @@
-import TransactionRow from "./TransactionRow";
-import SectionHeader from "../../common/SectionHeader";
+import SectionHeader from '../../common/SectionHeader';
+import TransactionRow from './TransactionRow';
 
 const RecentTransactions = ({ transactions }) => (
   <>
@@ -7,7 +7,7 @@ const RecentTransactions = ({ transactions }) => (
       title="Recent Transactions"
       subtitle="Your latest money transfers"
     />
-    {transactions.map(tx => (
+    {transactions.map((tx) => (
       <TransactionRow key={tx.id} transaction={tx} />
     ))}
   </>

@@ -1,4 +1,4 @@
-import styles from "./MidMarketBox.module.css";
+import styles from './MidMarketBox.module.css';
 
 const MidMarketBox = () => (
   <div className={styles.box}>

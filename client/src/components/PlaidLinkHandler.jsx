@@ -1,6 +1,7 @@
-import { useEffect, useState, useCallback } from "react";
-import { usePlaidLink } from "react-plaid-link";
-import { createLinkToken, exchangePublicToken } from "../api/plaid.api";
+import { useCallback, useEffect, useState } from 'react';
+import { usePlaidLink } from 'react-plaid-link';
+
+import { createLinkToken, exchangePublicToken } from '../api/plaid.api';
 
 const PlaidLinkHandler = ({ onLinked }) => {
   const [linkToken, setLinkToken] = useState(null);

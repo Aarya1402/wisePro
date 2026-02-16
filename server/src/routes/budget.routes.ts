@@ -1,10 +1,11 @@
 import { Router } from 'express';
-import { authMiddleware } from '../middlewares/auth.middleware';
+
 import {
-  setBudget,
   getBudgetSummary,
+  setBudget,
   updateBudget,
 } from '../controllers/budget.controller';
+import { authMiddleware } from '../middlewares/auth.middleware';
 
 const router = Router();
 

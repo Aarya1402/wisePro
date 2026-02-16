@@ -1,15 +1,16 @@
-import { useState } from "react";
-import styles from "./PersonalInfoCard.module.css"
-import cardStyles from "./ProfileCard.module.css"
-import btn from "./buttons.module.css"
+import { useState } from 'react';
+
+import btn from './buttons.module.css';
+import styles from './PersonalInfoCard.module.css';
+import cardStyles from './ProfileCard.module.css';
 export default function PersonalInfoCard({ user, onUpdateUser }) {
   const [form, setForm] = useState({
     name: user.name,
-    city: user.city || "",
+    city: user.city || '',
   });
 
   const handleSave = () => {
-    onUpdateUser(form); 
+    onUpdateUser(form);
   };
 
   return (
@@ -21,27 +22,19 @@ export default function PersonalInfoCard({ user, onUpdateUser }) {
           Full Name
           <input
             value={form.name}
-            onChange={(e) =>
-              setForm({ ...form, name: e.target.value })
-            }
+            onChange={(e) => setForm({ ...form, name: e.target.value })}
           />
         </label>
-
 
         <label>
           City
           <input
             value={form.city}
-            onChange={(e) =>
-              setForm({ ...form, city: e.target.value })
-            }
+            onChange={(e) => setForm({ ...form, city: e.target.value })}
           />
         </label>
 
-        <button
-          className={btn.btnPrimary}
-          onClick={handleSave}
-        >
+        <button className={btn.btnPrimary} onClick={handleSave}>
           Save Changes
         </button>
       </div>

@@ -1,13 +1,14 @@
-import { useEffect, useState } from "react";
-import Spinner from "../../components/Spinner/Spinner";
-import DashboardLayout from "../../components/common/DashboardLayout";
-import WelcomeHeader from "../../components/Dashboard/Overview/WelcomeHeader";
-import BalancesSection from "../../components/Dashboard/Overview/BalancesSection";
-import StatsSection from "../../components/Dashboard/Stats/StatsSection";
-import RecentTransactions from "../../components/Dashboard/Transactions/RecentTransactions";
-import { apiClient } from "../../lib/axios";
-import { useNavigate } from "react-router-dom";
-import styles from "./DashboardPage.module.css";
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+import DashboardLayout from '../../components/common/DashboardLayout';
+import BalancesSection from '../../components/Dashboard/Overview/BalancesSection';
+import WelcomeHeader from '../../components/Dashboard/Overview/WelcomeHeader';
+import StatsSection from '../../components/Dashboard/Stats/StatsSection';
+import RecentTransactions from '../../components/Dashboard/Transactions/RecentTransactions';
+import Spinner from '../../components/Spinner/Spinner';
+import { apiClient } from '../../lib/axios';
+import styles from './DashboardPage.module.css';
 
 const DashboardPage = () => {
   const [data, setData] = useState(null);
@@ -17,7 +18,7 @@ const DashboardPage = () => {
   const fetchDashboard = async () => {
     try {
       setLoading(true);
-      const res = await apiClient.get("/api/dashboard");
+      const res = await apiClient.get('/api/dashboard');
       setData(res.data);
     } catch (err) {
       console.error(err);
@@ -31,15 +32,15 @@ const DashboardPage = () => {
     fetchDashboard();
 
     const handler = () => {
-      navigate("/dashboard");
+      navigate('/dashboard');
       fetchDashboard();
     };
 
-    window.addEventListener("dashboard:refresh", handler);
+    window.addEventListener('dashboard:refresh', handler);
     return () => {
-      window.removeEventListener("dashboard:refresh", handler);
+      window.removeEventListener('dashboard:refresh', handler);
     };
-  }, []);
+  }, [navigate]);
 
   if (loading) {
     return (
@@ -63,8 +64,8 @@ const DashboardPage = () => {
         <div className={styles.emptyState}>
           <h2>Link accounts to get the dashboard</h2>
           <p>
-            Connect your bank accounts to view balances,
-            transactions, and insights.
+            Connect your bank accounts to view balances, transactions, and
+            insights.
           </p>
         </div>
       ) : (
@@ -78,9 +79,7 @@ const DashboardPage = () => {
             stats={data.moneyStats ?? { income: 0, expense: 0, savings: 0 }}
           />
 
-          <RecentTransactions
-            transactions={data.recentTransactions ?? []}
-          />
+          <RecentTransactions transactions={data.recentTransactions ?? []} />
         </>
       )}
     </DashboardLayout>
