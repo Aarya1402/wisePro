@@ -10,7 +10,7 @@ import Spinner from "../../components/Spinner/Spinner"
 import { useState, useEffect } from "react";
 
 const BudgetsPage = () => {
-  const [month, setMonth] = useState("2025-12");
+  const [month, setMonth] = useState("2026-02");
   const [openCreate, setOpenCreate] = useState(false);
   const [summary, setSummary] = useState(null);
   const [loading, setLoading] = useState(true);

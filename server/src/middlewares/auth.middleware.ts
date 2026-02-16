@@ -40,7 +40,7 @@ export async function authMiddleware(
         message: "Invalid token: missing userId",
       });
     }
-
+    console.log("authMiddleware - Decoded token payload:", decoded);
     req.user = decoded;
     next();
   } catch (error) {

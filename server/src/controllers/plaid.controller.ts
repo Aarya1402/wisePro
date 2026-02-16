@@ -36,7 +36,8 @@ export const createLinkToken = async (req: Request, res: Response) => {
         client_user_id: userId.toString(),
       },
       client_name: "Finance Manager",
-      products: [Products.Transactions],
+
+      products: [Products.Transactions, Products.Auth],
       country_codes: [CountryCode.Us],
       language: "en",
     });
@@ -227,7 +228,6 @@ export const fetchPlaidAccounts = async (accessToken: string) => {
 
   return response.data.accounts;
 };
-
 
 export const fetchPlaidTransactions = async (accessToken: string) => {
   const response = await plaidClient.transactionsSync({

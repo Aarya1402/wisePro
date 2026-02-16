@@ -109,3 +109,4 @@ export default function AddStockModal({ onClose, onAdded }) {
     </div>
   );
 }
+;

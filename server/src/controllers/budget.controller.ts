@@ -2,15 +2,11 @@ import { Request, Response } from "express";
 import { prisma } from "../config/prisma";
 import { plaidClient } from "../config/plaid";
 import { AuthRequest } from "../types/AuthRequest.type";
-import { sendBudgetAlertEmail } from "../services/sendBudgetAlertMail.service"
+import { sendBudgetAlertEmail } from "../services/sendBudgetAlertMail.service";
 
-const delay = (ms: number) =>
-  new Promise((resolve) => setTimeout(resolve, ms));
+const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export const setBudget = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
+export const setBudget = async (req: Request, res: Response): Promise<void> => {
   const authReq = req as AuthRequest;
 
   const { category, month, limit } = req.body as {
@@ -41,7 +37,7 @@ export const setBudget = async (
 
 export const getBudgetSummary = async (
   req: Request,
-  res: Response
+  res: Response,
 ): Promise<void> => {
   const authReq = req as AuthRequest;
   const month = req.query.month as string;
@@ -50,7 +46,7 @@ export const getBudgetSummary = async (
     res.status(400).json({ message: "Month is required" });
     return;
   }
-
+  console.log(authReq.user);
   const budgets = await prisma.budget.findMany({
     where: {
       userId: authReq.user.userId,
@@ -62,13 +58,12 @@ export const getBudgetSummary = async (
     where: { userId: authReq.user.userId },
   });
   const user = await prisma.user.findFirst({
-    where:{id : authReq.user.userId},
-  })
+    where: { id: authReq.user.userId },
+  });
   if (!item) {
     res.status(404).json({ message: "No bank linked" });
     return;
   }
-
 
   const response = await plaidClient.transactionsSync({
     access_token: item.accessToken,
@@ -76,11 +71,7 @@ export const getBudgetSummary = async (
 
   const transactions = response.data.added;
 
-
-  const expenses = transactions.filter(
-    (tx) => tx.amount > 0 && !tx.pending
-  );
-
+  const expenses = transactions.filter((tx) => tx.amount > 0 && !tx.pending);
 
   const summary: Record<
     string,
@@ -92,29 +83,31 @@ export const getBudgetSummary = async (
 
   for (const b of budgets) {
     const spent = expenses
-      .filter(
-        (tx) =>
-          tx.personal_finance_category?.primary === b.category
-      )
+      .filter((tx) => tx.personal_finance_category?.primary === b.category)
       .reduce((sum, tx) => sum + tx.amount, 0);
-    const percent =
-      b.limit > 0 ? Math.round((spent / b.limit) * 100) : 0;
+    const percent = b.limit > 0 ? Math.round((spent / b.limit) * 100) : 0;
     totalSpent += spent;
     totalLimit += b.limit;
-    if (user?.emailNotifications && percent >= 80 && percent < 100 && !b.notified80) {
+    if (
+      user?.emailNotifications &&
+      percent >= 80 &&
+      percent < 100 &&
+      !b.notified80
+    ) {
+      console.log(authReq.user.email)
       await sendBudgetAlertEmail(
         authReq.user.email,
         b.category,
         percent,
         spent,
-        b.limit
+        b.limit,
       );
 
       await prisma.budget.update({
         where: { id: b.id },
         data: { notified80: true },
       });
-     await delay(1200);  
+      await delay(1200);
     }
 
     if (user?.emailNotifications && percent >= 100 && !b.notified100) {
@@ -123,14 +116,14 @@ export const getBudgetSummary = async (
         b.category,
         percent,
         spent,
-        b.limit
+        b.limit,
       );
 
       await prisma.budget.update({
         where: { id: b.id },
         data: { notified100: true },
       });
-      await delay(1200); 
+      await delay(1200);
     }
     summary[b.category] = {
       id: b.id,
@@ -143,10 +136,7 @@ export const getBudgetSummary = async (
   const overview = {
     totalSpent: Number(totalSpent.toFixed(2)),
     totalLimit,
-    progress:
-      totalLimit > 0
-        ? Math.round((totalSpent / totalLimit) * 100)
-        : 0,
+    progress: totalLimit > 0 ? Math.round((totalSpent / totalLimit) * 100) : 0,
   };
 
   res.json({
@@ -155,10 +145,9 @@ export const getBudgetSummary = async (
   });
 };
 
-
 export const updateBudget = async (
   req: Request,
-  res: Response
+  res: Response,
 ): Promise<void> => {
   const authReq = req as AuthRequest;
 
@@ -178,14 +167,16 @@ export const updateBudget = async (
   });
 
   if (!existingBudget) {
-    res.status(404).json({ message: "Budget not found for this category and month." });
+    res
+      .status(404)
+      .json({ message: "Budget not found for this category and month." });
     return;
   }
 
   // Prepare the update data by filtering out undefined properties
   const updateData: { limit?: number } = {};
   if (limit !== undefined) {
-    updateData.limit = limit;  // Only include limit if it's provided
+    updateData.limit = limit; // Only include limit if it's provided
   }
 
   // Update the budget if any data is provided
@@ -198,4 +189,3 @@ export const updateBudget = async (
 
   res.json(updatedBudget);
 };
-
