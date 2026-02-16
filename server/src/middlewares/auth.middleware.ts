@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import { verifyToken } from "../utils/verifyToken";
+import { prisma } from "../config/prisma";
 
 // Custom JWT Payload interface matching what we sign in tokens
 interface JwtPayload {
@@ -32,8 +33,8 @@ export async function authMiddleware(
 
     // IMPORTANT: pass full header (e.g. "Bearer xxx") to utility
     const decoded = await verifyToken(authHeader);
-    
-    
+
+
     if (!decoded || typeof decoded.userId !== 'number') {
       console.error("authMiddleware - Invalid decoded payload:", decoded);
       return res.status(401).json({
@@ -41,6 +42,18 @@ export async function authMiddleware(
       });
     }
     console.log("authMiddleware - Decoded token payload:", decoded);
+
+    if (!decoded.email) {
+      const user = await prisma.user.findUnique({
+        where: { id: decoded.userId },
+        select: { email: true },
+      });
+
+      if (user) {
+        decoded.email = user.email;
+      }
+    }
+
     req.user = decoded;
     next();
   } catch (error) {

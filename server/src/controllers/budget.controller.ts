@@ -94,7 +94,7 @@ export const getBudgetSummary = async (
       percent < 100 &&
       !b.notified80
     ) {
-      console.log(authReq.user.email)
+      console.log(authReq.user.email);
       await sendBudgetAlertEmail(
         authReq.user.email,
         b.category,

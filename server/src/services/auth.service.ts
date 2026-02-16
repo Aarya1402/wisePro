@@ -49,7 +49,7 @@ export const verifyEmail = async (userId: number) => {
     data: { emailVerified: true },
   });
 
-  const token = signToken({ userId: user.id });
+  const token = signToken({ userId: user.id, email: user.email });
 
   if (user.mfaEnabled) {
     const otpRes = await createMfaOtp(user.id);
@@ -109,7 +109,7 @@ export const verifyMfa = async (email: string, code: string) => {
 
   await prisma.mfaOtp.deleteMany({ where: { userId: user.id } });
 
-  return signToken({ userId: user.id });
+  return signToken({ userId: user.id, email: user.email });
 };
 
 export const getUserFromToken = async (token: string) => {

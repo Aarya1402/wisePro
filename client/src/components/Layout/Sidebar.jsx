@@ -23,11 +23,11 @@ const Sidebar = () => {
     // { label: "Recipients" },
     { label: "Jars", route: "/jars", exact: true },
     { label: "My Investments", route:"/investments", exact:true},
-    // { label: "AI Insights", route:"/financialhealth", exact:true},
+    { label: "AI Insights", route:"/financialhealth", exact:true},
     
     { label: "Profile & Settings", route: "/profile", exact: true },
     { label: "Link Account", action: "link", exact: true },
-    // { label: "News", route:"/news", exact:true},
+    { label: "News", route:"/news", exact:true},
    
   ];
 
