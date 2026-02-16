@@ -1,4 +1,4 @@
-import type { FinancialMetrics } from "../services/financialMetrics.service";
+import type { FinancialMetrics } from '../services/financialMetrics.service';
 
 export const buildFinancialHealthPrompt = (metrics: FinancialMetrics) => `
 You are a certified personal finance analyst.

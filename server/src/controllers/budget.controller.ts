@@ -1,8 +1,8 @@
-import { Request, Response } from "express";
-import { prisma } from "../config/prisma";
-import { plaidClient } from "../config/plaid";
-import { AuthRequest } from "../types/AuthRequest.type";
-import { sendBudgetAlertEmail } from "../services/sendBudgetAlertMail.service";
+import { Request, Response } from 'express';
+import { prisma } from '../config/prisma';
+import { plaidClient } from '../config/plaid';
+import { AuthRequest } from '../types/AuthRequest.type';
+import { sendBudgetAlertEmail } from '../services/sendBudgetAlertMail.service';
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -37,13 +37,13 @@ export const setBudget = async (req: Request, res: Response): Promise<void> => {
 
 export const getBudgetSummary = async (
   req: Request,
-  res: Response,
+  res: Response
 ): Promise<void> => {
   const authReq = req as AuthRequest;
   const month = req.query.month as string;
 
   if (!month) {
-    res.status(400).json({ message: "Month is required" });
+    res.status(400).json({ message: 'Month is required' });
     return;
   }
   console.log(authReq.user);
@@ -61,7 +61,7 @@ export const getBudgetSummary = async (
     where: { id: authReq.user.userId },
   });
   if (!item) {
-    res.status(404).json({ message: "No bank linked" });
+    res.status(404).json({ message: 'No bank linked' });
     return;
   }
 
@@ -100,7 +100,7 @@ export const getBudgetSummary = async (
         b.category,
         percent,
         spent,
-        b.limit,
+        b.limit
       );
 
       await prisma.budget.update({
@@ -116,7 +116,7 @@ export const getBudgetSummary = async (
         b.category,
         percent,
         spent,
-        b.limit,
+        b.limit
       );
 
       await prisma.budget.update({
@@ -147,7 +147,7 @@ export const getBudgetSummary = async (
 
 export const updateBudget = async (
   req: Request,
-  res: Response,
+  res: Response
 ): Promise<void> => {
   const authReq = req as AuthRequest;
 
@@ -169,7 +169,7 @@ export const updateBudget = async (
   if (!existingBudget) {
     res
       .status(404)
-      .json({ message: "Budget not found for this category and month." });
+      .json({ message: 'Budget not found for this category and month.' });
     return;
   }
 

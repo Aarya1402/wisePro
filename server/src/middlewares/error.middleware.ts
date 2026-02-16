@@ -1,4 +1,4 @@
-import { Request, Response, NextFunction } from "express";
+import { Request, Response, NextFunction } from 'express';
 
 interface AppError extends Error {
   statusCode?: number;
@@ -16,15 +16,14 @@ export const errorMiddleware = (
   let statusCode = err.statusCode || 500;
 
   if (
-    err.message === "Invalid credentials" ||
-    err.message === "Invalid or expired OTP" ||
-    err.message === "User not found"
+    err.message === 'Invalid credentials' ||
+    err.message === 'Invalid or expired OTP' ||
+    err.message === 'User not found'
   ) {
     statusCode = 400;
   }
 
   res.status(statusCode).json({
-    message: err.message || "Internal server error",
+    message: err.message || 'Internal server error',
   });
 };
-

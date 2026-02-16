@@ -1,9 +1,9 @@
-import { prisma } from "../config/prisma";
-import { hashPassword, comparePassword } from "../utils/bcrypt";
-import { signToken } from "../utils/jwt";
-import { sendEmail } from "./email.service";
-import { createMfaOtp } from "./mfa.service";
-import { verifyToken } from "../utils/verifyToken";
+import { prisma } from '../config/prisma';
+import { hashPassword, comparePassword } from '../utils/bcrypt';
+import { signToken } from '../utils/jwt';
+import { sendEmail } from './email.service';
+import { createMfaOtp } from './mfa.service';
+import { verifyToken } from '../utils/verifyToken';
 
 interface SignupInput {
   name: string;
@@ -28,7 +28,7 @@ export const signup = async (data: SignupInput) => {
 
   await sendEmail(
     user.email,
-    "Verify Email",
+    'Verify Email',
     `<p style="font-family: 'Arial', sans-serif; font-size: 16px; color: #333; line-height: 1.5; margin: 10px 0;">
     Dear <span style="font-weight: bold; color: #333;">${user.name}</span>,<br><br>
     Please verify your email address to complete your WisePro account.<br><br>
@@ -56,7 +56,7 @@ export const verifyEmail = async (userId: number) => {
     if (otpRes.isNew) {
       await sendEmail(
         user.email,
-        "OTP for WisePro",
+        'OTP for WisePro',
         `<h3 style="color: #333; font-size: 24px; font-family: 'Arial', sans-serif; margin-bottom: 10px;">Confirm Your Login</h3>
 <p style="color: #333; font-size: 16px; font-family: 'Arial', sans-serif; line-height: 1.5; margin: 10px 0;">To complete your login, please enter the following One-Time Password (OTP):</p>
 <h4 style="font-size: 24px; color: #111827; background-color: #9EE870; padding: 15px; border-radius: 5px; display: inline-block; margin-top: 20px; font-family: 'Courier New', Courier, monospace;" id="otp">${otpRes.code}</h4>
@@ -71,17 +71,17 @@ export const verifyEmail = async (userId: number) => {
 
 export const login = async (email: string, password: string) => {
   const user = await prisma.user.findUnique({ where: { email } });
-  if (!user) throw new Error("Invalid credentials");
+  if (!user) throw new Error('Invalid credentials');
 
   const valid = await comparePassword(password, user.password);
-  if (!valid) throw new Error("Invalid credentials");
+  if (!valid) throw new Error('Invalid credentials');
 
   if (user.mfaEnabled) {
     const otpRes = await createMfaOtp(user.id);
     if (otpRes.isNew) {
       await sendEmail(
         user.email,
-        "OTP for WisePro",
+        'OTP for WisePro',
         `<h3 style="color: #333; font-size: 24px; font-family: 'Arial', sans-serif; margin-bottom: 10px;">Confirm Your Login</h3>
 <p style="color: #333; font-size: 16px; font-family: 'Arial', sans-serif; line-height: 1.5; margin: 10px 0;">To complete your login, please enter the following One-Time Password (OTP):</p>
 <h4 style="font-size: 24px; color: #111827; background-color: #9EE870; padding: 15px; border-radius: 5px; display: inline-block; margin-top: 20px; font-family: 'Courier New', Courier, monospace;" id="otp">${otpRes.code}</h4>
@@ -97,14 +97,14 @@ export const login = async (email: string, password: string) => {
 
 export const verifyMfa = async (email: string, code: string) => {
   const user = await prisma.user.findUnique({ where: { email } });
-  if (!user) throw new Error("User not found");
+  if (!user) throw new Error('User not found');
 
   const otp = await prisma.mfaOtp.findFirst({
     where: { userId: user.id, code },
   });
 
   if (!otp || otp.expiresAt < new Date()) {
-    throw new Error("Invalid or expired OTP");
+    throw new Error('Invalid or expired OTP');
   }
 
   await prisma.mfaOtp.deleteMany({ where: { userId: user.id } });
@@ -114,9 +114,9 @@ export const verifyMfa = async (email: string, code: string) => {
 
 export const getUserFromToken = async (token: string) => {
   const payload = await verifyToken(token);
-  if (!payload) throw new Error("Invalid token");
+  if (!payload) throw new Error('Invalid token');
   const user = await prisma.user.findUnique({ where: { id: payload.userId } });
-  if (!user) throw new Error("User not found");
+  if (!user) throw new Error('User not found');
 
   return user;
 };

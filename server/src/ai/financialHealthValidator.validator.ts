@@ -1,7 +1,7 @@
-import { allowed } from "../constants/allowed";
+import { allowed } from '../constants/allowed';
 export interface FinancialHealthAI {
   score: number;
-  status: "Excellent" | "Good" | "Fair" | "Needs Attention";
+  status: 'Excellent' | 'Good' | 'Fair' | 'Needs Attention';
   factorBreakdown: {
     savings: number;
     expenses: number;
@@ -17,23 +17,18 @@ export interface FinancialHealthAI {
 
 export const validateFinancialHealthAI = (data: any): FinancialHealthAI => {
   const isScore = (n: unknown): n is number =>
-    typeof n === "number" && n >= 0 && n <= 100;
+    typeof n === 'number' && n >= 0 && n <= 100;
 
-  if (!isScore(data.score)) throw new Error("Invalid score");
+  if (!isScore(data.score)) throw new Error('Invalid score');
 
-  if (!allowed.includes((data as any).status)) throw new Error("Invalid status");
+  if (!allowed.includes((data as any).status))
+    throw new Error('Invalid status');
 
-  for (const k of [
-    "savings",
-    "expenses",
-    "budgets",
-    "investments",
-    "debt",
-  ]) {
+  for (const k of ['savings', 'expenses', 'budgets', 'investments', 'debt']) {
     if (
       !isScore(
         (data as any).factorBreakdown?.[
-          k as keyof FinancialHealthAI["factorBreakdown"]
+          k as keyof FinancialHealthAI['factorBreakdown']
         ]
       )
     ) {
@@ -46,7 +41,7 @@ export const validateFinancialHealthAI = (data: any): FinancialHealthAI => {
     !Array.isArray((data as any).weaknesses) ||
     !Array.isArray((data as any).recommendations)
   ) {
-    throw new Error("Invalid insight arrays");
+    throw new Error('Invalid insight arrays');
   }
 
   return data as FinancialHealthAI;

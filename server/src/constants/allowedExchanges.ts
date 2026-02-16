@@ -1,9 +1,9 @@
 export const ALLOWED_EXCHANGES = [
   // US
-  "NASDAQ",
-  "NYSE",
+  'NASDAQ',
+  'NYSE',
 
   // India
-  "NSE",
-  "BSE",
+  'NSE',
+  'BSE',
 ];

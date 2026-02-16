@@ -1,76 +1,68 @@
-import { Request, Response } from "express";
-import { plaidClient } from "../config/plaid";
-import { prisma } from "../config/prisma";
-import { Products, CountryCode } from "plaid";
-import { applyTransactionFilters } from "../utils/transactionFilters";
-import { PlaidTransaction } from "../types/PlaidTransaction.type";
+import { Request, Response } from 'express';
+import { plaidClient } from '../config/plaid';
+import { prisma } from '../config/prisma';
+import { Products, CountryCode } from 'plaid';
+import { applyTransactionFilters } from '../utils/transactionFilters';
+import { PlaidTransaction } from '../types/PlaidTransaction.type';
 
 /**
  * Create Plaid link token
  */
 export const createLinkToken = async (req: Request, res: Response) => {
   try {
-
-
     if (!req.user) {
-      res.status(401).json({ message: "Unauthorized" });
+      res.status(401).json({ message: 'Unauthorized' });
       return;
     }
-
 
     // Extract userId from JWT token payload
     const userId = req.user.userId;
 
-
-
-
     if (userId === undefined || userId === null || typeof userId !== 'number') {
-      console.error("createLinkToken - Invalid req.user:", JSON.stringify(req.user, null, 2));
-      res.status(401).json({ message: "Invalid token: userId missing or invalid" });
+      console.error(
+        'createLinkToken - Invalid req.user:',
+        JSON.stringify(req.user, null, 2)
+      );
+      res
+        .status(401)
+        .json({ message: 'Invalid token: userId missing or invalid' });
       return;
     }
-
 
     const response = await plaidClient.linkTokenCreate({
       user: {
         client_user_id: userId.toString(),
       },
-      client_name: "Finance Manager",
+      client_name: 'Finance Manager',
 
       products: [Products.Transactions, Products.Auth],
       country_codes: [CountryCode.Us],
-      language: "en",
+      language: 'en',
     });
-
 
     res.json({ link_token: response.data.link_token });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Failed to create link token" });
+    res.status(500).json({ message: 'Failed to create link token' });
   }
 };
 export const exchangePublicToken = async (req: Request, res: Response) => {
   const { public_token } = req.body;
 
-
   if (!req.user) {
-    res.status(401).json({ message: "Unauthorized" });
+    res.status(401).json({ message: 'Unauthorized' });
     return;
   }
 
-
   const userId = req.user.userId;
-
 
   try {
     const tokenResponse = await plaidClient.itemPublicTokenExchange({
       public_token,
     });
 
-
     const accessToken = tokenResponse.data.access_token;
     const itemId = tokenResponse.data.item_id;
-
 
     // Store only the Plaid Item
     await prisma.plaidItem.upsert({
@@ -83,34 +75,29 @@ export const exchangePublicToken = async (req: Request, res: Response) => {
       },
     });
 
-
     res.json({ success: true });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Plaid linking failed" });
+    res.status(500).json({ message: 'Plaid linking failed' });
   }
 };
 export const getAccounts = async (req: Request, res: Response) => {
   if (!req.user) {
-    res.status(401).json({ message: "Unauthorized" });
+    res.status(401).json({ message: 'Unauthorized' });
     return;
   }
 
-
   const userId = req.user.userId;
-
 
   try {
     const item = await prisma.plaidItem.findFirst({
       where: { userId },
     });
 
-
     if (!item) {
-      res.status(404).json({ message: "No bank linked" });
+      res.status(404).json({ message: 'No bank linked' });
       return;
     }
-
 
     const [accountsResponse, authResponse] = await Promise.all([
       plaidClient.accountsGet({
@@ -121,68 +108,57 @@ export const getAccounts = async (req: Request, res: Response) => {
       }),
     ]);
 
-
     const internationalNumbers = authResponse.data.numbers.international;
     const accountsWithAuth = accountsResponse.data.accounts.map((account) => ({
       ...account,
-      iban: internationalNumbers.find((n) => n.account_id === account.account_id)?.iban,
-      bic: internationalNumbers.find((n) => n.account_id === account.account_id)?.bic,
+      iban: internationalNumbers.find(
+        (n) => n.account_id === account.account_id
+      )?.iban,
+      bic: internationalNumbers.find((n) => n.account_id === account.account_id)
+        ?.bic,
     }));
     res.json(accountsWithAuth);
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Failed to fetch accounts" });
+    res.status(500).json({ message: 'Failed to fetch accounts' });
   }
 };
-
 
 const normalizePlaidTransactions = (transactions: PlaidTransaction[]) => {
   return transactions.map((tx) => ({
     id: tx.transaction_id,
-    name: tx.name || tx.merchant_name || "Unknown",
+    name: tx.name || tx.merchant_name || 'Unknown',
     date: tx.date,
     amount: tx.amount,
-    currency: tx.iso_currency_code || "USD",
+    currency: tx.iso_currency_code || 'USD',
     pending: tx.pending,
     raw: tx, // keep full Plaid object if needed later
   }));
 };
 
-
 export const getTransactions = async (req: Request, res: Response) => {
   if (!req.user) {
-    res.status(401).json({ message: "Unauthorized" });
+    res.status(401).json({ message: 'Unauthorized' });
     return;
   }
 
-
   const userId = req.user.userId;
 
-
-  const {
-    startDate,
-    endDate,
-    page = "1",
-    pageSize = "10",
-  } = req.query;
-
+  const { startDate, endDate, page = '1', pageSize = '10' } = req.query;
 
   const pageNumber = Number(page);
   const limit = Number(pageSize);
   const offset = (pageNumber - 1) * limit;
-
 
   try {
     const item = await prisma.plaidItem.findFirst({
       where: { userId },
     });
 
-
     if (!item) {
-      res.status(404).json({ message: "No bank linked" });
+      res.status(404).json({ message: 'No bank linked' });
       return;
     }
-
 
     const txResponse = await plaidClient.transactionsGet({
       access_token: item.accessToken,
@@ -193,9 +169,9 @@ export const getTransactions = async (req: Request, res: Response) => {
         offset,
       },
     });
-    const normalizedTransactions =
-      normalizePlaidTransactions(txResponse.data.transactions);
-
+    const normalizedTransactions = normalizePlaidTransactions(
+      txResponse.data.transactions
+    );
 
     res.json({
       transactions: normalizedTransactions,
@@ -203,28 +179,21 @@ export const getTransactions = async (req: Request, res: Response) => {
         page: pageNumber,
         pageSize: limit,
         total: txResponse.data.total_transactions,
-        totalPages: Math.ceil(
-          txResponse.data.total_transactions / limit
-        ),
+        totalPages: Math.ceil(txResponse.data.total_transactions / limit),
       },
     });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Failed to fetch transactions" });
+    res.status(500).json({ message: 'Failed to fetch transactions' });
   }
 };
 
-
-export const createTransaction = async (req: Request, res: Response) => { };
-
-
-
+export const createTransaction = async (req: Request, res: Response) => {};
 
 export const fetchPlaidAccounts = async (accessToken: string) => {
   const response = await plaidClient.accountsGet({
     access_token: accessToken,
   });
-
 
   return response.data.accounts;
 };
@@ -237,11 +206,10 @@ export const fetchPlaidTransactions = async (accessToken: string) => {
   return response.data.added;
 };
 
-
 export const fetchAllPlaidTransactions = async ({
   accessToken,
-  startDate = "2025-10-01",
-  endDate = "2026-01-04",
+  startDate = '2025-10-01',
+  endDate = '2026-01-04',
 }: {
   accessToken: string;
   startDate: string;
@@ -250,7 +218,6 @@ export const fetchAllPlaidTransactions = async ({
   let allTransactions: PlaidTransaction[] = [];
   let offset = 0;
   const count = 100;
-
 
   while (true) {
     const response = await plaidClient.transactionsGet({
@@ -263,57 +230,44 @@ export const fetchAllPlaidTransactions = async ({
       },
     });
 
-
     const { transactions, total_transactions } = response.data;
-
 
     allTransactions = allTransactions.concat(transactions);
     offset += transactions.length;
 
-
     if (offset >= total_transactions) break;
   }
-
 
   return allTransactions;
 };
 
-
-
 export const fetchByFilter = async (req: Request, res: Response) => {
   if (!req.user) {
-    res.status(401).json({ message: "Unauthorized" });
+    res.status(401).json({ message: 'Unauthorized' });
     return;
   }
 
-
   const userId = req.user.userId;
-
 
   const {
     startDate,
     endDate,
-    page = "1",
-    pageSize = "10",
+    page = '1',
+    pageSize = '10',
     search,
     minAmount,
     maxAmount,
     category,
-    status
+    status,
   } = req.query;
 
-
   if (!startDate || !endDate) {
-    res.status(400).json({ message: "startDate and endDate are required" });
+    res.status(400).json({ message: 'startDate and endDate are required' });
     return;
   }
 
-
   const pageNumber = Math.max(1, Number(page) || 1);
   const limit = Math.min(100, Math.max(1, Number(pageSize) || 10));
-
-
-
 
   try {
     /** 1️⃣ Get Plaid item */
@@ -321,19 +275,16 @@ export const fetchByFilter = async (req: Request, res: Response) => {
       where: { userId },
     });
 
-
     if (!item) {
-      res.status(404).json({ message: "No bank linked" });
+      res.status(404).json({ message: 'No bank linked' });
       return;
     }
-
 
     let transactions = await fetchAllPlaidTransactions({
       accessToken: item.accessToken,
       startDate: String(startDate),
       endDate: String(endDate),
     });
-
 
     /** 3️⃣ Apply filters (separate function) */
     transactions = applyTransactionFilters(transactions, {
@@ -343,7 +294,6 @@ export const fetchByFilter = async (req: Request, res: Response) => {
       category: category ? String(category) : undefined,
     });
 
-
     /** 4️⃣ Backend pagination */
     const total = transactions.length;
     const startIndex = (pageNumber - 1) * limit;
@@ -351,7 +301,6 @@ export const fetchByFilter = async (req: Request, res: Response) => {
       startIndex,
       startIndex + limit
     );
-
 
     /** 5️⃣ Response */
     res.json({
@@ -364,9 +313,7 @@ export const fetchByFilter = async (req: Request, res: Response) => {
       },
     });
   } catch (error) {
-    console.error("fetchByFilter error:", error);
-    res.status(500).json({ message: "Failed to fetch filtered transactions" });
+    console.error('fetchByFilter error:', error);
+    res.status(500).json({ message: 'Failed to fetch filtered transactions' });
   }
 };
-
-

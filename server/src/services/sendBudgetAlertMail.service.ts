@@ -1,4 +1,4 @@
-import { sendEmail } from "./email.service";
+import { sendEmail } from './email.service';
 export const sendBudgetAlertEmail = async (
   email: string,
   category: string,
@@ -19,7 +19,7 @@ export const sendBudgetAlertEmail = async (
     ${
       percent >= 100
         ? "<p style='color:red'>You have exceeded your budget.</p>"
-        : "<p>Please review your spending.</p>"
+        : '<p>Please review your spending.</p>'
     }
   `;
 

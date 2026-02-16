@@ -1,5 +1,5 @@
-import { Request, Response } from "express";
-import { finnhubClient } from "../services/finnhub.service";
+import { Request, Response } from 'express';
+import { finnhubClient } from '../services/finnhub.service';
 
 interface FinnhubNewsItem {
   id: number;
@@ -15,14 +15,11 @@ interface FinnhubNewsItem {
  * GET /api/news/headlines
  * Returns finance-related headlines
  */
-export const getFinancialHeadlines = async (
-  req: Request,
-  res: Response
-) => {
+export const getFinancialHeadlines = async (req: Request, res: Response) => {
   try {
-    const { category = "general" } = req.query;
+    const { category = 'general' } = req.query;
 
-    const response = await finnhubClient.get<FinnhubNewsItem[]>("/news", {
+    const response = await finnhubClient.get<FinnhubNewsItem[]>('/news', {
       params: { category },
     });
 
@@ -44,13 +41,13 @@ export const getFinancialHeadlines = async (
     });
   } catch (error: unknown) {
     if (error instanceof Error) {
-      console.error("Finnhub news error:", error.message);
+      console.error('Finnhub news error:', error.message);
     } else {
-      console.error("Finnhub news unknown error:", error);
+      console.error('Finnhub news unknown error:', error);
     }
     res.status(500).json({
       success: false,
-      message: "Failed to fetch financial news",
+      message: 'Failed to fetch financial news',
     });
   }
 };
@@ -59,15 +56,12 @@ export const getFinancialHeadlines = async (
  * GET /api/news/stock/:symbol
  * Returns stock-specific news (e.g., AAPL, TSLA)
  */
-export const getStockNews = async (
-  req: Request,
-  res: Response
-) => {
+export const getStockNews = async (req: Request, res: Response) => {
   try {
     const { symbol } = req.params;
 
     if (!symbol) {
-      res.status(400).json({ message: "Stock symbol is required" });
+      res.status(400).json({ message: 'Stock symbol is required' });
       return;
     }
 
@@ -76,12 +70,12 @@ export const getStockNews = async (
     from.setDate(today.getDate() - 7);
 
     const response = await finnhubClient.get<FinnhubNewsItem[]>(
-      "/company-news",
+      '/company-news',
       {
         params: {
           symbol: symbol.toUpperCase(),
-          from: from.toISOString().split("T")[0],
-          to: today.toISOString().split("T")[0],
+          from: from.toISOString().split('T')[0],
+          to: today.toISOString().split('T')[0],
         },
       }
     );
@@ -102,13 +96,13 @@ export const getStockNews = async (
     });
   } catch (error: unknown) {
     if (error instanceof Error) {
-      console.error("Stock news error:", error.message);
+      console.error('Stock news error:', error.message);
     } else {
-      console.error("Stock news unknown error:", error);
+      console.error('Stock news unknown error:', error);
     }
     res.status(500).json({
       success: false,
-      message: "Failed to fetch stock news",
+      message: 'Failed to fetch stock news',
     });
   }
 };

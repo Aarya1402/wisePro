@@ -1,5 +1,4 @@
-import axios from "axios";
-
+import axios from 'axios';
 
 const FINNHUB_BASE_URL = process.env.FINNHUB_BASE_URL;
 

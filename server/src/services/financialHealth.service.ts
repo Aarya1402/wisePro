@@ -1,12 +1,10 @@
-import { prisma } from "../config/prisma";
-import { Prisma } from "@prisma/client";
-import { buildFinancialMetrics } from "./financialMetrics.service";
-import { generateFinancialHealthAI } from "./gemini.service";
-import { validateFinancialHealthAI } from "../ai/financialHealthValidator.validator";
+import { prisma } from '../config/prisma';
+import { Prisma } from '@prisma/client';
+import { buildFinancialMetrics } from './financialMetrics.service';
+import { generateFinancialHealthAI } from './gemini.service';
+import { validateFinancialHealthAI } from '../ai/financialHealthValidator.validator';
 
-export const generateAndSaveFinancialHealth = async (
-  userId: number
-) => {
+export const generateAndSaveFinancialHealth = async (userId: number) => {
   const metrics = await buildFinancialMetrics(userId);
   const aiRaw = await generateFinancialHealthAI(metrics);
   const ai = validateFinancialHealthAI(aiRaw);

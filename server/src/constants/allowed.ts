@@ -1,1 +1,1 @@
-export const allowed = ["Excellent", "Good", "Fair", "Needs Attention"]
+export const allowed = ['Excellent', 'Good', 'Fair', 'Needs Attention'];

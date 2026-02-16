@@ -1,20 +1,18 @@
-import { prisma } from "../config/prisma"
-import { AuthRequest } from "../types/AuthRequest.type";
-import { Request, Response } from "express";
-import { fetchLatestStockPrice } from "../services/latestStockPriceFetcher.service";
-import { ALLOWED_EXCHANGES } from "../constants/allowedExchanges";
-import { httpClient } from "../lib/axios";
-import { TEN_MINUTES } from "../constants/tenMinutes";
+import { prisma } from '../config/prisma';
+import { AuthRequest } from '../types/AuthRequest.type';
+import { Request, Response } from 'express';
+import { fetchLatestStockPrice } from '../services/latestStockPriceFetcher.service';
+import { ALLOWED_EXCHANGES } from '../constants/allowedExchanges';
+import { httpClient } from '../lib/axios';
+import { TEN_MINUTES } from '../constants/tenMinutes';
 export function extractJson(text: string): string {
   return text
-    .replace(/```json/g, "")
-    .replace(/```/g, "")
+    .replace(/```json/g, '')
+    .replace(/```/g, '')
     .trim();
 }
 
-const delay = (ms: number) =>
-  new Promise((resolve) => setTimeout(resolve, ms));
-
+const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const shouldRefetch = (lastFetchedAt?: Date | null) => {
   if (!lastFetchedAt) return true;
@@ -28,7 +26,7 @@ export const refreshStockPrice = async (req: Request, res: Response) => {
   });
 
   if (!stock) {
-    res.status(404).json({ message: "Stock not found" });
+    res.status(404).json({ message: 'Stock not found' });
     return;
   }
 
@@ -49,22 +47,14 @@ export const refreshStockPrice = async (req: Request, res: Response) => {
     res.json(updated);
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: "Failed to fetch latest price" });
+    res.status(500).json({ message: 'Failed to fetch latest price' });
   }
 };
 
-
 export const addStock = async (req: Request, res: Response) => {
   const authReq = req as AuthRequest;
-  const {
-    name,
-    symbol,
-    exchange,
-    currency,
-    quantity,
-    buyPrice,
-    buyDate,
-  } = req.body;
+  const { name, symbol, exchange, currency, quantity, buyPrice, buyDate } =
+    req.body;
 
   const stock = await prisma.stockInvestment.create({
     data: {
@@ -81,8 +71,6 @@ export const addStock = async (req: Request, res: Response) => {
 
   res.status(201).json(stock);
 };
-
-
 
 export const refreshAllStocks = async (req: Request, res: Response) => {
   const authReq = req as AuthRequest;
@@ -130,17 +118,15 @@ export const refreshAllStocks = async (req: Request, res: Response) => {
   res.json(updatedStocks);
 };
 
-
-
-import { genAI } from "../config/gemini";
-import { get, METHODS } from "node:http";
+import { genAI } from '../config/gemini';
+import { get, METHODS } from 'node:http';
 
 export const generateInvestmentSuggestions = async (
   req: Request,
   res: Response
 ) => {
   if (!req.user) {
-    res.status(401).json({ message: "Unauthorized" });
+    res.status(401).json({ message: 'Unauthorized' });
     return;
   }
 
@@ -164,14 +150,11 @@ export const generateInvestmentSuggestions = async (
 
     if (!investments.length) {
       res.json({
-        summary: "No investments found.",
+        summary: 'No investments found.',
         portfolioAnalysis: null,
         recommendations: [],
-        generalGuidance: [
-          "Start investing to receive personalized insights.",
-        ],
-        disclaimer:
-          "This is AI-generated guidance and not financial advice.",
+        generalGuidance: ['Start investing to receive personalized insights.'],
+        disclaimer: 'This is AI-generated guidance and not financial advice.',
       });
       return;
     }
@@ -184,9 +167,8 @@ export const generateInvestmentSuggestions = async (
       buyPrice: inv.buyPrice,
       latestPrice: inv.latestPrice,
       currency: inv.currency,
-      buyDate: inv.buyDate.toISOString().split("T")[0],
+      buyDate: inv.buyDate.toISOString().split('T')[0],
     }));
-
 
     /** 3️⃣ Gemini prompt (STRICT JSON OUTPUT) */
     const prompt = `
@@ -225,7 +207,7 @@ Rules:
 `;
     try {
       const model = genAI.getGenerativeModel({
-        model: "gemini-2.5-flash",
+        model: 'gemini-2.5-flash',
       });
 
       const result = await model.generateContent(prompt);
@@ -236,10 +218,10 @@ Rules:
         const cleanText = extractJson(text);
         parsed = JSON.parse(cleanText);
       } catch (err) {
-        console.error("Gemini JSON parse failed:", text);
+        console.error('Gemini JSON parse failed:', text);
 
         res.status(500).json({
-          message: "AI response was not in expected format",
+          message: 'AI response was not in expected format',
           raw: text,
         });
         return;
@@ -252,7 +234,7 @@ Rules:
         !Array.isArray(parsed.recommendations)
       ) {
         res.status(500).json({
-          message: "AI response missing required fields",
+          message: 'AI response missing required fields',
           raw: parsed,
         });
         return;
@@ -262,28 +244,23 @@ Rules:
       res.json({
         ...parsed,
         disclaimer:
-          "This is AI-generated guidance for informational purposes only and not financial advice.",
+          'This is AI-generated guidance for informational purposes only and not financial advice.',
       });
     } catch (error: unknown) {
-      console.error("Investment insights error:", error);
+      console.error('Investment insights error:', error);
       res.status(500).json({
-        message: "Failed to generate investment insights",
+        message: 'Failed to generate investment insights',
       });
     }
-
   } catch (error: unknown) {
-    console.error("Investment insights error:", error);
-    res.status(500).json({ message: "Failed to generate investment insights" });
+    console.error('Investment insights error:', error);
+    res.status(500).json({ message: 'Failed to generate investment insights' });
   }
 };
 
-
-
-
-
 export const searchStocks = async (req: Request, res: Response) => {
   try {
-    const query = String(req.query.q || "").trim();
+    const query = String(req.query.q || '').trim();
 
     if (query.length < 2) {
       res.status(200).json({ success: true, data: [] });
@@ -308,7 +285,7 @@ export const searchStocks = async (req: Request, res: Response) => {
       (json.data || [])
         .filter(
           (item) =>
-            item.instrument_type === "Common Stock" &&
+            item.instrument_type === 'Common Stock' &&
             ALLOWED_EXCHANGES.includes(item.exchange)
         )
         .slice(0, 10)
@@ -321,19 +298,18 @@ export const searchStocks = async (req: Request, res: Response) => {
 
     res.status(200).json({
       success: true,
-      data: results
+      data: results,
     });
   } catch (error: unknown) {
     if (error instanceof Error) {
-      console.error("TwelveData stock search error:", error.message);
+      console.error('TwelveData stock search error:', error.message);
     } else {
-      console.error("TwelveData stock search unknown error:", error);
+      console.error('TwelveData stock search unknown error:', error);
     }
 
     res.status(500).json({
       success: false,
-      message: "Failed to search stocks",
+      message: 'Failed to search stocks',
     });
   }
 };
-

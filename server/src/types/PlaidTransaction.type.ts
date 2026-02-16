@@ -15,5 +15,3 @@ export interface PlaidTransaction {
   category?: string[] | null;
   account_id?: string;
 }
-
-

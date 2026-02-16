@@ -1,9 +1,9 @@
-import { Request, Response } from "express";
+import { Request, Response } from 'express';
 
-import { plaidClient } from "../config/plaid";
-import { normalizeExpense } from "../utils/normalizeExpense";
-import {prisma} from "../config/prisma";
-import { AuthRequest } from "../types/AuthRequest.type";
+import { plaidClient } from '../config/plaid';
+import { normalizeExpense } from '../utils/normalizeExpense';
+import { prisma } from '../config/prisma';
+import { AuthRequest } from '../types/AuthRequest.type';
 
 export const getExpenses = async (
   req: Request,
@@ -11,16 +11,16 @@ export const getExpenses = async (
 ): Promise<void> => {
   const authReq = req as AuthRequest;
   const item = await prisma.plaidItem.findFirst({
-        where: { userId: authReq.user.userId },
-      });
-  
-      if (!item) {
-        res.status(404).json({ message: "No bank linked" });
-        return;
-      }
-    
+    where: { userId: authReq.user.userId },
+  });
+
+  if (!item) {
+    res.status(404).json({ message: 'No bank linked' });
+    return;
+  }
+
   const response = await plaidClient.transactionsSync({
-    access_token: item.accessToken
+    access_token: item.accessToken,
   });
 
   const transactions = response.data.added;
@@ -45,24 +45,24 @@ export const createManualExpense = async (
     category: string;
   };
   const item = await prisma.plaidItem.findFirst({
-      where: { userId: authReq.user.userId },
-    });
+    where: { userId: authReq.user.userId },
+  });
 
-    if (!item) {
-      res.status(404).json({ message: "No bank linked" });
-      return;
-    }
+  if (!item) {
+    res.status(404).json({ message: 'No bank linked' });
+    return;
+  }
   await plaidClient.sandboxTransactionsCreate({
     access_token: item.accessToken,
     transactions: [
       {
         amount,
-        date_transacted:date,
-        date_posted:date,
-        description: name
+        date_transacted: date,
+        date_posted: date,
+        description: name,
       },
     ],
   });
 
-  res.json({ message: "Expense created (sandbox)" });
+  res.json({ message: 'Expense created (sandbox)' });
 };

@@ -1,5 +1,5 @@
-import { prisma } from "../config/prisma";
-import { plaidClient } from "../config/plaid";
+import { prisma } from '../config/prisma';
+import { plaidClient } from '../config/plaid';
 
 export type FinancialMetrics = Awaited<
   ReturnType<typeof buildFinancialMetricsInternal>
@@ -41,9 +41,7 @@ const buildFinancialMetricsInternal = async (userId: number) => {
     where: { userId },
   });
 
-  const exceededBudgets = budgets.filter(
-    (b) => b.notified100 === true
-  ).length;
+  const exceededBudgets = budgets.filter((b) => b.notified100 === true).length;
 
   /* -------------------------------
      3️⃣ INVESTMENTS
@@ -53,8 +51,7 @@ const buildFinancialMetricsInternal = async (userId: number) => {
   });
 
   const portfolioValue = stocks.reduce(
-    (sum, s) =>
-      sum + (s.latestPrice ?? s.buyPrice) * s.quantity,
+    (sum, s) => sum + (s.latestPrice ?? s.buyPrice) * s.quantity,
     0
   );
 
@@ -65,9 +62,7 @@ const buildFinancialMetricsInternal = async (userId: number) => {
 
   const uniqueSymbols = new Set(stocks.map((s) => s.symbol));
   const diversificationScore =
-    stocks.length === 0
-      ? 0
-      : Math.min(uniqueSymbols.size / 10, 1);
+    stocks.length === 0 ? 0 : Math.min(uniqueSymbols.size / 10, 1);
 
   /* -------------------------------
      4️⃣ SAVINGS
@@ -79,8 +74,7 @@ const buildFinancialMetricsInternal = async (userId: number) => {
      5️⃣ DEBT (ESTIMATED)
   -------------------------------- */
   const estimatedEMI = expenses * 0.25; // safe heuristic
-  const debtToIncome =
-    income > 0 ? estimatedEMI / income : 0;
+  const debtToIncome = income > 0 ? estimatedEMI / income : 0;
 
   /* -------------------------------
      6️⃣ FINAL METRICS
@@ -88,15 +82,11 @@ const buildFinancialMetricsInternal = async (userId: number) => {
   return {
     income: {
       monthly: Math.round(income),
-      stability:
-        income > 0 && income > expenses
-          ? "stable"
-          : "unstable",
+      stability: income > 0 && income > expenses ? 'stable' : 'unstable',
     },
     expenses: {
       monthly: Math.round(expenses),
-      essentialRatio:
-        income > 0 ? expenses / income : 1,
+      essentialRatio: income > 0 ? expenses / income : 1,
     },
     savings: {
       monthly: Math.round(savings),
@@ -109,9 +99,7 @@ const buildFinancialMetricsInternal = async (userId: number) => {
     investments: {
       monthlyContribution: Math.round(monthlyContribution),
       portfolioValue: Math.round(portfolioValue),
-      diversificationScore: Number(
-        diversificationScore.toFixed(2)
-      ),
+      diversificationScore: Number(diversificationScore.toFixed(2)),
     },
     debt: {
       monthlyEMI: Math.round(estimatedEMI),
