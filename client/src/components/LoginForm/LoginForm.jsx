@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 
+import { useToast } from '../../context/ToastContext';
 import { apiClient } from '../../lib/axios';
 import Button from '../Button/Button';
 import Input from '../Input/Input';
@@ -13,6 +14,7 @@ const LoginForm = ({ onSuccess, onMfaRequired }) => {
     formState: { errors },
   } = useForm();
 
+  const { showErrorToast } = useToast();
   const submittingRef = useRef(false);
   const [submitting, setSubmitting] = useState(false);
 
@@ -27,8 +29,7 @@ const LoginForm = ({ onSuccess, onMfaRequired }) => {
       const result = response.data;
 
       if (response.status < 200 || response.status >= 300) {
-        // No form-level error display as per requirements
-        console.error('Login failed:', result.message || result);
+        showErrorToast(result.message || 'Login failed');
         return;
       }
 
@@ -40,6 +41,7 @@ const LoginForm = ({ onSuccess, onMfaRequired }) => {
         onSuccess(result.token);
       }
     } catch (error) {
+      // Error is already handled by axios interceptor
       console.error('Login error:', error);
     } finally {
       submittingRef.current = false;

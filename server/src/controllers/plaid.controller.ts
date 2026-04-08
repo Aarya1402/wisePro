@@ -208,7 +208,7 @@ export const fetchPlaidTransactions = async (accessToken: string) => {
 export const fetchAllPlaidTransactions = async ({
   accessToken,
   startDate = '2025-10-01',
-  endDate = '2026-01-04',
+  endDate = '2026-03-31',
 }: {
   accessToken: string;
   startDate: string;

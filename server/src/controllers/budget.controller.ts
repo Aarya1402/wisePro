@@ -47,7 +47,6 @@ export const getBudgetSummary = async (
     res.status(400).json({ message: 'Month is required' });
     return;
   }
-  console.info(authReq.user);
   const budgets = await prisma.budget.findMany({
     where: {
       userId: authReq.user.userId,
@@ -95,7 +94,6 @@ export const getBudgetSummary = async (
       percent < 100 &&
       !b.notified80
     ) {
-      console.info(authReq.user.email);
       await sendBudgetAlertEmail(
         authReq.user.email,
         b.category,

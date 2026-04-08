@@ -15,7 +15,7 @@ import Spinner from '../../components/Spinner/Spinner';
 import styles from './BudgetsPage.module.css';
 
 const BudgetsPage = () => {
-  const [month, setMonth] = useState('2026-02');
+  const [month, setMonth] = useState('2026-04');
   const [openCreate, setOpenCreate] = useState(false);
   // eslint-disable-next-line no-unused-vars
   const [summary, setSummary] = useState(null);

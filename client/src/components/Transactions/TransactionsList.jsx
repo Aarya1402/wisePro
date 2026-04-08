@@ -45,7 +45,7 @@ const TransactionsList = ({
         ) {
           const res = await fetchFilteredTransactions({
             startDate: '2025-10-01',
-            endDate: '2026-01-04',
+            endDate: '2026-03-31',
             page,
             pageSize: PAGE_SIZE,
             search: searchQuery,
@@ -61,7 +61,7 @@ const TransactionsList = ({
           // No filters, use regular endpoint
           const plaidData = await fetchTransactions(
             '2025-10-01',
-            '2026-01-04',
+            '2026-03-31',
             page,
             PAGE_SIZE
           );

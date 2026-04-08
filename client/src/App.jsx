@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 
 import Sidebar from './components/Layout/Sidebar';
 import Navbar from './components/Navbar/Navbar';
+import { ToastProvider } from './context/ToastContext';
 import AccountDetailsPage from './pages/AccountDetailsPage/AccountDetailsPage';
 import AuthPage from './pages/AuthPage/AuthPage';
 import BudgetsPage from './pages/BudgetsPage/BudgetsPage';
@@ -41,9 +42,11 @@ function AppContent() {
 
 function App() {
   return (
-    <Router>
-      <AppContent />
-    </Router>
+    <ToastProvider>
+      <Router>
+        <AppContent />
+      </Router>
+    </ToastProvider>
   );
 }
 

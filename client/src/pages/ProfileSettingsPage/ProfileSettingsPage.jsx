@@ -2,16 +2,16 @@ import { useEffect, useState } from 'react';
 
 import { deleteUser, getUser, updateUser } from '../../api/user.api';
 import DashboardLayout from '../../components/common/DashboardLayout';
-import Toast from '../../components/common/Toast';
 import ProfileGrid from '../../components/ProfileSetting/ProfileGrid';
 import ProfileHeader from '../../components/ProfileSetting/ProfileHeader';
 import Spinner from '../../components/Spinner/Spinner';
+import { useToast } from '../../context/ToastContext';
 import styles from './ProfileSettingsPage.module.css';
 
 export default function ProfileSettingsPage() {
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState(null);
-  const [toastMessage, setToastMessage] = useState('');
+  const { showErrorToast, showSuccessToast } = useToast();
 
   /* ---------------- FETCH USER ---------------- */
   useEffect(() => {
@@ -25,7 +25,7 @@ export default function ProfileSettingsPage() {
       setUser(response);
     } catch (err) {
       console.error(err);
-      alert('Failed to load user');
+      showErrorToast('Failed to load user profile');
     } finally {
       setLoading(false);
     }
@@ -41,12 +41,11 @@ export default function ProfileSettingsPage() {
         ...payload,
       }));
       if (data) {
-        setToastMessage('User updated successfully');
-        setTimeout(() => setToastMessage(''), 2000);
+        showSuccessToast('Profile updated successfully');
       }
     } catch (err) {
       console.error(err);
-      alert('Failed to update profile');
+      showErrorToast('Failed to update profile');
     } finally {
       setLoading(false);
     }
@@ -63,15 +62,14 @@ export default function ProfileSettingsPage() {
     try {
       setLoading(true);
       await deleteUser(); // DELETE /api/user
-      setToastMessage('Account Deleted');
+      showSuccessToast('Account deleted successfully');
       setTimeout(() => {
-        setToastMessage('');
         localStorage.removeItem('token');
         window.location.href = '/';
       }, 2000);
     } catch (err) {
       console.error(err);
-      alert('Failed to delete account');
+      showErrorToast('Failed to delete account');
     } finally {
       setLoading(false);
     }
@@ -88,18 +86,15 @@ export default function ProfileSettingsPage() {
   if (!user) return null;
 
   return (
-    <>
-      {toastMessage && <Toast message={toastMessage} />}
-      <DashboardLayout header="Profile & Settings">
-        <div className={styles.profilePage}>
-          <ProfileHeader user={user} />
-          <ProfileGrid
-            user={user}
-            onUpdateUser={handleUpdateUser}
-            onDeleteUser={handleDeleteUser}
-          />
-        </div>
-      </DashboardLayout>
-    </>
+    <DashboardLayout header="Profile & Settings">
+      <div className={styles.profilePage}>
+        <ProfileHeader user={user} />
+        <ProfileGrid
+          user={user}
+          onUpdateUser={handleUpdateUser}
+          onDeleteUser={handleDeleteUser}
+        />
+      </div>
+    </DashboardLayout>
   );
 }

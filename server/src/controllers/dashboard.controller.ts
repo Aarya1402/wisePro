@@ -39,7 +39,7 @@ export const getDashboardController = async (
       fetchAllPlaidTransactions({
         accessToken: accessToken,
         startDate: '2025-10-01',
-        endDate: '2026-01-04',
+        endDate: '2026-03-31',
       }),
     ]);
 

@@ -42,7 +42,6 @@ export async function authMiddleware(
         message: 'Invalid token: missing userId',
       });
     }
-    console.info('authMiddleware - Decoded token payload:', decoded);
 
     if (!decoded.email) {
       const user = await prisma.user.findUnique({

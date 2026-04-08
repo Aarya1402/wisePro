@@ -18,3 +18,43 @@ apiClient.interceptors.request.use((config) => {
   }
   return config;
 });
+
+// Global error handling interceptor
+apiClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    let errorMessage = 'An unexpected error occurred';
+
+    if (error.response) {
+      // Server responded with error status
+      const { status, data } = error.response;
+      errorMessage = data?.message || `Request failed with status ${status}`;
+
+      // Handle specific status codes
+      if (status === 401) {
+        // Unauthorized - clear token and redirect to login
+        localStorage.removeItem('token');
+        window.location.href = '/auth';
+        errorMessage = 'Session expired. Please login again.';
+      } else if (status === 403) {
+        errorMessage = 'Access denied';
+      } else if (status === 404) {
+        errorMessage = 'Resource not found';
+      } else if (status === 500) {
+        errorMessage = 'Server error. Please try again later.';
+      }
+    } else if (error.request) {
+      // Network error
+      errorMessage = 'Network error. Please check your connection.';
+    }
+
+    // Show error toast (we'll implement this globally)
+    if (window.showErrorToast) {
+      window.showErrorToast(errorMessage);
+    } else {
+      console.error('Error:', errorMessage);
+    }
+
+    return Promise.reject(error);
+  }
+);

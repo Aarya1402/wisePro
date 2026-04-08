@@ -3,13 +3,28 @@
   top: 72px;
   right: 32px;
 
-  background: var(--primary);
-  color: var(--text-primary);
-
   padding: 10px 16px;
   border-radius: 8px;
   font-size: 14px;
   font-weight: 500;
 
   z-index: 2000;
+  min-width: 200px;
+  max-width: 400px;
+  word-wrap: break-word;
+}
+
+.error {
+  background: #ff4444;
+  color: white;
+}
+
+.success {
+  background: #4caf50;
+  color: white;
+}
+
+.info {
+  background: var(--primary);
+  color: var(--text-primary);
 }
