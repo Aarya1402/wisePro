@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { gsap } from 'gsap';
+import { useGSAP } from '@gsap/react';
 
 import {
   createBudget,
@@ -24,6 +26,7 @@ const BudgetsPage = () => {
   const [jars, setJars] = useState([]);
   const [overview, setOverview] = useState(null);
   const [editJar, setEditJar] = useState(null);
+  const pageRef = useRef(null);
 
   const handleCreateJar = async (data) => {
     try {
@@ -66,6 +69,18 @@ const BudgetsPage = () => {
     fetchBudgetsForMonth(month);
   }, [month]);
 
+  useGSAP(() => {
+    if (!loading) {
+      gsap.from('.animate-budget-item', {
+        y: 20,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.15,
+        ease: 'power2.out',
+      });
+    }
+  }, [loading]);
+
   const handleEditJar = (jar) => {
     setEditJar(jar);
   };
@@ -99,8 +114,8 @@ const BudgetsPage = () => {
       )}
       {!loading && (
         <DashboardLayout header="Jars">
-          <div className={styles.page}>
-            <div className={styles.header}>
+          <div className={styles.page} ref={pageRef}>
+            <div className={`${styles.header} animate-budget-item`}>
               <div>
                 <h1>Budgets</h1>
                 <p>Track and manage your monthly spending goals</p>
@@ -117,8 +132,12 @@ const BudgetsPage = () => {
               </div>
             </div>
 
-            <BudgetsOverview overview={overview} month={month} />
-            <BudgetJarGrid jars={jars} month={month} onEdit={handleEditJar} />
+            <div className="animate-budget-item">
+              <BudgetsOverview overview={overview} month={month} />
+            </div>
+            <div className="animate-budget-item">
+              <BudgetJarGrid jars={jars} month={month} onEdit={handleEditJar} />
+            </div>
 
             <CreateJarModal
               open={openCreate}

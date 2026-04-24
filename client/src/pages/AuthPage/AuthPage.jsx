@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { gsap } from 'gsap';
+import { useGSAP } from '@gsap/react';
 
 import AuthCard from '../../components/AuthCard/AuthCard';
 import EmailSentCard from '../../components/EmailSentCard/EmailSentCard';
@@ -12,6 +14,17 @@ const AuthPage = () => {
   const [email, setEmail] = useState('');
   const [otpError, setOtpError] = useState('');
   const navigate = useNavigate();
+  const containerRef = useRef(null);
+
+  useGSAP(() => {
+    gsap.from(containerRef.current.children, {
+      y: 50,
+      opacity: 0,
+      duration: 1,
+      stagger: 0.2,
+      ease: 'power3.out',
+    });
+  }, { scope: containerRef });
 
   // Called from SignupForm
   const handleSignupSuccess = (userEmail) => {
@@ -56,7 +69,7 @@ const AuthPage = () => {
   };
 
   return (
-    <div className={styles.container}>
+    <div className={styles.container} ref={containerRef}>
       {(step === 'login' || step === 'signup') && (
         <AuthCard
           onSignupSuccess={handleSignupSuccess}

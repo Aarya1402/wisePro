@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { gsap } from 'gsap';
+import { useGSAP } from '@gsap/react';
 
 import {
   fetchFilteredTransactions,
@@ -29,6 +31,7 @@ const TransactionsList = ({
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState(null);
+  const listRef = useRef(null);
 
   // Load transactions when filters or page change
   useEffect(() => {
@@ -88,9 +91,21 @@ const TransactionsList = ({
     }
   }, [transactions, total, loading, onTransactionsChange]);
 
+  useGSAP(() => {
+    if (!loading && transactions.length > 0) {
+      gsap.from('.transaction-row-animate', {
+        x: -20,
+        opacity: 0,
+        duration: 0.5,
+        stagger: 0.05,
+        ease: 'power2.out',
+      });
+    }
+  }, [loading, transactions]);
+
   return (
     <>
-      <div className={styles.listContainer}>
+      <div className={styles.listContainer} ref={listRef}>
         {loading ? (
           <div className={styles.loadingContainer}>
             <Spinner />
@@ -98,13 +113,14 @@ const TransactionsList = ({
         ) : (
           <div className={styles.list}>
             {transactions.map((tx, index) => (
-              <TransactionRow
-                key={`${tx.transaction_id}-${index}`}
-                transaction={tx}
-                onClick={() => setSelected(tx)}
-                selectedCurrency={currency}
-                rates={rates}
-              />
+              <div key={`${tx.transaction_id}-${index}`} className="transaction-row-animate">
+                <TransactionRow
+                  transaction={tx}
+                  onClick={() => setSelected(tx)}
+                  selectedCurrency={currency}
+                  rates={rates}
+                />
+              </div>
             ))}
           </div>
         )}
